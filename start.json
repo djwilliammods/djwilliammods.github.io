@@ -1,98 +1,101 @@
 {
   "name": "Dj William",
   "version": "2.0.3",
-  "type": "pages",
-  "start": 0,
-  "cache": true,
-  "reuse": true,
-  "background": "https://benzac.de",
-  "pages": [
-    {
-      "items": [
-        { "type": "space", "layout": "0,0,1,1", "color": "msx-glass", "title": "Dj William", "alignment": "center" },
-        {
-          "type": "button", "layout": "0,1,1,1", "icon": "msx-white:search", "iconSize": "large",
-          "action": "search:url?https://benzac.de",
-          "data": { "headline": "Buscar", "placeholder": "Nome do canal, filme ou serie" }
-        },
-        {
-          "type": "button", "layout": "0,2,1,1", "icon": "msx-white:live-tv", "iconSize": "large",
-          "action": "content:data",
-          "data": { "type": "list", "headline": "TV", "items": [
-            { "type": "control", "layout": "0,0,12,1", "color": "msx-glass", "icon": "msx-white:search", "label": "Buscar canal",
-              "action": "search:url?https://benzac.de",
-              "data": { "headline": "Buscar canal", "placeholder": "Digite o nome do canal" } },
-            { "type": "control", "layout": "0,1,12,1", "color": "msx-glass", "icon": "msx-white:favorite", "label": "Favoritos",
-              "action": "content:user:https://benzac.de" },
-            { "type": "control", "layout": "0,2,12,1", "color": "msx-glass", "icon": "msx-white:live-tv", "label": "Todos os canais",
-              "action": "content:user:https://benzac.de" },
-            { "type": "text", "layout": "0,3,12,2", "titleHeader": "Favoritos",
-              "text": "Dentro da lista, aperte o botao de menu em um canal e escolha Favorito para adicionar ou remover. Os itens marcados aparecem em Favoritos." }
-          ] }
-        },
-        {
-          "type": "button", "layout": "0,3,1,1", "icon": "msx-white:movie", "iconSize": "large",
-          "action": "content:data",
-          "data": { "type": "list", "headline": "Filmes", "items": [
-            { "type": "control", "layout": "0,0,12,1", "color": "msx-glass", "icon": "msx-white:search", "label": "Buscar filme",
-              "action": "search:url?https://benzac.de",
-              "data": { "headline": "Buscar filme", "placeholder": "Digite o nome do filme" } },
-            { "type": "control", "layout": "0,1,12,1", "color": "msx-glass", "icon": "msx-white:favorite", "label": "Favoritos",
-              "action": "content:user:https://benzac.de" },
-            { "type": "control", "layout": "0,2,12,1", "color": "msx-glass", "icon": "msx-white:movie", "label": "Todos os filmes",
-              "action": "content:user:https://benzac.de" }
-          ] }
-        },
-        {
-          "type": "button", "layout": "0,4,1,1", "icon": "msx-white:theaters", "iconSize": "large",
-          "action": "content:data",
-          "data": { "type": "list", "headline": "Series", "items": [
-            { "type": "control", "layout": "0,0,12,1", "color": "msx-glass", "icon": "msx-white:search", "label": "Buscar serie",
-              "action": "search:url?https://benzac.de",
-              "data": { "headline": "Buscar serie", "placeholder": "Digite o nome da serie" } },
-            { "type": "control", "layout": "0,1,12,1", "color": "msx-glass", "icon": "msx-white:favorite", "label": "Favoritos",
-              "action": "content:user:https://benzac.de" },
-            { "type": "control", "layout": "0,2,12,1", "color": "msx-glass", "icon": "msx-white:theaters", "label": "Todas as series",
-              "action": "content:user:https://benzac.de" }
-          ] }
-        },
-        {
-          "type": "button", "layout": "0,5,1,1", "icon": "msx-white:settings", "iconSize": "large",
-          "action": "content:data",
-          "data": { "type": "list", "headline": "Configuracoes", "items": [
-            { "type": "default", "layout": "0,0,12,1", "color": "msx-glass", "icon": "msx-white:playlist-add", "label": "Adicionar playlist",
-              "action": "search:url?https://benzac.de{url}",
-              "data": { "headline": "Adicionar playlist", "placeholder": "Cole a URL da lista M3U" } },
-            { "type": "default", "layout": "0,1,12,1", "color": "msx-glass", "icon": "msx-white:refresh", "label": "Recarregar lista", "action": "reload:content" },
-            { "type": "default", "layout": "0,2,12,1", "color": "msx-glass", "icon": "msx-white:account-circle", "label": "Conta", "action": "content:data",
-              "data": { "type": "list", "headline": "Conta", "items": [
-                { "type": "control", "layout": "0,0,12,1", "color": "msx-glass", "titleHeader": "Usuario", "title": "430867" },
-                { "type": "control", "layout": "0,1,12,1", "color": "msx-glass", "titleHeader": "Servidor", "title": "zpinfinity.com" },
-                { "type": "control", "layout": "0,2,12,1", "color": "msx-glass", "titleHeader": "Site", "title": "https://rxpurple.com", "action": "link:window:https://rxpurple.com" }
-              ] } },
-            { "type": "default", "layout": "0,3,12,1", "color": "msx-glass", "icon": "msx-white:exit-to-app", "label": "Sair", "action": "exit" }
-          ] }
-        },
-        {
-          "type": "default", "layout": "1,0,8,1", "title": "Minha Menina", "color": "#E8322A", "titleFooter": "Genero: Drama",
-          "action": "content:user:https://benzac.de"
-        },
-        {
-          "type": "default", "layout": "1,1,7,2",
-          "text": "A historia de uma garota esperta de oito anos que enfrenta uma doenca rara e a luta do pai para salvar a filha. Poderao os dois se tornarem uma familia?"
-        },
-        {
-          "type": "default", "layout": "1,3,2,1", "color": "#D6E032", "icon": "msx-white:play-arrow", "label": "ASSISTIR", "focus": true,
-          "action": "content:user:https://benzac.de"
-        },
-        { "type": "default", "layout": "9,0,2,3", "color": "#C9A227", "title": "MINHA MENINA", "alignment": "center", "imageFiller": "cover" },
-        { "type": "space", "layout": "1,4,10,1", "title": "O que vamos assistir hoje?" },
-        { "type": "default", "layout": "1,5,2,1", "color": "#B0161B", "title": "NETFLIX", "alignment": "center", "action": "link:window:https://netflix.com" },
-        { "type": "default", "layout": "3,5,2,1", "color": "#0F79AF", "title": "prime video", "alignment": "center", "action": "link:window:https://primevideo.com" },
-        { "type": "default", "layout": "5,5,2,1", "color": "#113CCF", "title": "Disney+", "alignment": "center", "action": "link:window:https://disneyplus.com" },
-        { "type": "default", "layout": "7,5,2,1", "color": "#E6002D", "title": "globoplay", "alignment": "center", "action": "link:window:https://globo.com" },
-        { "type": "default", "layout": "9,5,2,1", "color": "#0057B8", "title": "STAR+", "alignment": "center", "action": "link:window:https://starplus.com" }
-      ]
-    }
-  ]
+  "parameter": "content:data",
+  "data": {
+    "type": "pages",
+    "start": 0,
+    "cache": true,
+    "reuse": true,
+    "background": "https://benzac.de",
+    "pages": [
+      {
+        "items": [
+          { "type": "space", "layout": "0,0,1,1", "color": "msx-glass", "title": "Dj William", "alignment": "center" },
+          {
+            "type": "button", "layout": "0,1,1,1", "icon": "msx-white:search", "iconSize": "large",
+            "action": "search:url?https://benzac.de",
+            "data": { "headline": "Buscar", "placeholder": "Nome do canal, filme ou serie" }
+          },
+          {
+            "type": "button", "layout": "0,2,1,1", "icon": "msx-white:live-tv", "iconSize": "large",
+            "action": "content:data",
+            "data": { "type": "list", "headline": "TV", "items": [
+              { "type": "control", "layout": "0,0,12,1", "color": "msx-glass", "icon": "msx-white:search", "label": "Buscar canal",
+                "action": "search:url?https://benzac.de",
+                "data": { "headline": "Buscar canal", "placeholder": "Digite o nome do canal" } },
+              { "type": "control", "layout": "0,1,12,1", "color": "msx-glass", "icon": "msx-white:favorite", "label": "Favoritos",
+                "action": "content:user:https://benzac.de" },
+              { "type": "control", "layout": "0,2,12,1", "color": "msx-glass", "icon": "msx-white:live-tv", "label": "Todos os canais",
+                "action": "content:user:https://benzac.de" },
+              { "type": "text", "layout": "0,3,12,2", "titleHeader": "Favoritos",
+                "text": "Dentro da lista, aperte o botao de menu em um canal e escolha Favorito para adicionar ou remover. Os itens marcados aparecem em Favoritos." }
+            ] }
+          },
+          {
+            "type": "button", "layout": "0,3,1,1", "icon": "msx-white:movie", "iconSize": "large",
+            "action": "content:data",
+            "data": { "type": "list", "headline": "Filmes", "items": [
+              { "type": "control", "layout": "0,0,12,1", "color": "msx-glass", "icon": "msx-white:search", "label": "Buscar filme",
+                "action": "search:url?https://benzac.de",
+                "data": { "headline": "Buscar filme", "placeholder": "Digite o nome do filme" } },
+              { "type": "control", "layout": "0,1,12,1", "color": "msx-glass", "icon": "msx-white:favorite", "label": "Favoritos",
+                "action": "content:user:https://benzac.de" },
+              { "type": "control", "layout": "0,2,12,1", "color": "msx-glass", "icon": "msx-white:movie", "label": "Todos os filmes",
+                "action": "content:user:https://benzac.de" }
+            ] }
+          },
+          {
+            "type": "button", "layout": "0,4,1,1", "icon": "msx-white:theaters", "iconSize": "large",
+            "action": "content:data",
+            "data": { "type": "list", "headline": "Series", "items": [
+              { "type": "control", "layout": "0,0,12,1", "color": "msx-glass", "icon": "msx-white:search", "label": "Buscar serie",
+                "action": "search:url?https://benzac.de",
+                "data": { "headline": "Buscar serie", "placeholder": "Digite o nome da serie" } },
+              { "type": "control", "layout": "0,1,12,1", "color": "msx-glass", "icon": "msx-white:favorite", "label": "Favoritos",
+                "action": "content:user:https://benzac.de" },
+              { "type": "control", "layout": "0,2,12,1", "color": "msx-glass", "icon": "msx-white:theaters", "label": "Todas as series",
+                "action": "content:user:https://benzac.de" }
+            ] }
+          },
+          {
+            "type": "button", "layout": "0,5,1,1", "icon": "msx-white:settings", "iconSize": "large",
+            "action": "content:data",
+            "data": { "type": "list", "headline": "Configuracoes", "items": [
+              { "type": "default", "layout": "0,0,12,1", "color": "msx-glass", "icon": "msx-white:playlist-add", "label": "Adicionar playlist",
+                "action": "search:url?https://benzac.de{url}",
+                "data": { "headline": "Adicionar playlist", "placeholder": "Cole a URL da lista M3U" } },
+              { "type": "default", "layout": "0,1,12,1", "color": "msx-glass", "icon": "msx-white:refresh", "label": "Recarregar lista", "action": "reload:content" },
+              { "type": "default", "layout": "0,2,12,1", "color": "msx-glass", "icon": "msx-white:account-circle", "label": "Conta", "action": "content:data",
+                "data": { "type": "list", "headline": "Conta", "items": [
+                  { "type": "control", "layout": "0,0,12,1", "color": "msx-glass", "titleHeader": "Usuario", "title": "430867" },
+                  { "type": "control", "layout": "0,1,12,1", "color": "msx-glass", "titleHeader": "Servidor", "title": "zpinfinity.com" },
+                  { "type": "control", "layout": "0,2,12,1", "color": "msx-glass", "titleHeader": "Site", "title": "https://rxpurple.com", "action": "link:window:https://rxpurple.com" }
+                ] } },
+              { "type": "default", "layout": "0,3,12,1", "color": "msx-glass", "icon": "msx-white:exit-to-app", "label": "Sair", "action": "exit" }
+            ] }
+          },
+          {
+            "type": "default", "layout": "1,0,8,1", "title": "Minha Menina", "color": "#E8322A", "titleFooter": "Genero: Drama",
+            "action": "content:user:https://benzac.de"
+          },
+          {
+            "type": "default", "layout": "1,1,7,2",
+            "text": "A historia de uma garota esperta de oito anos que enfrenta uma doenca rara e a luta do pai para salvar a filha. Poderao os dois se tornarem uma familia?"
+          },
+          {
+            "type": "default", "layout": "1,3,2,1", "color": "#D6E032", "icon": "msx-white:play-arrow", "label": "ASSISTIR", "focus": true,
+            "action": "content:user:https://benzac.de"
+          },
+          { "type": "default", "layout": "9,0,2,3", "color": "#C9A227", "title": "MINHA MENINA", "alignment": "center", "imageFiller": "cover" },
+          { "type": "space", "layout": "1,4,10,1", "title": "O que vamos assistir hoje?" },
+          { "type": "default", "layout": "1,5,2,1", "color": "#B0161B", "title": "NETFLIX", "alignment": "center", "action": "link:window:https://netflix.com" },
+          { "type": "default", "layout": "3,5,2,1", "color": "#0F79AF", "title": "prime video", "alignment": "center", "action": "link:window:https://primevideo.com" },
+          { "type": "default", "layout": "5,5,2,1", "color": "#113CCF", "title": "Disney+", "alignment": "center", "action": "link:window:https://disneyplus.com" },
+          { "type": "default", "layout": "7,5,2,1", "color": "#E6002D", "title": "globoplay", "alignment": "center", "action": "link:window:https://globo.com" },
+          { "type": "default", "layout": "9,5,2,1", "color": "#0057B8", "title": "STAR+", "alignment": "center", "action": "link:window:https://starplus.com" }
+        ]
+      }
+    ]
+  }
 }
