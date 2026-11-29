@@ -1,7 +1,9 @@
 {
-  "name": "Player Glass Neon",
-  "version": "1.0",
-  "author": "Seu Nome",
-  "start": "https://github.com/djwilliammods/djwilliammods.github.io/main/start.json",
-  "description": "Player Glass Neon para M3U e Xtream"
+  "name": "Dj William",
+  "version": "2.0.3",
+  "parameter": "menu:https://djwilliammods.github.io/menu.json",
+  "launcher": {
+    "icon": "live-tv",
+    "color": "msx-black-soft"
+  }
 }
