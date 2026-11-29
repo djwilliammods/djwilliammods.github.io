@@ -1,8 +1,7 @@
 {
   "name": "Dj William",
   "version": "2.0.3",
-  "parameter": "content:data",
-  "data": {
+  "parameter": "content:https://github.io": {
     "type": "pages",
     "start": 0,
     "cache": true,
