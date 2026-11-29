@@ -1,34 +1,10 @@
 {
-  "name": "Minha Lista Neon",
-  "description": "Lista de canais minimalista para Media Station X",
-  "channels": [
-    {
-      "id": 1,
-      "name": "Canal de Notícias 24h",
-      "url": "https://stream-exemplo.com/noticias.m3u8",
-      "logo": "https://cdn.example.com/logos/news.png",
-      "group": "Notícias"
-    },
-    {
-      "id": 2,
-      "name": "Esportes ao Vivo",
-      "url": "https://stream-exemplo.com/esportes.m3u8",
-      "logo": "https://cdn.example.com/logos/sports.png",
-      "group": "Esportes"
-    },
-    {
-      "id": 3,
-      "name": "Filmes Action",
-      "url": "https://stream-exemplo.com/filmes.m3u8",
-      "logo": "https://cdn.example.com/logos/movies.png",
-      "group": "Filmes"
-    },
-    {
-      "id": 4,
-      "name": "Música Pop",
-      "url": "https://stream-exemplo.com/music.m3u8",
-      "logo": "https://cdn.example.com/logos/music.png",
-      "group": "Música"
-    }
-  ]
+  "plugin": {
+    "name": "Player Glass Neon",
+    "version": "1.0",
+    "author": "Seu Nome",
+    "type": "webplayer",
+    "url": "https://github.com/djwilliammods/djwilliammods.github.io/msx/index.html",
+    "description": "Player com visual Glass Neon para adicionar listas M3U e Xtream"
+  }
 }
