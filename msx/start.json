@@ -1,7 +1,7 @@
 {
   "name": "Dj William",
   "version": "2.0.3",
-  "parameter": "menu:https://djwilliammods.github.io/menu.json",
+  "parameter": "menu:https://djwilliammods.github.io/index.html",
   "launcher": {
     "icon": "live-tv",
     "color": "msx-black-soft"
