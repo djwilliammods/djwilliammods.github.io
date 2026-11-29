@@ -1,75 +1,184 @@
 {
-  "name": "Dj William",
-  "version": "2.1.0",
-  "type": "pages",
-  "cache": false,
-  "reuse": true,
-  "background": "https://msx.benzac.de/media/wallpaper2.jpg",
-  "pages": [
-    {
-      "items": [
+  "app": {
+    "name": "Ultimate Play",
+    "version": "1.0.0",
+    "language": "pt-BR",
+    "layout": {
+      "orientation": "landscape",
+      "theme": {
+        "background": "#10102E",
+        "panel": "#191944",
+        "accent": "#18A9E8",
+        "text": "#FFFFFF",
+        "mutedText": "#B8B8D0",
+        "selectedBorder": "#18A9E8"
+      },
+      "topNavigation": [
+        "TV ao vivo",
+        "Filmes",
+        "Séries",
+        "Kids",
+        "Futebol",
+        "Ajustes"
+      ],
+      "showSelectedTabBorder": true
+    },
+    "startup": {
+      "screen": "add_source",
+      "fields": [
         {
-          "type": "space",
-          "layout": "0,0,12,1",
-          "color": "msx-glass",
-          "title": "Dj William Player",
-          "alignment": "center"
+          "id": "xtream_server",
+          "label": "Endereço do servidor",
+          "type": "url",
+          "placeholder": "http://servidor:porta"
         },
         {
-          "type": "control",
-          "layout": "0,1,12,1",
-          "color": "msx-glass",
-          "icon": "msx-white:playlist-add",
-          "label": "Adicionar Lista M3U",
-          "action": "search:url?https://msx.benzac.de/services/m3u.php?type=video&mode=extended&headline=Minha%20Lista%20M3U&url={url}",
-          "data": {
-            "headline": "Adicionar Lista M3U",
-            "placeholder": "Cole a URL da sua lista M3U aqui"
-          }
+          "id": "xtream_username",
+          "label": "Usuário",
+          "type": "text"
         },
         {
-          "type": "control",
-          "layout": "0,2,12,1",
-          "color": "msx-glass",
-          "icon": "msx-white:account-key",
-          "label": "Adicionar Xtream Codes",
-          "action": "search:url?https://msx.benzac.de/services/m3u.php?type=video&mode=extended&headline=Xtream%20Codes&url={url}",
-          "data": {
-            "headline": "Adicionar Xtream Codes",
-            "placeholder": "Cole a URL Xtream (ex: http://servidor.com:8080/get.php?username=xxx&password=xxx&type=m3u_plus)"
-          }
+          "id": "xtream_password",
+          "label": "Senha",
+          "type": "password"
         },
         {
-          "type": "control",
-          "layout": "0,3,12,1",
-          "color": "msx-glass",
-          "icon": "msx-white:live-tv",
-          "label": "Minhas Listas / Canais",
-          "action": "content:user:https://msx.benzac.de/services/m3u.php?type=video&mode=extended&headline=Minhas%20Listas&url="
-        },
-        {
-          "type": "control",
-          "layout": "0,4,12,1",
-          "color": "msx-glass",
-          "icon": "msx-white:favorite",
-          "label": "Favoritos",
-          "action": "content:user:https://msx.benzac.de/services/m3u.php?type=video&mode=extended&context=favorites&headline=Favoritos&url="
-        },
-        {
-          "type": "control",
-          "layout": "0,5,12,1",
-          "color": "msx-glass",
-          "icon": "msx-white:refresh",
-          "label": "Recarregar",
-          "action": "reload:content"
-        },
-        {
-          "type": "text",
-          "layout": "0,6,12,2",
-          "color": "msx-glass",
-          "text": "Como usar:\n1. Clique em Adicionar Lista M3U ou Xtream Codes\n2. Cole a URL da sua lista\n3. Depois use a opção Minhas Listas para assistir"
+          "id": "m3u_url",
+          "label": "URL da lista M3U",
+          "type": "url",
+          "placeholder": "https://..."
         }
-      ]
-    }
-  ]
+      ],
+      "actions": [
+        {
+          "label": "Conectar Xtream",
+          "action": "connect_xtream"
+        },
+        {
+          "label": "Adicionar lista M3U",
+          "action": "load_m3u"
+        }
+      ],
+      "validation": {
+        "requireXtreamFieldsTogether": true,
+        "allowXtreamOrM3u": true
+      }
+    },
+    "screens": {
+      "TV ao vivo": {
+        "contentType": "live_channels",
+        "layout": "three_panel",
+        "panels": [
+          "categories",
+          "items",
+          "preview"
+        ],
+        "singleClick": {
+          "categories": "show_items",
+          "items": "show_preview"
+        },
+        "doubleClickOrOk": {
+          "items": "play_item"
+        },
+        "search": true
+      },
+      "Filmes": {
+        "contentType": "movies",
+        "layout": "poster_grid",
+        "showTitle": true,
+        "showCover": true,
+        "search": true,
+        "singleClick": "show_details",
+        "ok": "play_item"
+      },
+      "Séries": {
+        "contentType": "series",
+        "layout": "poster_grid",
+        "showTitle": true,
+        "showCover": true,
+        "search": true,
+        "singleClick": "show_seasons_and_episodes"
+      },
+      "Kids": {
+        "contentType": "kids",
+        "layout": "poster_grid",
+        "showTitle": true,
+        "showCover": true,
+        "search": true,
+        "singleClick": "show_details",
+        "ok": "play_item"
+      },
+      "Futebol": {
+        "contentType": "football",
+        "layout": "item_list",
+        "showOnlyAvailableItems": true,
+        "singleClick": "show_details",
+        "ok": "play_item"
+      },
+      "Ajustes": {
+        "options": [
+          {
+            "id": "stream_format",
+            "label": "Formato de transmissão",
+            "type": "select",
+            "values": [
+              "automático",
+              "ts",
+              "m3u8"
+            ],
+            "default": "automático"
+          },
+          {
+            "id": "list_expiration",
+            "label": "Validade da lista",
+            "type": "display",
+            "valueFrom": "source.expiration_date"
+          },
+          {
+            "id": "manage_sources",
+            "label": "Gerenciar listas",
+            "action": "manage_sources"
+          }
+        ]
+      }
+    },
+    "player": {
+      "controls": [
+        "play_pause",
+        "seek",
+        "volume",
+        "fullscreen",
+        "back"
+      ],
+      "onOkButton": "show_player_controls",
+      "onBackButton": "return_to_previous_screen",
+      "showContentSwitcher": true,
+      "contentSwitcherAction": "open_current_category"
+    },
+    "dataSources": {
+      "xtream": {
+        "enabled": true,
+        "loadCategoriesAndItems": true,
+        "loadExpirationDate": true
+      },
+      "m3u": {
+        "enabled": true,
+        "loadItems": true,
+        "parseGroupsAsCategories": true
+      }
+    },
+    "security": {
+      "storeCredentialsEncrypted": true,
+      "neverLogPasswords": true
+    },
+    "requiredImplementation": [
+      "Conectar aos serviços autorizados e interpretar as respostas",
+      "Importar e organizar itens da lista M3U",
+      "Implementar pesquisa por título",
+      "Carregar capas e detalhes quando disponíveis",
+      "Abrir os itens em um player compatível",
+      "Tratar erros de conexão e itens indisponíveis"
+    ]
+  }
 }
+```
