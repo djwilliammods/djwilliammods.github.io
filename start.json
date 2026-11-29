@@ -2,6 +2,7 @@
   "name": "Dj William",
   "version": "2.0.3",
   "type": "pages",
+  "start": 0,
   "cache": true,
   "reuse": true,
   "background": "https://msx.benzac.de/media/wallpaper2.jpg",
@@ -11,15 +12,14 @@
         { "type": "space", "layout": "0,0,1,1", "color": "msx-glass", "title": "Dj William", "alignment": "center" },
         {
           "type": "button", "layout": "0,1,1,1", "icon": "msx-white:search", "iconSize": "large",
-          "action": "search:url?https://msx.benzac.de/services/m3u.php?type=video&mode=extended&headline=Busca&url={url}",
+          "action": "search:url?https://msx.benzac.de/services/m3u.php?type=video&mode=extended&headline=Busca&url=http%3A%2F%2Fzpinfinity.com%3A80%2Fget.php%3Fusername%3D430867%26password%3DJArFP7%26type%3Dm3u_plus%26output%3Dts",
           "data": { "headline": "Buscar", "placeholder": "Nome do canal, filme ou serie" }
-        },
-        {
+        },{
           "type": "button", "layout": "0,2,1,1", "icon": "msx-white:live-tv", "iconSize": "large",
           "action": "content:data",
           "data": { "type": "list", "headline": "TV", "items": [
             { "type": "control", "layout": "0,0,12,1", "color": "msx-glass", "icon": "msx-white:search", "label": "Buscar canal",
-              "action": "search:url?https://msx.benzac.de/services/m3u.php?type=video&mode=extended&headline=Busca%20TV&url={url}",
+              "action": "search:url?https://msx.benzac.de/services/m3u.php?type=video&mode=extended&headline=Busca%20TV&url=http%3A%2F%2Fzpinfinity.com%3A80%2Fget.php%3Fusername%3D430867%26password%3DJArFP7%26type%3Dm3u_plus%26output%3Dts",
               "data": { "headline": "Buscar canal", "placeholder": "Digite o nome do canal" } },
             { "type": "control", "layout": "0,1,12,1", "color": "msx-glass", "icon": "msx-white:favorite", "label": "Favoritos",
               "action": "content:user:https://msx.benzac.de/services/m3u.php?type=video&mode=extended&context=favorites&headline=Favoritos%20TV&url=http%3A%2F%2Fzpinfinity.com%3A80%2Fget.php%3Fusername%3D430867%26password%3DJArFP7%26type%3Dm3u_plus%26output%3Dts" },
@@ -34,7 +34,7 @@
           "action": "content:data",
           "data": { "type": "list", "headline": "Filmes", "items": [
             { "type": "control", "layout": "0,0,12,1", "color": "msx-glass", "icon": "msx-white:search", "label": "Buscar filme",
-              "action": "search:url?https://msx.benzac.de/services/m3u.php?type=video&mode=extended&headline=Busca%20Filmes&url={url}",
+              "action": "search:url?https://msx.benzac.de/services/m3u.php?type=video&mode=extended&headline=Busca%20Filmes&url=http%3A%2F%2Fzpinfinity.com%3A80%2Fget.php%3Fusername%3D430867%26password%3DJArFP7%26type%3Dm3u_plus%26output%3Dts",
               "data": { "headline": "Buscar filme", "placeholder": "Digite o nome do filme" } },
             { "type": "control", "layout": "0,1,12,1", "color": "msx-glass", "icon": "msx-white:favorite", "label": "Favoritos",
               "action": "content:user:https://msx.benzac.de/services/m3u.php?type=video&mode=extended&context=favorites&headline=Favoritos%20Filmes&url=http%3A%2F%2Fzpinfinity.com%3A80%2Fget.php%3Fusername%3D430867%26password%3DJArFP7%26type%3Dm3u_plus%26output%3Dts" },
@@ -47,7 +47,7 @@
           "action": "content:data",
           "data": { "type": "list", "headline": "Series", "items": [
             { "type": "control", "layout": "0,0,12,1", "color": "msx-glass", "icon": "msx-white:search", "label": "Buscar serie",
-              "action": "search:url?https://msx.benzac.de/services/m3u.php?type=video&mode=extended&headline=Busca%20Series&url={url}",
+              "action": "search:url?https://msx.benzac.de/services/m3u.php?type=video&mode=extended&headline=Busca%20Series&url=http%3A%2F%2Fzpinfinity.com%3A80%2Fget.php%3Fusername%3D430867%26password%3DJArFP7%26type%3Dm3u_plus%26output%3Dts",
               "data": { "headline": "Buscar serie", "placeholder": "Digite o nome da serie" } },
             { "type": "control", "layout": "0,1,12,1", "color": "msx-glass", "icon": "msx-white:favorite", "label": "Favoritos",
               "action": "content:user:https://msx.benzac.de/services/m3u.php?type=video&mode=extended&context=favorites&headline=Favoritos%20Series&url=http%3A%2F%2Fzpinfinity.com%3A80%2Fget.php%3Fusername%3D430867%26password%3DJArFP7%26type%3Dm3u_plus%26output%3Dts" },
@@ -60,7 +60,7 @@
           "action": "content:data",
           "data": { "type": "list", "headline": "Configuracoes", "items": [
             { "type": "default", "layout": "0,0,12,1", "color": "msx-glass", "icon": "msx-white:playlist-add", "label": "Adicionar playlist",
-              "action": "search:url?https://msx.benzac.de/services/m3u.php?type=video&mode=extended&headline=Minha%20lista&url={url}",
+              "action": "search:url?https://msx.benzac.de/services/m3u.php?type=video&mode=extended&headline=Minha%20lista&url=http%3A%2F%2Fzpinfinity.com%3A80%2Fget.php%3Fusername%3D430867%26password%3DJArFP7%26type%3Dm3u_plus%26output%3Dts",
               "data": { "headline": "Adicionar playlist", "placeholder": "Cole a URL da lista M3U" } },
             { "type": "default", "layout": "0,1,12,1", "color": "msx-glass", "icon": "msx-white:refresh", "label": "Recarregar lista", "action": "reload:content" },
             { "type": "default", "layout": "0,2,12,1", "color": "msx-glass", "icon": "msx-white:account-circle", "label": "Conta", "action": "content:data",
