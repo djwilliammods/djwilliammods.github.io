@@ -1,562 +1,450 @@
 {
-  "app": {
-    "id": "ultimate_play",
-    "name": "Ultimate Play",
-    "version": "1.0.0",
-    "description": "Leitor de playlists Xtream & M3U com categorias avançadas",
-    "author": "SeuNome",
-    "entry": "home",
-    "theme": {
-      "primaryColor": "#0d47a1",
-      "accentColor": "#ffab00",
-      "backgroundColor": "#ffffff",
-      "fontFamily": "Roboto"
+  "name": "Ultimate Play",
+  "version": "1.0.0",
+  "description": "Leitor de listas M3U e Xtream para Media Station X",
+  "author": "ChatGPT",
+  "type": "app",
+  "entry": "ui",
+  "ui": {
+    "layout": "vertical",
+    "components": [
+      {
+        "type": "toolbar",
+        "title": "Ultimate Play",
+        "logo": "https://i.imgur.com/6R8b8zO.png"
+      },
+      {
+        "type": "tabs",
+        "id": "mainTabs",
+        "tabs": [
+          { "id": "tabLive",   "title": "Canais",   "icon": "tv" },
+          { "id": "tabMovies", "title": "Filmes",   "icon": "film" },
+          { "id": "tabSeries", "title": "Séries",   "icon": "series" },
+          { "id": "tabKids",   "title": "Kids",     "icon": "kids" },
+          { "id": "tabSport",  "title": "Futebol",  "icon": "soccer" },
+          { "id": "tabSettings","title": "Ajustes", "icon": "settings" }
+        ],
+        "default": "tabLive"
+      },
+
+      /* ====  Tela de Configuração (aparece na primeira aba) ==== */
+      {
+        "type": "section",
+        "id": "configSection",
+        "title": "Configuração da Lista",
+        "components": [
+          {
+            "type": "input",
+            "id": "inputM3U",
+            "label": "URL da Lista M3U",
+            "placeholder": "https://exemplo.com/playlist.m3u",
+            "icon": "link"
+          },
+          {
+            "type": "input",
+            "id": "inputXtreamURL",
+            "label": "URL Base do Xtream (ex: https://xtream.example.com)",
+            "placeholder": "https://xtream.example.com",
+            "icon": "link"
+          },
+          {
+            "type": "input",
+            "id": "inputUser",
+            "label": "Usuário Xtream",
+            "placeholder": "username",
+            "icon": "person"
+          },
+          {
+            "type": "password",
+            "id": "inputPass",
+            "label": "Senha Xtream",
+            "placeholder": "senha",
+            "icon": "lock"
+          },
+          {
+            "type": "button",
+            "id": "btnSaveConfig",
+            "text": "Salvar & Carregar",
+            "icon": "save",
+            "action": "saveConfig"
+          }
+        ]
+      },
+
+      /* ====  Containers onde os conteúdos serão inseridos ==== */
+      {
+        "type": "list",
+        "id": "listLive",
+        "title": "TV ao Vivo",
+        "emptyMessage": "Nenhum canal encontrado. Adicione uma lista acima.",
+        "search": true,
+        "itemTemplate": {
+          "type": "row",
+          "components": [
+            { "type": "image", "src": "{{icon}}", "size": "small", "fallback": "https://i.imgur.com/7xT0Z5G.png" },
+            { "type": "text", "value": "{{name}}", "style": "bold" },
+            { "type": "text", "value": "{{category}}", "style": "italic", "color": "#777" }
+          ],
+          "action": "playChannel"
+        }
+      },
+
+      {
+        "type": "list",
+        "id": "listMovies",
+        "title": "Filmes",
+        "emptyMessage": "Nenhum filme encontrado.",
+        "search": true,
+        "itemTemplate": {
+          "type": "grid",
+          "components": [
+            { "type": "image", "src": "{{poster}}", "size": "medium", "fallback": "https://i.imgur.com/7xT0Z5G.png" },
+            { "type": "text", "value": "{{title}}", "style": "bold", "align": "center" }
+          ],
+          "action": "playMovie"
+        }
+      },
+
+      {
+        "type": "list",
+        "id": "listSeries",
+        "title": "Séries",
+        "emptyMessage": "Nenhuma série encontrada.",
+        "search": true,
+        "itemTemplate": {
+          "type": "grid",
+          "components": [
+            { "type": "image", "src": "{{poster}}", "size": "medium", "fallback": "https://i.imgur.com/7xT0Z5G.png" },
+            { "type": "text", "value": "{{title}}", "style": "bold", "align": "center" }
+          ],
+          "action": "playSeries"
+        }
+      },
+
+      {
+        "type": "list",
+        "id": "listKids",
+        "title": "Kids",
+        "emptyMessage": "Nenhum desenho encontrado.",
+        "search": true,
+        "itemTemplate": {
+          "type": "grid",
+          "components": [
+            { "type": "image", "src": "{{poster}}", "size": "medium", "fallback": "https://i.imgur.com/7--- BEGIN BLOCK 2 ---
+{
+  "script": {
+    "actions": {
+      /* ==============================================================
+         1️⃣  Salvar a configuração (M3U ou Xtream) e iniciar o parsing
+         ============================================================== */
+      "saveConfig": {
+        "type": "js",
+        "code": "
+          (function () {
+            const m3uUrl   = UI.getValue('inputM3U').trim();
+            const xtUrl    = UI.getValue('inputXtreamURL').trim().replace(/\\/*$/,'');
+            const user     = UI.getValue('inputUser').trim();
+            const pass     = UI.getValue('inputPass').trim();
+
+            // Guardar tudo no localStorage para reutilizar depois
+            const cfg = { m3uUrl, xtUrl, user, pass };
+            localStorage.setItem('ultimatePlayConfig', JSON.stringify(cfg));
+
+            // Limpar listas anteriores
+            UI.clearList('listLive');
+            UI.clearList('listMovies');
+            UI.clearList('listSeries');
+            UI.clearList('listKids');
+            UI.clearList('listSport');
+
+            // Se houver M3U, carregar diretamente
+            if (m3uUrl) {
+              fetch(m3uUrl)
+                .then(r => r.text())
+                .then(data => parseM3U(data))
+                .catch(err => UI.alert('Erro ao baixar M3U: ' + err));
+            }
+            // Se houver Xtream, usar a API para obter a playlist
+            else if (xtUrl && user && pass) {
+              // Primeiro obter token
+              const tokenUrl = `${xtUrl}/player_api.php?username=${encodeURIComponent(user)}&password=${encodeURIComponent(pass)}&type=m3u_plus`;
+              fetch(tokenUrl)
+                .then(r => r.text())
+                .then(m3uData => parseM3U(m3uData, xtUrl, user, pass))
+                .catch(err => UI.alert('Erro ao conectar no Xtream: ' + err));
+            } else {
+              UI.toast('Preencha URL M3U ou os dados do Xtream.');
+            }
+          })();
+        "
+      },
+
+      /* ==============================================================
+         2️⃣  Parser da playlist M3U (compatível com Xtream‑plus)
+         ============================================================== */
+      "parseM3U": {
+        "type": "js",
+        "code": "
+          (function (raw, baseUrl = '', usr = '', pwd = '') {
+            // Função auxiliar para extrair atributo entre aspas
+            const getAttr = (line, attr) => {
+              const re = new RegExp(`${attr}=\"([^\"]+)\"`);
+              const m  = line.match(re);
+              return m ? m[1] : '';
+            };
+
+            const lines = raw.split(/\\r?\\n/);
+            let current = null;
+            const live    = [];
+            const movies  = [];
+            const series  = [];
+            const kids    = [];
+            const sport   = [];
+
+            lines.forEach(l => {
+              if (l.startsWith('#EXTINF:')) {
+                // Exemplo: #EXTINF:-1 tvg-id=\"\" tvg-name=\"\" tvg-logo=\"\" group-title=\"TV\" ,Canal 1
+                const name     = l.split(',')[1] ? l.split(',')[1].trim() : 'Sem nome';
+                const logo     = getAttr(l, 'tvg-logo');
+                const group    = getAttr(l, 'group-title').toLowerCase();
+
+                current = { name, logo, group };
+              } else if (l && !l.startsWith('#') && current) {
+                // Monta URL completa se for Xtream‑plus (precisa de token)
+                let url = l.trim();
+                if (baseUrl) {
+                  // Xtream usa token no próprio link, então nada a fazer
+                } else if (!url.startsWith('http')) {
+                  // URL relativa na M3U padrão
+                  url = (baseUrl.endsWith('/') ? baseUrl : baseUrl + '/') + url;
+                }
+
+                // Classificar
+                const item = { 
+                  name: current.name, 
+                  icon: current.logo || 'https://i.imgur.com/7xT0Z5G.png',
+                  url,
+                  category: current.group
+                };
+
+                // Detectar tipo (live, movie, series, kids, sport) via group‑title
+                if (current.group.includes('movie')) movies.push(item);
+                else if (current.group.includes('serie') || current.group.includes('series')) series.push(item);
+                else if (current.group.includes('kid') || current.group.includes('children')) kids.push(item);
+                else if (current.group.includes('sport') || current.group.includes('football')) sport.push(item);
+                else live.push(item);
+
+                current = null;
+              }
+            });
+
+            // Guardar nos arrays de UI
+            UI.setList('listLive',   live);
+            UI.setList('listMovies', movies);
+            UI.setList('listSeries', series);
+            UI.setList('listKids',   kids);
+            UI.setList('listSport',  sport);
+
+            // Atualiza validade (para Xtream tenta obter data do token)
+            if (baseUrl) {
+              // O token já está embutido na URL, mas a API não devolve validade.
+              // Vamos mostrar a data atual como referência.
+              UI.setValue('listExpiry', new Date().toLocaleDateString());
+            } else {
+              UI.setValue('listExpiry', 'Lista M3U carregada');
+            }
+          })();
+        "
+      },
+
+      /* ==============================================================
+         3️⃣  Ações de reprodução (canais, filmes, séries, kids, sport)
+         ============================================================== */
+      "playChannel": {
+        "type": "js",
+        "code": "
+          (function (item) {
+            const format = UI.getValue('selectFormat');
+            let url = item.url;
+            if (format !== 'auto') {
+              // Troca a extensão, se possível
+              url = url.replace(/\\.ts|\\.m3u8/gi, format);
+            }
+            openPlayer(url, item.name);
+          })();
+        "
+      },
+
+      "playMovie": {
+        "type": "js",
+        "code": "
+          (function (item) {
+            const format = UI.getValue('selectFormat');
+            let url = item.url;
+            if (format !== 'auto') url = url.replace(/\\.ts|\\.m3u8/gi, format);
+            openPlayer(url, item.title);
+          })();
+        "
+      },
+
+      "playSeries": {
+        "type": "js",
+        "code": "
+          (function (item) {
+            const format = UI.getValue('selectFormat');
+            let url = item.url;
+            if (format !== 'auto') url = url.replace(/\\.ts|\\.m3u8/gi, format);
+            openPlayer(url, item.title);
+          })();
+        "
+      },
+
+      "playKids": {
+        "type": "js",
+        "code": "
+          (function (item) {
+            const format = UI.getValue('selectFormat');
+            let url = item.url;
+            if (format !== 'auto') url = url.replace(/\\.ts|\\.m3u8/gi, format);
+            openPlayer(url, item.title);
+          })();
+        "
+      },
+
+      "playSport": {
+        "type": "js",
+        "code": "
+          (function (item) {
+            const format = UI.getValue('selectFormat');
+            let url = item.url;
+            if (format !== 'auto') url = url.replace(/\\.ts|\\.m3u8/gi, format);
+            openPlayer(url, item.title);
+          })();
+        "
+      },
+
+      /* ==============================================================
+         4️⃣  Trocar formato de streaming (auto / .ts / .m3u8)
+         ============================================================== */
+      "changeFormat": {
+        "type": "js",
+        "code": "
+          (function () {
+            UI.toast('Formato alterado para: ' + UI.getValue('selectFormat'));
+          })();
+        "
+      },
+
+      /* ==============================================================
+         5️⃣  Limpar tudo (localStorage + UI)
+         ============================================================== */
+      "clearStorage": {
+        "type": "js",
+        "code": "
+          (function () {
+            if (confirm('Deseja realmente limpar todos os dados salvos?')) {
+              localStorage.removeItem('ultimatePlayConfig');
+              UI.clearList('listLive');
+              UI.clearList('listMovies');
+              UI.clearList('listSeries');
+              UI.clearList('listKids');--- BEGIN BLOCK 3 ---
+{
+  "style": {
+    "global": {
+      "fontFamily": "'Helvetica Neue', Arial, sans-serif",
+      "backgroundColor": "#0d0d0d",
+      "color": "#f0f0f0"
     },
 
-    /* -------------------------------------------------
-       ───  TELAS  ───────────────────────────────────────
-    ------------------------------------------------- */
-    "screens": [
-      /* ---------- HOME ---------- */
-      {
-        "id": "home",
-        "type": "view",
-        "layout": {
-          "type": "column",
-          "spacing": 12,
-          "padding": 16,
-          "children": [
-            {
-              "type": "text",
-              "id": "title",
-              "value": "Ultimate Play",
-              "style": { "fontSize": 24, "fontWeight": "bold", "color": "#0d47a1" }
-            },
-            {
-              "type": "input",
-              "id": "xtream_url",
-              "label": "URL Xtream",
-              "placeholder": "http://exemplo.com:25461",
-              "keyboard": "url"
-            },
-            {
-              "type": "input",
-              "id": "xtream_user",
-              "label": "Usuário",
-              "placeholder": "login",
-              "keyboard": "default"
-            },
-            {
-              "type": "input",
-              "id": "xtream_pass",
-              "label": "Senha",
-              "placeholder": "senha",
-              "keyboard": "default",
-              "secure": true
-            },
-            {
-              "type": "input",
-              "id": "m3u_url",
-              "label": "URL da Lista M3U",
-              "placeholder": "http://exemplo.com/lista.m3u",
-              "keyboard": "url"
-            },
-            {
-              "type": "button",
-              "id": "btn_load",
-              "label": "Carregar",
-              "style": { "backgroundColor": "#ffab00", "color": "#000000" },
-              "action": {
-                "type": "script",
-                "script": "loadPlaylists()"
-              }
-            },
-            { "type": "divider" },
-            {
-              "type": "row",
-              "id": "menu_bar",
-              "spacing": 8,
-              "children": [
-                { "type": "button", "id": "menu_channels", "label": "Canais", "action": { "navigate": "channels" } },
-                { "type": "button", "id": "menu_movies",   "label": "Filmes",  "action": { "navigate": "movies" } },
-                { "type": "button", "id": "menu_series",   "label": "Séries",  "action": { "navigate": "series" } },
-                { "type": "button", "id": "menu_kids",     "label": "Kids",    "action": { "navigate": "kids" } },
-                { "type": "button", "id": "menu_sports",   "label": "Futebol", "action": { "navigate": "sports" } },
-                { "type": "button", "id": "menu_settings", "label": "Ajustes", "action": { "navigate": "settings" } }
-              ]
-            }
-          ]
-        }
-      },
+    "toolbar": {
+      "backgroundColor": "#1a1a1a",
+      "height": "56px",
+      "color": "#ffffff",
+      "boxShadow": "0 2px 4px rgba(0,0,0,0.4)"
+    },
 
-      /* ---------- CATEGORIA: CANAIS ---------- */
-      {
-        "id": "channels",
-        "type": "view",
-        "layout": {
-          "type": "column",
-          "spacing": 8,
-          "padding": 12,
-          "children": [
-            {
-              "type": "text",
-              "value": "TV ao Vivo",
-              "style": { "fontSize": 22, "fontWeight": "bold", "color": "#0d47a1" }
-            },
-            {
-              "type": "search",
-              "id": "search_channels",
-              "placeholder": "Buscar canal...",
-              "onChange": { "filter": "channels_list", "field": "name" }
-            },
-            {
-              "type": "list",
-              "id": "channels_list",
-              "itemLayout": {
-                "type": "row",
-                "spacing": 6,
-                "children": [
-                  { "type": "image", "source": "{logo}", "size": 48, "cornerRadius": 4 },
-                  { "type": "text", "value": "{name}", "style": { "fontSize": 16 } }
-                ]
-              },
-              "onItemTap": {
-                "action": {
-                  "type": "navigate",
-                  "target": "player",
-                  "params": { "streamUrl": "{url}" }
-                }
-              }
-            }
-          ]
-        }
-      },
+    "tabs": {
+      "backgroundColor": "#1e1e1e",
+      "activeColor": "#ff9800",
+      "inactiveColor": "#777",
+      "borderBottom": "2px solid #ff9800"
+    },
 
-      /* ---------- CATEGORIA: FILMES ---------- */
-      {
-        "id": "movies",
-        "type": "view",
-        "layout": {
-          "type": "column",
-          "spacing": 8,
-          "padding": 12,
-          "children": [
-            {
-              "type": "text",
-              "value": "Filmes",
-              "style": { "fontSize": 22, "fontWeight": "bold", "color": "#0d47a1" }
-            },
-            {
-              "type": "search",
-              "id": "search_movies",
-              "placeholder": "Buscar filme...",
-              "onChange": { "filter": "movies_grid", "field": "title" }
-            },
-            {
-              "type": "grid",
-              "id": "movies_grid",
-              "columns": 3,
-              "spacing": 8,
-              "itemLayout": {
-                "type": "column",
-                "children": [
-                  {
-                    "type": "image",
-                    "source": "{poster}",
-                    "size": 120,
-                    "cornerRadius": 6,
-                    "fit": "cover"
-                  },
-                  {
-                    "type": "text",
-                    "value": "{title}",
-                    "style": { "fontSize": 14, "fontWeight": "medium", "marginTop": 4, "textAlign": "center" },
-                    "maxLines": 2,
-                    "ellipsis": true
-                  }
-                ]
-              },
-              "onItemTap": {
-                "action": {
-                  "type": "navigate",
-                  "target": "player",
-                  "params": { "streamUrl": "{url}" }
-                }
-              }
-            }
-          ]
-        }
-      },
+    "section": {
+      "margin": "16px",
+      "padding": "12px",
+      "borderRadius": "8px",
+      "backgroundColor": "#212121"
+    },
 
-      /* ---------- CATEGORIA: SÉRIES ---------- */
-      {
-        "id": "series",
-        "type": "view",
-        "layout": {
-          "type": "column",
-          "spacing": 8,
-          "padding": 12,
-          "children": [
-            {
-              "type": "text",
-              "value": "Séries",
-              "style": { "fontSize": 22, "fontWeight": "bold", "color": "#0d47a1" }
-            },
-            {
-              "type": "search",
-              "id": "search_series",
-              "placeholder": "Buscar série...",
-              "onChange": { "filter": "series_grid", "field": "title" }
-            },
-            {
-              "type": "grid",
-              "id": "series_grid",
-              "columns": 3,
-              "spacing": 8,
-              "itemLayout": {
-                "type":              "itemLayout": {
-                "type": "column",
-                "children": [
-                  {
-                    "type": "image",
-                    "source": "{poster}",
-                    "size": 120,
-                    "cornerRadius": 6,
-                    "fit": "cover"
-                  },
-                  {
-                    "type": "text",
-                    "value": "{title}",
-                    "style": { "fontSize": 14, "fontWeight": "medium", "marginTop": 4, "textAlign": "center" },
-                    "maxLines": 2,
-                    "ellipsis": true
-                  }
-                ]
-              },
-              "onItemTap": {
-                "action": {
-                  "type": "navigate",
-                  "target": "series_detail",
-                  "params": { "seriesId": "{id}", "title": "{title}" }
-                }
-              }
-            }
-          ]
-        }
-      },
+    "input": {
+      "backgroundColor": "#2b2b2b",
+      "border": "1px solid #444",
+      "borderRadius": "4px",
+      "color": "#fff",
+      "padding": "8px",
+      "marginBottom": "8px"
+    },
 
-      /* ---------- DETALHE DA SÉRIE ---------- */
-      {
-        "id": "series_detail",
-        "type": "view",
-        "layout": {
-          "type": "column",
-          "spacing": 8,
-          "padding": 12,
-          "children": [
-            {
-              "type": "row",
-              "spacing": 8,
-              "children": [
-                { "type": "button", "id": "btn_back_series", "label": "← Voltar", "action": { "navigate": "series" } },
-                { "type": "text", "value": "{title}", "style": { "fontSize": 20, "fontWeight": "bold", "color": "#0d47a1" } }
-              ]
-            },
-            {
-              "type": "text",
-              "value": "Temporadas",
-              "style": { "fontSize": 16, "fontWeight": "medium" }
-            },
-            {
-              "type": "list",
-              "id": "seasons_list",
-              "itemLayout": {
-                "type": "row",
-                "spacing": 6,
-                "children": [
-                  { "type": "text", "value": "Temporada {season}", "style": { "fontSize": 16 } }
-                ]
-              },
-              "onItemTap": {
-                "action": {
-                  "type": "script",
-                  "script": "loadEpisodes({seriesId}, {season})"
-                }
-              }
-            },
-            {
-              "type": "text",
-              "value": "Episódios",
-              "style": { "fontSize": 16, "fontWeight": "medium" }
-            },
-            {
-              "type": "list",
-              "id": "episodes_list",
-              "itemLayout": {
-                "type": "row",
-                "spacing": 6,
-                "children": [
-                  { "type": "text", "value": "{episode}. {episodeTitle}", "style": { "fontSize": 15 } }
-                ]
-              },
-              "onItemTap": {
-                "action": {
-                  "type": "navigate",
-                  "target": "player",
-                  "params": { "streamUrl": "{url}" }
-                }
-              }
-            }
-          ]
-        }
-      },
+    "button": {
+      "backgroundColor": "#ff9800",
+      "color": "#000",
+      "border": "none",
+      "borderRadius": "4px",
+      "padding": "10px 16px",
+      "marginTop": "8px",
+      "cursor": "pointer",
+      "transition": "background 0.2s"
+    },
 
-      /* ---------- CATEGORIA: KIDS ---------- */
-      {
-        "id": "kids",
-        "type": "view",
-        "layout": {
-          "type": "column",
-          "spacing": 8,      "padding": 12,
-      "children": [
-        {
-          "type": "text",
-          "value": "Kids",
-          "style": { "fontSize": 22, "fontWeight": "bold", "color": "#0d47a1" }
-        },
-        {
-          "type": "search",
-          "id": "search_kids",
-          "placeholder": "Buscar conteúdo infantil...",
-          "onChange": { "filter": "kids_grid", "field": "title" }
-        },
-        {
-          "type": "grid",
-          "id": "kids_grid",
-          "columns": 3,
-          "spacing": 8,
-          "itemLayout": {
-            "type": "column",
-            "children": [
-              {
-                "type": "image",
-                "source": "{poster}",
-                "size": 120,
-                "cornerRadius": 6,
-                "fit": "cover"
-              },
-              {
-                "type": "text",
-                "value": "{title}",
-                "style": { "fontSize": 14, "fontWeight": "medium", "marginTop": 4, "textAlign": "center" },
-                "maxLines": 2,
-                "ellipsis": true
-              }
-            ]
-          },
-          "onItemTap": {
-            "action": {
-              "type": "navigate",
-              "target": "player",
-              "params": { "streamUrl": "{url}" }
-            }
-          }
-        }
-      ]
-    }
-  },
+    "button:hover": {
+      "backgroundColor": "#e68a00"
+    },
 
-  /* ---------- CATEGORIA: FUTEBOL / ESPORTES ---------- */
-  {
-    "id": "sports",
-    "type": "view",
-    "layout": {
-      "type": "column",
-      "spacing": 8,
-      "padding": 12,
-      "children": [
-        {
-          "type": "text",
-          "value": "Futebol & Esportes",
-          "style": { "fontSize": 22, "fontWeight": "bold", "color": "#0d47a1" }
-        },
-        {
-          "type": "search",
-          "id": "search_sports",
-          "placeholder": "Buscar evento...",
-          "onChange": { "filter": "sports_list", "field": "name" }
-        },
-        {
-          "type": "list",
-          "id": "sports_list",
-          "itemLayout": {
-            "type": "row",
-            "spacing": 6,
-            "children": [
-              { "type": "image", "source": "{logo}", "size": 48, "cornerRadius": 4 },
-              { "type": "text", "value": "{name}", "style": { "fontSize": 16 } }
-            ]
-          },
-          "onItemTap": {
-            "action": {
-              "type": "navigate",
-              "target": "player",
-              "params": { "streamUrl": "{url}" }
-            }
-          }
-        }
-      ]
-    }
-  },
+    "list": {
+      "backgroundColor": "#1a1a1a",
+      "borderRadius": "6px",
+      "margin": "12px",
+      "padding": "8px"
+    },
 
-  /* ---------- PLAYER ---------- */
-  {
-    "id": "player",
-    "type": "view",
-    "layout": {
-      "type": "column",
-      "spacing": 8,
-      "padding": 0,
-      "children": [
-        {
-          "type": "video",
-          "id": "video_player",
-          "source": "{streamUrl}",
-          "autoplay": true,          "controls": true,
-          "aspectRatio": "16:9"
-        },
-        {
-          "type": "row",
-          "spacing": 8,
-          "padding": 12,
-          "children": [
-            { "type": "button", "id": "btn_back_player", "label": "← Voltar", "action": { "navigate": "home" } },
-            { "type": "button", "id": "btn_fullscreen", "label": "Tela cheia", "action": { "type": "script", "script": "toggleFullscreen()" } }
-          ]
-        }
-      ]
-    }
-  },
+    "listItem": {
+      "backgroundColor": "#262626",
+      "borderRadius": "4px",
+      "marginBottom": "6px",
+      "padding": "6px",
+      "cursor": "pointer",
+      "transition": "background 0.2s"
+    },
 
-  /* ---------- AJUSTES ---------- */
-  {
-    "id": "settings",
-    "type": "view",
-    "layout": {
-      "type": "column",
-      "spacing": 12,
-      "padding": 16,
-      "children": [
-        {
-          "type": "text",
-          "value": "Ajustes",
-          "style": { "fontSize": 22, "fontWeight": "bold", "color": "#0d47a1" }
-        },
-        {
-          "type": "switch",
-          "id": "toggle_autoplay",
-          "label": "Reprodução automática",
-          "value": true
-        },
-        {
-          "type": "switch",
-          "id": "toggle_kids_mode",
-          "label": "Modo Kids (filtrar conteúdo adulto)",
-          "value": false
-        },
-        {
-          "type": "input",
-          "id": "buffer_size",
-          "label": "Tamanho do buffer (ms)",
-          "placeholder": "3000",
-          "keyboard": "numeric"
-        },
-        {
-          "type": "button",
-          "id": "btn_save_settings",
-          "label": "Salvar ajustes",
-          "style": { "backgroundColor": "#ffab"          "type": "button",
-          "id": "btn_save_settings",
-          "label": "Salvar ajustes",
-          "style": { "backgroundColor": "#ffab00", "color": "#000000" },
-          "action": {
-            "type": "script",
-            "script": "saveSettings()"
-          }
-        },
-        {
-          "type": "button",
-          "id": "btn_clear_cache",
-          "label": "Limpar cache",
-          "style": { "backgroundColor": "#e0e0e0", "color": "#000000" },
-          "action": {
-            "type": "script",
-            "script": "clearCache()"
-          }
-        },
-        { "type": "divider" },
-        {
-          "type": "text",
-          "value": "Ultimate Play v1.0.0",
-          "style": { "fontSize": 12, "color": "#888888", "textAlign": "center" }
-        }
-      ]
+    "listItem:hover": {
+      "backgroundColor": "#333"
+    },
+
+    "image": {
+      "borderRadius": "4px"
+    },
+
+    "search": {
+      "icon": "search",
+      "placeholder": "Pesquisar..."
+    },
+
+    "select": {
+      "backgroundColor": "#2b2b2b",
+      "border": "1px solid #444",
+      "borderRadius": "4px",
+      "color": "#fff",
+      "padding": "8px",
+      "marginBottom": "8px"
+    },
+
+    "toast": {
+      "backgroundColor": "#323232",
+      "color": "#fff",
+      "borderRadius": "4px",
+      "padding": "10px 14px"
     }
   }
-],
-
-/* -------------------------------------------------
-   ───  SCRIPTS  ────────────────────────────────────
-------------------------------------------------- */
-"scripts": {
-  "loadPlaylists": {
-    "params": [],
-    "body": [
-      "const url = getInput('xtream_url');",
-      "const user = getInput('xtream_user');",
-      "const pass = getInput('xtream_pass');",
-      "const m3u = getInput('m3u_url');",
-      "if (!url && !m3u) { toast('Informe uma URL Xtream ou uma lista M3U'); return; }",
-      "setState('loading', true);",
-      "try {",
-      "  if (m3u) {",
-      "    const lista = await fetchM3U(m3u);",
-      "    setState('channels', lista.channels);",
-      "    setState('movies', lista.movies);",
-      "    setState('series', lista.series);",
-      "  } else {",
-      "    const base = url.replace(/\\/$/, '');",
-      "    const auth = 'username=' + encodeURIComponent(user) + '&password=' + encodeURIComponent(pass);",
-      "    const live = await fetchJson(base + '/player_api.php?' + auth + '&action=get_live_streams');",
-      "    const vod = await fetchJson(base + '/player_api.php?' + auth + '&action=get_vod_streams');",
-      "    const ser = await fetchJson(base + '/player_api.php?' + auth + '&action=get_series');",
-      "    setState('channels', mapLive(live));",
-      "    setState('movies', mapVod(vod));",
-      "    setState('series', mapSeries(ser));",
-      "  }",
-      "  setState('kids', filtrarKids(getState('movies').concat(getState('series'))));",
-      "  setState('sports', filtrarEsportes(getState('channels')));",
-      "  toast('Listas carregadas com sucesso');",
-      "  navigate('channels');",
-      "} catch (e) {",
-      "  toast('Erro ao carregar: ' + e.message);",
-      "} finally {",
-      "  setState('loading', false);",
-      "}",
-      "setState('kids', filtrarKids(getState('movies').concat(getState('series'))));",
-      "setState('sports', filtrarEsportes(getState('channels')));",
-      "toast('Listas carregadas com sucesso');",
-      "navigate('channels');",
-      "} catch (e) {",
-      "  toast('Erro ao carregar: ' + e.message);",
-      "} finally {",
-      "  setState('loading', false);",
-      "}"
-    ]
-    },
-"loadEpisodes": { "params": ["seriesId", "season"], "body": [ "const base = getInput('xtream_url').replace(/\/$/, '');", "const auth = 'username=' + encodeURIComponent(getInput('xtream_user')) + '&password=' + encodeURIComponent(getInput('xtream_pass'));", "try {", "  const eps = await fetchJson(base + '/player_api.php?' + auth + '&action=get_series_info&series_id=' + seriesId);", "  const lista = (eps.episodes && eps.episodes[season]) ? eps.episodes[season] : [];", "  setState('episodes', lista.map(function (e) {", "    return { episode: e.episode_num, episodeTitle: e.title, url: e.stream_url };", "  }));", "} catch (e) {", "  toast('Erro ao carregar episódios: ' + e.message);", "}" ] },
-"saveSettings": { "params": [], "body": [ "setState('settings', {", "  autoplay: getInput('toggle_autoplay'),", "  kidsMode: getInput('toggle_kids_mode'),", "  bufferSize: parseInt(getInput('buffer_size') || '3000', 10)", "});", "persist('settings', getState('settings'));", "toast('Ajustes salvos');" ] },
-"clearCache": { "params": [], "body": [ "setState('channels', []);", "setState('movies', []);", "setState('series', []);", "setState('kids', []);", "setState('sports', []);", "clearStorage();", "toast('Cache limpo');" ] },
-"toggleFullscreen": { "params": [], "body": [ "const v = getElement('video_player');", "if (v && v.requestFullscreen) { v.requestFullscreen(); }" ] },
-"fetchM3U": { "params": ["url"], "body": [ "const texto = await fetchText(url);", "const linhas = texto.split('\n');", "const channels = [], movies = [], series = [];", "let meta = {};", "for (let i = 0; i < linhas.length; i++) {", "  const l = linhas[i].trim();", "  if (l.startsWith('#EXTINF:')) {", "    const nome = l.substring(l.lastIndexOf(',') + 1).trim();", "    const logo = (l.match(/tvg-logo="([^"])"/)  [])¹  '';", "    const grupo = (l.match(/group-title="([^"])"/)  [])¹  '';", "    meta = { name: nome, logo: logo, group: grupo };", "  } else if (l && !l.startsWith('#')) {", "    const item = { id: l, name: meta.name, logo: meta.logo, group: meta.group, url: l };", "    const g = (meta.group  '').toLowerCase();", "    if (g.includes('filme')  g.includes('movie')  g.includes('vod')) movies.push(item);", "    else if (g.includes('serie')  g.includes('série')) series.push(item);", "    else channels.push(item);", "    meta = {};", "  }", "}", "return { channels: channels, movies: movies, series: series };" ] },
-          
+            }
+        
