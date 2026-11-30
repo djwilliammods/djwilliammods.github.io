@@ -26,8 +26,6 @@
         ],
         "default": "tabLive"
       },
-
-      /* ====  Tela de Configuração (aparece na primeira aba) ==== */
       {
         "type": "section",
         "id": "configSection",
@@ -70,8 +68,6 @@
           }
         ]
       },
-
-      /* ====  Containers onde os conteúdos serão inseridos ==== */
       {
         "type": "list",
         "id": "listLive",
@@ -134,9 +130,6 @@
 {
   "script": {
     "actions": {
-      /* ==============================================================
-         1️⃣  Salvar a configuração (M3U ou Xtream) e iniciar o parsing
-         ============================================================== */
       "saveConfig": {
         "type": "js",
         "code": "
@@ -182,7 +175,7 @@
       /* ==============================================================
          2️⃣  Parser da playlist M3U (compatível com Xtream‑plus)
          ============================================================== */
-      "parseM3U": {
+    {  "parseM3U": 
         "type": "js",
         "code": "
           (function (raw, baseUrl = '', usr = '', pwd = '') {
@@ -256,10 +249,6 @@
           })();
         "
       },
-
-      /* ==============================================================
-         3️⃣  Ações de reprodução (canais, filmes, séries, kids, sport)
-         ============================================================== */
       "playChannel": {
         "type": "js",
         "code": "
@@ -322,10 +311,6 @@
           })();
         "
       },
-
-      /* ==============================================================
-         4️⃣  Trocar formato de streaming (auto / .ts / .m3u8)
-         ============================================================== */
       "changeFormat": {
         "type": "js",
         "code": "
@@ -334,10 +319,6 @@
           })();
         "
       },
-
-      /* ==============================================================
-         5️⃣  Limpar tudo (localStorage + UI)
-         ============================================================== */
       "clearStorage": {
         "type": "js",
         "code": "
@@ -447,4 +428,4 @@
     }
   }
             }
-        
+            
