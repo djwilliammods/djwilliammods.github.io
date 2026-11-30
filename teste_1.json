@@ -1,0 +1,133 @@
+{
+  "name": "Ultimate Play",
+  "version": "1.0",
+  "parameter": "menu:http://msx.benzac.de/info/xml/menu.json",
+  "action": "content:http://msx.benzac.de/info/xml/content.json",
+  "start": "menu:http://msx.benzac.de/info/xml/menu.json",
+  "headline": "Ultimate Play",
+  "background": "#1a1a2e",
+  "menu": [
+    {
+      "id": "menu_canais",
+      "icon": "tv",
+      "label": "CANAIS",
+      "action": "content:http://msx.benzac.de/info/xml/canais.json",
+      "focus": true
+    },
+    {
+      "id": "menu_filmes",
+      "icon": "movie",
+      "label": "FILMES",
+      "action": "content:http://msx.benzac.de/info/xml/filmes.json"
+    },
+    {
+      "id": "menu_series",
+      "icon": "series",
+      "label": "SÉRIES",
+      "action": "content:http://msx.benzac.de/info/xml/series.json"
+    },
+    {
+      "id": "menu_kids",
+      "icon": "kids",
+      "label": "KIDS",
+      "action": "content:http://msx.benzac.de/info/xml/kids.json"
+    },
+    {
+      "id": "menu_futebol",
+      "icon": "sports",
+      "label": "FUTEBOL",
+      "action": "content:http://msx.benzac.de/info/xml/futebol.json"
+    },
+    {
+      "id": "menu_ajustes",
+      "icon": "settings",
+      "label": "AJUSTES",
+      "action": "content:http://msx.benzac.de/info/xml/ajustes.json"
+    }
+  ],
+  "pages": {
+    "canais": {
+      "headline": "TV Ao vivo",
+      "type": "list",
+      "action": "content:http://msx.benzac.de/info/xml/canais_lista.json",
+      "search": true,
+      "items": [
+        { "label": "Adicionar Xtream", "action": "content:http://msx.benzac.de/info/xml/xtream_form.json" },
+        { "label": "Adicionar Lista M3U", "action": "content:http://msx.benzac.de/info/xml/m3u_form.json" }
+      ]
+    },
+    "filmes": {
+      "headline": "Filmes",
+      "type": "list",
+      "search": true,
+      "items": [
+        { "label": "Nenhum filme adicionado", "action": "content:http://msx.benzac.de/info/xml/filmes_lista.json" }
+      ]
+    },
+    "series": {
+      "headline": "Séries",
+      "type": "list",
+      "search": true,
+      "items": [
+        { "label": "Nenhuma série adicionada", "action": "content:http://msx.benzac.de/info/xml/series_lista.json" }
+      ]
+    },
+    "kids": {
+      "headline": "Kids",
+      "type": "list",
+      "search": true,
+      "items": [
+        { "label": "Nenhum desenho adicionado", "action": "content:http://msx.benzac.de/info/xml/kids_lista.json" }
+      ]
+    },
+    "futebol": {
+      "headline": "Futebol",
+      "type": "list",
+      "search": true,
+      "items": [
+        { "label": "Nenhum jogo adicionado", "action": "content:http://msx.benzac.de/info/xml/futebol_lista.json" }
+      ]
+    },
+    "ajustes": {
+      "headline": "Ajustes",
+      "type": "list",
+      "items": [
+        { "label": "Formato de Stream", "action": "content:http://msx.benzac.de/info/xml/formato.json" },
+        { "label": "Validade da Lista", "action": "content:http://msx.benzac.de/info/xml/validade.json" }
+      ]
+    }
+  },
+  "xtream_form": {
+    "headline": "Adicionar Xtream",
+    "type": "list",
+    "items": [
+      { "label": "URL (http)", "action": "content:http://msx.benzac.de/info/xml/input_url.json" },
+      { "label": "Usuário", "action": "content:http://msx.benzac.de/info/xml/input_user.json" },
+      { "label": "Senha", "action": "content:http://msx.benzac.de/info/xml/input_pass.json" },
+      { "label": "Conectar", "action": "content:http://msx.benzac.de/info/xml/conectar.json" }
+    ]
+  },
+  "m3u_form": {
+    "headline": "Adicionar Lista M3U",
+    "type": "list",
+    "items": [
+      { "label": "URL da Lista M3U", "action": "content:http://msx.benzac.de/info/xml/input_m3u.json" },
+      { "label": "Carregar Lista", "action": "content:http://msx.benzac.de/info/xml/carregar_m3u.json" }
+    ]
+  },
+  "formato": {
+    "headline": "Formato de Stream",
+    "type": "list",
+    "items": [
+      { "label": "M3U8", "action": "content:http://msx.benzac.de/info/xml/set_m3u8.json" },
+      { "label": "TS", "action": "content:http://msx.benzac.de/info/xml/set_ts.json" }
+    ]
+  },
+  "validade": {
+    "headline": "Validade da Lista",
+    "type": "list",
+    "items": [
+      { "label": "Expira em: 16/12/2026", "action": "content:http://msx.benzac.de/info/xml/validade_info.json" }
+    ]
+  }
+}
