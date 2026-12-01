@@ -1,5 +1,5 @@
 {
-  "headline": "TESTE XTREAM",
+  "headline": "TESTE - newreality",
   "menu": [
     {
       "type": "separator",
@@ -7,44 +7,53 @@
     },
     {
       "type": "separator",
-      "label": "Host: trx99z.com:80"
+      "label": "Host: newreality2020.com:25461"
     },
     {
       "type": "separator",
-      "label": "Usuario: bT2Pfm"
+      "label": "Usuario: danielfininha"
     },
     {
       "type": "separator",
-      "label": "Senha: 7RDZsV"
+      "label": "Senha: 3abril"
     },
     {
       "type": "separator",
-      "label": "Testes"
+      "label": "Diagnóstico"
     },
     {
       "icon": "link",
       "label": "A: abrir lista no navegador do app",
-      "action": "link:https://trx99z.com/get.php?username=bT2Pfm&password=7RDZsV&type=m3u_plus"
+      "action": "link:http://newreality2020.com:25461/get.php?username=danielfininha&password=3abril&type=m3u_plus"
     },
     {
       "icon": "link",
       "label": "B: abrir API Xtream (JSON)",
-      "action": "link:https://trx99z.com/player_api.php?username=bT2Pfm&password=7RDZsV&action=get_live_streams"
+      "action": "link:http://newreality2020.com:25461/player_api.php?username=danielfininha&password=3abril&action=get_live_streams"
+    },
+    {
+      "type": "separator",
+      "label": "Reprodução"
     },
     {
       "icon": "live-tv",
-      "label": "C: carregar lista (Xtream HTTPS)",
-      "data": "user:https://msx.benzac.de/services/m3u.php?type=video&mode=extended&url=https%3A%2F%2Ftrx99z.com%2Fget.php%3Fusername%3DbT2Pfm%26password%3D7RDZsV%26type%3Dm3u_plus"
+      "label": "C: lista HTTP porta 25461",
+      "data": "user:https://msx.benzac.de/services/m3u.php?type=video&mode=extended&url=http%3A%2F%2Fnewreality2020.com%3A25461%2Fget.php%3Fusername%3Ddanielfininha%26password%3D3abril%26type%3Dm3u_plus"
     },
     {
       "icon": "live-tv",
-      "label": "D: carregar lista enxuta (sem logos)",
-      "data": "user:https://msx.benzac.de/services/m3u.php?type=video&mode=extended&url=https%3A%2F%2Ftrx99z.com%2Fget.php%3Fusername%3DbT2Pfm%26password%3D7RDZsV%26type%3Dm3u"
+      "label": "D: lista HTTPS porta 25461",
+      "data": "user:https://msx.benzac.de/services/m3u.php?type=video&mode=extended&url=https%3A%2F%2Fnewreality2020.com%3A25461%2Fget.php%3Fusername%3Ddanielfininha%26password%3D3abril%26type%3Dm3u_plus"
     },
     {
-      "icon": "movie",
-      "label": "E: API direto como página (abre vazio, normal)",
-      "data": "https://trx99z.com/player_api.php?username=bT2Pfm&password=7RDZsV&action=get_live_streams"
+      "icon": "live-tv",
+      "label": "E: lista HTTPS porta 443",
+      "data": "user:https://msx.benzac.de/services/m3u.php?type=video&mode=extended&url=https%3A%2F%2Fnewreality2020.com%2Fget.php%3Fusername%3Ddanielfininha%26password%3D3abril%26type%3Dm3u_plus"
+    },
+    {
+      "icon": "live-tv",
+      "label": "F: lista enxuta HTTP (sem logos)",
+      "data": "user:https://msx.benzac.de/services/m3u.php?type=video&mode=extended&url=http%3A%2F%2Fnewreality2020.com%3A25461%2Fget.php%3Fusername%3Ddanielfininha%26password%3D3abril%26type%3Dm3u"
     }
   ]
 }
