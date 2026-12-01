@@ -1,59 +1,23 @@
 {
-  "headline": "TESTE - newreality",
-  "menu": [
+  "repos": [
     {
-      "type": "separator",
-      "label": "Credenciais (Xtream)"
-    },
-    {
-      "type": "separator",
-      "label": "Host: newreality2020.com:25461"
-    },
-    {
-      "type": "separator",
-      "label": "Usuario: danielfininha"
-    },
-    {
-      "type": "separator",
-      "label": "Senha: 3abril"
-    },
-    {
-      "type": "separator",
-      "label": "Diagnóstico"
-    },
-    {
-      "icon": "link",
-      "label": "A: abrir lista no navegador do app",
-      "action": "link:http://newreality2020.com:25461/get.php?username=danielfininha&password=3abril&type=m3u_plus"
-    },
-    {
-      "icon": "link",
-      "label": "B: abrir API Xtream (JSON)",
-      "action": "link:http://newreality2020.com:25461/player_api.php?username=danielfininha&password=3abril&action=get_live_streams"
-    },
-    {
-      "type": "separator",
-      "label": "Reprodução"
-    },
-    {
-      "icon": "live-tv",
-      "label": "C: lista HTTP porta 25461",
-      "data": "user:https://msx.benzac.de/services/m3u.php?type=video&mode=extended&url=http%3A%2F%2Fnewreality2020.com%3A25461%2Fget.php%3Fusername%3Ddanielfininha%26password%3D3abril%26type%3Dm3u_plus"
-    },
-    {
-      "icon": "live-tv",
-      "label": "D: lista HTTPS porta 25461",
-      "data": "user:https://msx.benzac.de/services/m3u.php?type=video&mode=extended&url=https%3A%2F%2Fnewreality2020.com%3A25461%2Fget.php%3Fusername%3Ddanielfininha%26password%3D3abril%26type%3Dm3u_plus"
-    },
-    {
-      "icon": "live-tv",
-      "label": "E: lista HTTPS porta 443",
-      "data": "user:https://msx.benzac.de/services/m3u.php?type=video&mode=extended&url=https%3A%2F%2Fnewreality2020.com%2Fget.php%3Fusername%3Ddanielfininha%26password%3D3abril%26type%3Dm3u_plus"
-    },
-    {
-      "icon": "live-tv",
-      "label": "F: lista enxuta HTTP (sem logos)",
-      "data": "user:https://msx.benzac.de/services/m3u.php?type=video&mode=extended&url=http%3A%2F%2Fnewreality2020.com%3A25461%2Fget.php%3Fusername%3Ddanielfininha%26password%3D3abril%26type%3Dm3u"
+      "id": "iptv-google-drive",
+      "name": "Canais IPTV - Google Drive",
+      "version": "1.0.0",
+      "description": "Lista de canais importada do Google Drive",
+      "icon": "https://via.placeholder.com/150",
+      "fanart": "https://via.placeholder.com/300",
+      "addon": {
+        "id": "plugin.video.iptv-gdrive",
+        "name": "IPTV Player GDrive",
+        "version": "1.0.0",
+        "provider-name": "User",
+        "type": "video",
+        "source": {
+          "type": "url",
+          "url": "https://drive.google.com/uc?export=download&id=1KsX7fpW_F41BYvBNkYM0yjxnzrqFSt8J"
+        }
+      }
     }
   ]
 }
