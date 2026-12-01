@@ -1,23 +1,19 @@
 {
-  "repos": [
+  "headline": "Minha Lista IPTV",
+  "menu": [
     {
-      "id": "iptv-google-drive",
-      "name": "Canais IPTV - Google Drive",
-      "version": "1.0.0",
-      "description": "Lista de canais importada do Google Drive",
-      "icon": "https://via.placeholder.com/150",
-      "fanart": "https://via.placeholder.com/300",
-      "addon": {
-        "id": "plugin.video.iptv-gdrive",
-        "name": "IPTV Player GDrive",
-        "version": "1.0.0",
-        "provider-name": "User",
-        "type": "video",
-        "source": {
-          "type": "url",
-          "url": "https://drive.google.com/uc?export=download&id=1KsX7fpW_F41BYvBNkYM0yjxnzrqFSt8J"
-        }
-      }
+      "type": "separator",
+      "label": "Canais e Filmes"
+    },
+    {
+      "icon": "live-tv",
+      "label": "Lista Completa (Google Drive)",
+      "data": "https://drive.google.com/uc?export=download&id=1KsX7fpW_F41BYvBNkYM0yjxnzrqFSt8J"
+    },
+    {
+      "icon": "msx-white-soft:live-tv",
+      "label": "Modo Estendido (Categorias)",
+      "data": "user:https://drive.google.com/uc?export=download&id=1KsX7fpW_F41BYvBNkYM0yjxnzrqFSt8J"
     }
   ]
 }
