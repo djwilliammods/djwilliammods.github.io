@@ -8,12 +8,12 @@
     {
       "icon": "live-tv",
       "label": "Lista Completa (Google Drive)",
-      "data": "https://msx.benzac.de/services/m3u.php?type=video&url=https://drive.google.com/uc?export=download&id=1KsX7fpW_F41BYvBNkYM0yjxnzrqFSt8J"
+      "data": "https://msx.benzac.de/services/m3u.php?type=video&url=http://trx99z.com:80/get.php?username=TBjSyg&password=Vm1SpJ&type=m3u"
     },
     {
       "icon": "msx-white-soft:live-tv",
       "label": "Modo Estendido (Categorias)",
-      "data": "user:https://msx.benzac.de/services/m3u.php?type=video&url=https://drive.google.com/uc?export=download&id=1KsX7fpW_F41BYvBNkYM0yjxnzrqFSt8J"
+      "data": "user:https://msx.benzac.de/services/m3u.php?type=video&url=http://trx99z.com:80/get.php?username=TBjSyg&password=Vm1SpJ&type=m3u"
     }
   ]
 }
