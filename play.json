@@ -1,19 +1,50 @@
 {
-  "headline": "Minha Lista",
+  "headline": "TESTE XTREAM",
   "menu": [
     {
       "type": "separator",
-      "label": "Canais"
+      "label": "Credenciais (Xtream)"
+    },
+    {
+      "type": "separator",
+      "label": "Host: trx99z.com:80"
+    },
+    {
+      "type": "separator",
+      "label": "Usuario: bT2Pfm"
+    },
+    {
+      "type": "separator",
+      "label": "Senha: 7RDZsV"
+    },
+    {
+      "type": "separator",
+      "label": "Testes"
+    },
+    {
+      "icon": "link",
+      "label": "A: abrir lista no navegador do app",
+      "action": "link:https://trx99z.com/get.php?username=bT2Pfm&password=7RDZsV&type=m3u_plus"
+    },
+    {
+      "icon": "link",
+      "label": "B: abrir API Xtream (JSON)",
+      "action": "link:https://trx99z.com/player_api.php?username=bT2Pfm&password=7RDZsV&action=get_live_streams"
     },
     {
       "icon": "live-tv",
-      "label": "Todos os canais",
-      "data": "https://msx.benzac.de/services/m3u.php?type=video&url=http%3A%2F%2Ftrx99z.com%3A80%2Fget.php%3Fusername%3DbT2Pfm%26password%3D7RDZsV%26type%3Dm3u_plus"
+      "label": "C: carregar lista (Xtream HTTPS)",
+      "data": "user:https://msx.benzac.de/services/m3u.php?type=video&mode=extended&url=https%3A%2F%2Ftrx99z.com%2Fget.php%3Fusername%3DbT2Pfm%26password%3D7RDZsV%26type%3Dm3u_plus"
     },
     {
-      "icon": "msx-white-soft:live-tv",
-      "label": "Todos os canais (favoritos + categorias)",
-      "data": "user:https://msx.benzac.de/services/m3u.php?type=video&mode=extended&url=http%3A%2F%2Ftrx99z.com%3A80%2Fget.php%3Fusername%3DbT2Pfm%26password%3D7RDZsV%26type%3Dm3u_plus"
+      "icon": "live-tv",
+      "label": "D: carregar lista enxuta (sem logos)",
+      "data": "user:https://msx.benzac.de/services/m3u.php?type=video&mode=extended&url=https%3A%2F%2Ftrx99z.com%2Fget.php%3Fusername%3DbT2Pfm%26password%3D7RDZsV%26type%3Dm3u"
+    },
+    {
+      "icon": "movie",
+      "label": "E: API direto como página (abre vazio, normal)",
+      "data": "https://trx99z.com/player_api.php?username=bT2Pfm&password=7RDZsV&action=get_live_streams"
     }
   ]
 }
