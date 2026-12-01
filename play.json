@@ -1,5 +1,5 @@
 {
-  "headline": "Minha Lista IPTV - Proxy Fix",
+  "headline": "Minha Lista IPTV",
   "menu": [
     {
       "type": "separator",
@@ -7,13 +7,13 @@
     },
     {
       "icon": "live-tv",
-      "label": "Lista Completa (Proxy Forçado)",
-      "data": "https://msx.benzac.de/services/m3u.php?type=video&url=https%3A%2F%2Ftrx99z.com%2Fget.php%3Fusername%3DTBjSyg%26password%3DVm1SpJ%26type%3Dm3u"
+      "label": "Lista Completa (Google Drive)",
+      "data": "https://raw.githubusercontent.com/djwilliammods/djwilliammods.github.io/refs/heads/main/ExtM3u"
     },
     {
       "icon": "msx-white-soft:live-tv",
       "label": "Modo Estendido (Categorias)",
-      "data": "user:https://msx.benzac.de/services/m3u.php?type=video&mode=extended&url=https%3A%2F%2Ftrx99z.com%2Fget.php%3Fusername%3DTBjSyg%26password%3DVm1SpJ%26type%3Dm3u_plus"
+      "data": "user:https://raw.githubusercontent.com/djwilliammods/djwilliammods.github.io/refs/heads/main/ExtM3u"
     }
   ]
 }
