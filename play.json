@@ -1,63 +1,19 @@
 {
-  "manifest": {
-    "name": "My Neon Play",
-    "description": "Canais, filmes, séries e jogos a partir de um M3U externo.",
-    "author": "Seu Nome",
-    "version": "1.0.0",
-    "icon": "https://raw.githubusercontent.com/SEU_USUARIO/SEU_REPO/main/icon.png"
-  },
-
-  "ui": {
-    "theme": {
-      "background": "rgba(10,10,30,0.85)",
-      "blur": "12px",
-      "accentColor": "#00ffff",
-      "font": "Roboto, Arial, sans-serif"
+  "headline": "Minha Lista",
+  "menu": [
+    {
+      "type": "separator",
+      "label": "Canais"
     },
-    "layout": {
-      "type": "tabs",
-      "tabs": [
-        { "id": "channels", "title": "📺 Canais" },
-        { "id": "movies",   "title": "🎬 Filmes" },
-        { "id": "series",   "title": "📽️ Séries" },
-        { "id": "games",    "title": "🕹️ Jogos" }
-      ]
+    {
+      "icon": "live-tv",
+      "label": "Todos os canais",
+      "data": "https://msx.benzac.de/services/m3u.php?type=video&url=http%3A%2F%2Ftrx99z.com%3A80%2Fget.php%3Fusername%3DbT2Pfm%26password%3D7RDZsV%26type%3Dm3u_plus"
     },
-    "card": {
-      "width": "260px",
-      "height": "150px",
-      "borderRadius": "12px",
-      "border": "1px solid rgba(0,255,255,0.2)",
-      "background": "rgba(0, 0, 0, 0.45)",
-      "backdropFilter": "blur(8px)",
-      "boxShadow": "0 0 20px rgba(0,255,255,0.3)",
-      "titleColor": "#e0f8ff",
-      "subtitleColor": "#a0e0ff"
+    {
+      "icon": "msx-white-soft:live-tv",
+      "label": "Todos os canais (favoritos + categorias)",
+      "data": "user:https://msx.benzac.de/services/m3u.php?type=video&mode=extended&url=http%3A%2F%2Ftrx99z.com%3A80%2Fget.php%3Fusername%3DbT2Pfm%26password%3D7RDZsV%26type%3Dm3u_plus"
     }
-  },
-
-  "data": {
-    "sourceUrl": "http://trx99z.com:80/get.php?username=bT2Pfm&password=7RDZsV&type=m3u_plus&output=ts",
-    "parser": "m3u",
-    "categories": [
-      {
-        "id": "channels",
-        "filter": { "exclude": ["movie", "series", "game"] }
-      },
-      {
-        "id": "movies",
-        "filter": { "include": ["movie"] }
-      },
-      {
-        "id": "series",
-        "filter": { "include": ["series"] }
-      },
-      {
-        "id": "games",
-        "filter": { "include": ["game"] }
-      }
-    ]
-  },
-
-  "script": "function parseM3U(raw) {\n  const lines = raw.split(/\\r?\\n/);\n  const items = [];\n  let current = null;\n\n  for (const line of lines) {\n    if (line.startsWith('#EXTINF')) {\n      // Exemplo: #EXTINF:-1 tvg-id=\"\" tvg-name=\"\" tvg-logo=\"\" group-title=\"Movie\",My Movie\n      const info = line.match(/group-title=\"([^\\\"]*)\"[^,]*,(.*)$/);\n      const group = info ? info[1].toLowerCase() : '';\n      const title = info ? info[2].trim() : 'Sem título';\n      current = { title, group };\n    } else if (line && !line.startsWith('#')) {\n      if (current) {\n        current.url = line.trim();\n        items.push(current);\n        current = null;\n      }\n    }\n  }\n  return items;\n}\n\nasync function loadData() {\n  const resp = await fetch(data.sourceUrl);\n  const raw = await resp.text();\n  const all = parseM3U(raw);\n\n  const result = {};\n  for (const cat of data.categories) {\n    const inc = cat.filter.include || [];\n    const exc = cat.filter.exclude || [];\n    result[cat.id] = all.filter(item => {\n      const grp = item.group || '';\n      if (inc.length && !inc.some(k => grp.includes(k))) return false;\n      if (exc.length && exc.some(k => grp.includes(k))) return false;\n      return true;\n    });\n  }\n  return result;\n}\n\nloadData().then(categorized => {\n  // MediaStation X normalmente tem um método global \"setData\" – ajuste se necessário\n  window.setPlayData(categorized);\n});"
+  ]
 }
