@@ -1,5 +1,5 @@
 {
-  "headline": "Minha Lista IPTV",
+  "headline": "Minha Lista IPTV - Proxy Fix",
   "menu": [
     {
       "type": "separator",
@@ -7,13 +7,13 @@
     },
     {
       "icon": "live-tv",
-      "label": "Lista Completa (Google Drive)",
-      "data": "https://msx.benzac.de/services/m3u.php?type=video&url=http://trx99z.com:80/get.php?username=TBjSyg&password=Vm1SpJ&type=m3u"
+      "label": "Lista Completa (Proxy Forçado)",
+      "data": "https://msx.benzac.de/services/m3u.php?type=video&url=https%3A%2F%2Ftrx99z.com%2Fget.php%3Fusername%3DTBjSyg%26password%3DVm1SpJ%26type%3Dm3u"
     },
     {
       "icon": "msx-white-soft:live-tv",
       "label": "Modo Estendido (Categorias)",
-      "data": "user:https://msx.benzac.de/services/m3u.php?type=video&url=http://trx99z.com:80/get.php?username=TBjSyg&password=Vm1SpJ&type=m3u"
+      "data": "user:https://msx.benzac.de/services/m3u.php?type=video&mode=extended&url=https%3A%2F%2Ftrx99z.com%2Fget.php%3Fusername%3DTBjSyg%26password%3DVm1SpJ%26type%3Dm3u_plus"
     }
   ]
 }
