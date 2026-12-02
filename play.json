@@ -1,19 +1,19 @@
 {
-  "headline": "Minha Lista IPTV",
+  "headline": "Minha Lista",
   "menu": [
     {
       "type": "separator",
-      "label": "Canais e Filmes"
+      "label": "Canais"
     },
     {
       "icon": "live-tv",
-      "label": "Lista Completa (Google Drive)",
-      "data": "https://raw.githubusercontent.com/djwilliammods/djwilliammods.github.io/refs/heads/main/ExtM3u"
+      "label": "Todos os canais",
+      "data": "https://msx.benzac.de/services/m3u.php?type=video&url=http%3A%2F%2Ftrx99z.com%3A80%2Fget.php%3Fusername%3DbT2Pfm%26password%3D7RDZsV%26type%3Dm3u_plus"
     },
     {
       "icon": "msx-white-soft:live-tv",
-      "label": "Modo Estendido (Categorias)",
-      "data": "user:https://raw.githubusercontent.com/djwilliammods/djwilliammods.github.io/refs/heads/main/ExtM3u"
+      "label": "Todos os canais (favoritos + categorias)",
+      "data": "user:https://msx.benzac.de/services/m3u.php?type=video&mode=extended&url=http%3A%2F%2Ftrx99z.com%3A80%2Fget.php%3Fusername%3DbT2Pfm%26password%3D7RDZsV%26type%3Dm3u_plus"
     }
   ]
 }
