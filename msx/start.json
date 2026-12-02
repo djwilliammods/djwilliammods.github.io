@@ -1,9 +1,6 @@
-{
-  "name": "Dj William",
-  "version": "2.0.3",
-  "parameter": "menu:https://djwilliammods.github.io/play.json",
-  "launcher": {
-    "icon": "live-tv",
-    "color": "msx-black-soft"
-  }
+{    
+    "name": "Start viboplayer",
+    "version": "1.0.0",
+    "parameter": "content:https://djwilliammods.github.io/msx/data/content.json",
+    "welcome": "none"
 }
