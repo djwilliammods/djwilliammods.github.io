@@ -1,0 +1,242 @@
+{
+  "appId": "srh_mx719u3d_43i9u",
+  "appMode": "standard",
+  "appName": "Meu App",
+  "server": "http://dez22.online",
+  "username": "436481321",
+  "password": "195688415",
+  "liveExtension": "ts",
+  "corsProxy": "",
+  "autoCorsProxy": true,
+  "theme": "graphene",
+  "targets": [
+    {
+      "type": "live",
+      "id": "4279",
+      "name": "CANAL DO CLIENTE"
+    },
+    {
+      "type": "live",
+      "id": "11187",
+      "name": "A FAZENDA"
+    },
+    {
+      "type": "live",
+      "id": "10455",
+      "name": "JOGOS PRINCIPAIS"
+    },
+    {
+      "type": "live",
+      "id": "1",
+      "name": "CANAIS | 4K UHD"
+    },
+    {
+      "type": "live",
+      "id": "10429",
+      "name": "CANAIS | GLOBO CAPITAIS"
+    },
+    {
+      "type": "live",
+      "id": "10447",
+      "name": "CANAIS | GLOBO SUL"
+    },
+    {
+      "type": "live",
+      "id": "10448",
+      "name": "CANAIS | GLOBO SUDESTE"
+    },
+    {
+      "type": "live",
+      "id": "10445",
+      "name": "CANAIS | GLOBO CENTRO-OESTE"
+    },
+    {
+      "type": "live",
+      "id": "10449",
+      "name": "CANAIS | GLOBO NORDESTE"
+    },
+    {
+      "type": "live",
+      "id": "10446",
+      "name": "CANAIS | GLOBO NORTE"
+    },
+    {
+      "type": "live",
+      "id": "3",
+      "name": "CANAIS | GLOBO"
+    },
+    {
+      "type": "live",
+      "id": "9843",
+      "name": "CANAIS | SBT"
+    },
+    {
+      "type": "live",
+      "id": "7",
+      "name": "CANAIS | BAND"
+    },
+    {
+      "type": "live",
+      "id": "4",
+      "name": "CANAIS | RECORD"
+    },
+    {
+      "type": "live",
+      "id": "2",
+      "name": "CANAIS | ABERTOS"
+    },
+    {
+      "type": "live",
+      "id": "10861",
+      "name": "CANAIS | COMBATE"
+    },
+    {
+      "type": "live",
+      "id": "11197",
+      "name": "CANAIS | UFC FIGTH PASS"
+    },
+    {
+      "type": "live",
+      "id": "9840",
+      "name": "CANAIS | NOTÍCIAS"
+    },
+    {
+      "type": "live",
+      "id": "25",
+      "name": "CANAIS | VARIEDADES"
+    },
+    {
+      "type": "live",
+      "id": "11",
+      "name": "CANAIS | FILMES & SÉRIES"
+    },
+    {
+      "type": "live",
+      "id": "10",
+      "name": "CANAIS | DOCUMENTÁRIOS"
+    },
+    {
+      "type": "live",
+      "id": "12",
+      "name": "CANAIS | TELECINE"
+    },
+    {
+      "type": "live",
+      "id": "13",
+      "name": "CANAIS | HBO"
+    },
+    {
+      "type": "live",
+      "id": "9632",
+      "name": "CANAIS | INFANTIS"
+    },
+    {
+      "type": "live",
+      "id": "10444",
+      "name": "CANAIS | RUNTIME"
+    },
+    {
+      "type": "live",
+      "id": "10235",
+      "name": "CANAIS | NBA"
+    },
+    {
+      "type": "live",
+      "id": "10236",
+      "name": "CANAIS | CINE SKY"
+    },
+    {
+      "type": "live",
+      "id": "24",
+      "name": "CANAIS | RELIGIOSOS"
+    },
+    {
+      "type": "live",
+      "id": "10450",
+      "name": "CANAIS | FAST GLOBO PLAY"
+    },
+    {
+      "type": "live",
+      "id": "21",
+      "name": "CANAIS | ESPORTES"
+    },
+    {
+      "type": "live",
+      "id": "17",
+      "name": "CANAIS | ⚽ ESPN"
+    },
+    {
+      "type": "live",
+      "id": "15",
+      "name": "CANAIS | ⚽ SPORTV"
+    },
+    {
+      "type": "live",
+      "id": "16",
+      "name": "CANAIS | ⚽ PREMIERE"
+    },
+    {
+      "type": "live",
+      "id": "10133",
+      "name": "CANAIS | ⚽ CAZÉ TV"
+    },
+    {
+      "type": "live",
+      "id": "10758",
+      "name": "CANAIS | ⚽ X SPORT"
+    },
+    {
+      "type": "live",
+      "id": "11027",
+      "name": "CANAIS | ⚽ SPORTY NET"
+    },
+    {
+      "type": "live",
+      "id": "10376",
+      "name": "CANAIS | ⚽ PRIME VIDEO"
+    },
+    {
+      "type": "live",
+      "id": "10395",
+      "name": "CANAIS | ⚽ DAZN / GOAT"
+    },
+    {
+      "type": "live",
+      "id": "10134",
+      "name": "CANAIS | ⚽ PARAMOUNT+"
+    },
+    {
+      "type": "live",
+      "id": "10375",
+      "name": "CANAIS | ⚽ DISNEY+/ ESPN "
+    },
+    {
+      "type": "live",
+      "id": "10384",
+      "name": "CANAIS | ⚽ MAX /HBO EVENTOS"
+    },
+    {
+      "type": "live",
+      "id": "11800",
+      "name": "CANAIS | 24H REELS SHORTS"
+    },
+    {
+      "type": "live",
+      "id": "11802",
+      "name": "CANAIS | 24H CLÁSSICOS"
+    },
+    {
+      "type": "live",
+      "id": "11801",
+      "name": "CANAIS | 24H MARVEL"
+    },
+    {
+      "type": "live",
+      "id": "10457",
+      "name": "CANAIS | 24H DESENHOS"
+    },
+    {
+      "type": "live",
+      "id": "10864",
+      "name": "CANAIS | 24H EDUCATIVOS"
+    },
