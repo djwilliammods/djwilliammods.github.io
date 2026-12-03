@@ -1,6 +1,6 @@
 {    
-    "name": "Abrir AeroPlayer",
+    "name": "Start viboplayer",
     "version": "1.0.0",
-    "parameter": "link:https://aeroplayer.tv",
+    "parameter": "content:https://djwilliammods.github.io/msx/data/content.json",
     "welcome": "none"
 }
