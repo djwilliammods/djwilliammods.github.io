@@ -1,6 +1,6 @@
 {    
     "name": "Start viboplayer",
     "version": "1.0.0",
-    "parameter": "menu:https://djwilliammods.github.io/msx/data/content.json",
+    "parameter": "content:https://djwilliammods.github.io/msx/data/content.json",
     "welcome": "none"
 }
