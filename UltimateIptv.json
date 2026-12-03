@@ -1,195 +1,165 @@
 {
-  "appId": "srh_mx719u3d_43i9u",
-  "appMode": "standard",
-  "appName": "Meu App",
-  "server": "http://dez22.online",
-  "username": "436481321",
-  "password": "195688415",
-  "liveExtension": "ts",
-  "corsProxy": "",
-  "autoCorsProxy": true,
-  "theme": "graphene",
-  "targets": [
-    {"type":"live","id":"4279","name":"CANAL DO CLIENTE"},
-    {"type":"live","id":"11187","name":"A FAZENDA"},
-    {"type":"live","id":"10455","name":"JOGOS PRINCIPAIS"},
-    {"type":"live","id":"1","name":"CANAIS | 4K UHD"},
-    {"type":"live","id":"10429","name":"CANAIS | GLOBO CAPITAIS"},
-    {"type":"live","id":"10447","name":"CANAIS | GLOBO SUL"},
-    {"type":"live","id":"10448","name":"CANAIS | GLOBO SUDESTE"},
-    {"type":"live","id":"10445","name":"CANAIS | GLOBO CENTRO-OESTE"},
-    {"type":"live","id":"10449","name":"CANAIS | GLOBO NORDESTE"},
-    {"type":"live","id":"10446","name":"CANAIS | GLOBO NORTE"},
-    {"type":"live","id":"3","name":"CANAIS | GLOBO"},
-    {"type":"live","id":"9843","name":"CANAIS | SBT"},
-    {"type":"live","id":"7","name":"CANAIS | BAND"},
-    {"type":"live","id":"4","name":"CANAIS | RECORD"},
-    {"type":"live","id":"2","name":"CANAIS | ABERTOS"},
-    {"type":"live","id":"10861","name":"CANAIS | COMBATE"},
-    {"type":"live","id":"11197","name":"CANAIS | UFC FIGTH PASS"},
-    {"type":"live","id":"9840","name":"CANAIS | NOTÍCIAS"},
-    {"type":"live","id":"25","name":"CANAIS | VARIEDADES"},
-    {"type":"live","id":"11","name":"CANAIS | FILMES & SÉRIES"},
-    {"type":"live","id":"10","name":"CANAIS | DOCUMENTÁRIOS"},
-    {"type":"live","id":"12","name":"CANAIS | TELECINE"},
-    {"type":"live","id":"13","name":"CANAIS | HBO"},
-    {"type":"live","id":"9632","name":"CANAIS | INFANTIS"},
-    {"type":"live","id":"10444","name":"CANAIS | RUNTIME"},
-    {"type":"live","id":"10235","name":"CANAIS | NBA"},
-    {"type":"live","id":"10236","name":"CANAIS | CINE SKY"},
-    {"type":"live","id":"24","name":"CANAIS | RELIGIOSOS"},
-    {"type":"live","id":"10450","name":"CANAIS | FAST GLOBO PLAY"},
-    {"type":"live","id":"21","name":"CANAIS | ESPORTES"},
-    {"type":"live","id":"17","name":"CANAIS | ⚽ ESPN"},
-    {"type":"live","id":"15","name":"CANAIS | ⚽ SPORTV"},
-    {"type":"live","id":"16","name":"CANAIS | ⚽ PREMIERE"},
-    {"type":"live","id":"10133","name":"CANAIS | ⚽ CAZÉ TV"},
-    {"type":"live","id":"10758","name":"CANAIS | ⚽ X SPORT"},
-    {"type":"live","id":"11027","name":"CANAIS | ⚽ SPORTY NET"},
-    {"type":"live","id":"10376","name":"CANAIS | ⚽ PRIME VIDEO"},
-    {"type":"live","id":"10395","name":"CANAIS | ⚽ DAZN / GOAT"},
-    {"type":"live","id":"10134","name":"CANAIS | ⚽ PARAMOUNT+"},
-    {"type":"live","id":"10375","name":"CANAIS | ⚽ DISNEY+/ ESPN "},
-    {"type":"live","id":"10384","name":"CANAIS | ⚽ MAX /HBO EVENTOS"},
-    {"type":"live","id":"11800","name":"CANAIS | 24H REELS SHORTS"},
-    {"type":"live","id":"11802","name":"CANAIS | 24H CLÁSSICOS"},
-    {"type":"live","id":"11801","name":"CANAIS | 24H MARVEL"},
-    {"type":"live","id":"10457","name":"CANAIS | 24H DESENHOS"},
-    {"type":"live","id":"10864","name":"CANAIS | 24H EDUCATIVOS"},
-    {"type":"live","id":"10852","name":"CANAIS | 24H PEGADINHAS"},
-    {"type":"live","id":"11152","name":"CANAIS | ➤ DOCUMENTARIOS"},
-    {"type":"live","id":"11492","name":"CANAIS | ➤ SBT"},
-    {"type":"live","id":"11153","name":"CANAIS | ➤ DESENHOS"},
-    {"type":"live","id":"11151","name":"CANAIS | ➤ BRASIL PARARELO"},
-    {"type":"live","id":"10959","name":"CANAIS |  ➤ RÁDIO"},
-    {"type":"live","id":"11034","name":"CANAIS | 18+ ADULTO PREMIUM"},
-    {"type":"live","id":"10862","name":"CANAIS | 18+ ADULTOS"},
-    {"type":"vod","id":"11799","name":"❖ TOP FILMES"},
-    {"type":"vod","id":"11796","name":"❖ Lancamentos 2026"},
-    {"type":"vod","id":"11797","name":"❖ Lancamentos 2025"},
-    {"type":"vod","id":"11798","name":"❖ Lancamentos 2024"},
-    {"type":"vod","id":"11790","name":"❖ 4K"},
-    {"type":"vod","id":"11714","name":"❖ Reals Shorts"},
-    {"type":"vod","id":"11803","name":"❖ Marvel & DC"},
-    {"type":"vod","id":"11783","name":"❖ Drama"},
-    {"type":"vod","id":"11781","name":"❖ Comedia"},
-    {"type":"vod","id":"11778","name":"❖ Acao"},
-    {"type":"vod","id":"11795","name":"❖ Terror"},
-    {"type":"vod","id":"11779","name":"❖ Animacao"},
-    {"type":"vod","id":"11794","name":"❖ Suspense"},
-    {"type":"vod","id":"11791","name":"❖ Nacionais"},
-    {"type":"vod","id":"11793","name":"❖ Romance"},
-    {"type":"vod","id":"11785","name":"❖ Fantasia"},
-    {"type":"vod","id":"11787","name":"❖ Ficcao"},
-    {"type":"vod","id":"11782","name":"❖ Crime"},
-    {"type":"vod","id":"11786","name":"❖ Faroeste"},
-    {"type":"vod","id":"11788","name":"❖ Guerra"},
-    {"type":"vod","id":"11792","name":"❖ Religiosos"},
-    {"type":"vod","id":"11784","name":"❖ Familia"},
-    {"type":"vod","id":"11780","name":"❖ Aventura"},
-    {"type":"vod","id":"11789","name":"❖ Infantil"},
-    {"type":"vod","id":"11578","name":"❖ Comedia"},
-    {"type":"vod","id":"11581","name":"❖ ESPECIAL DE NATAL"},
-    {"type":"vod","id":"11602","name":"❖ Harry Potter"},
-    {"type":"vod","id":"11603","name":"❖ Velozes e Furiosos"},
-    {"type":"vod","id":"11604","name":"❖ Transformers"},
-    {"type":"vod","id":"11605","name":"❖ John Wick"},
-    {"type":"vod","id":"11606","name":"❖ Jogos Vorazes"},
-    {"type":"vod","id":"11607","name":"❖ Crepúsculo"},
-    {"type":"vod","id":"11608","name":"❖ Piratas do Caribe"},
-    {"type":"vod","id":"11609","name":"❖ Toy Story"},
-    {"type":"vod","id":"11610","name":"❖ Shrek"},
-    {"type":"vod","id":"11611","name":"❖ Kung Fu Panda"},
-    {"type":"vod","id":"11612","name":"❖ Meu Malvado Favorito"},
-    {"type":"vod","id":"11613","name":"❖ Minions"},
-    {"type":"vod","id":"11614","name":"❖ Madagascar"},
-    {"type":"vod","id":"11615","name":"❖ Era do Gelo"},
-    {"type":"vod","id":"11616","name":"❖ Matrix"},
-    {"type":"vod","id":"11617","name":"❖ Rocky"},
-    {"type":"vod","id":"11618","name":"❖ Rambo"},
-    {"type":"vod","id":"11619","name":"❖ Exterminador do Futuro"},
-    {"type":"vod","id":"11620","name":"❖ Premonição"},
-    {"type":"vod","id":"11621","name":"❖ Jogos Mortais"},
-    {"type":"vod","id":"11622","name":"❖ O Hobbit"},
-    {"type":"vod","id":"11623","name":"❖ Indiana Jones"},
-    {"type":"vod","id":"11624","name":"❖ Pânico na Floresta"},
-    {"type":"vod","id":"11572","name":"❖ 2 TOP FILMES"},
-    {"type":"vod","id":"11570","name":"❖ 2 Lancamentos 2026"},
-    {"type":"vod","id":"11568","name":"❖ 2 Lancamentos 2025"},
-    {"type":"vod","id":"11569","name":"❖ 2 Lancamentos 2024"},
-    {"type":"vod","id":"11546","name":"❖ 2 4K"},
-    {"type":"vod","id":"11547","name":"❖ 2 Acao"},
-    {"type":"vod","id":"11553","name":"❖ 2 Drama"},
-    {"type":"vod","id":"11551","name":"❖ 2 Comedia"},
-    {"type":"vod","id":"11548","name":"❖ 2 Animacao"},
-    {"type":"vod","id":"11562","name":"❖ 2 Romance"},
-    {"type":"vod","id":"11563","name":"❖ 2 Suspense"},
-    {"type":"vod","id":"11564","name":"❖ 2 Terror"},
-    {"type":"vod","id":"11558","name":"❖ 2 Guerra"},
-    {"type":"vod","id":"11550","name":"❖ 2 Cinema"},
-    {"type":"vod","id":"11555","name":"❖ 2 Fantasia"},
-    {"type":"vod","id":"11560","name":"❖ 2 Nacionais"},
-    {"type":"vod","id":"11561","name":"❖ 2 Religiosos"},
-    {"type":"vod","id":"11565","name":"❖ 2 Documentarios"},
-    {"type":"vod","id":"11557","name":"❖ 2 Ficcao"},
-    {"type":"vod","id":"11556","name":"❖ 2 Faroeste"},
-    {"type":"vod","id":"11549","name":"❖ 2 Aventura"},
-    {"type":"vod","id":"11552","name":"❖ 2 Crime"},
-    {"type":"vod","id":"11554","name":"❖ 2 Família"},
-    {"type":"vod","id":"11559","name":"❖ 2 Legendados"},
-    {"type":"vod","id":"11566","name":"❖ 2 Adultos"},
-    {"type":"series","id":"11726","name":"❖ Top Séries"},
-    {"type":"series","id":"11724","name":"❖ Lançamentos 2026"},
-    {"type":"series","id":"11725","name":"❖ Lançamentos 2025"},
-    {"type":"series","id":"11715","name":"❖ Netflix"},
-    {"type":"series","id":"11772","name":"❖ Dorama"},
-    {"type":"series","id":"11731","name":"❖ Novelas"},
-    {"type":"series","id":"11758","name":"❖ Outras Produtoras"},
-    {"type":"series","id":"11775","name":"❖ Desenhos"},
-    {"type":"series","id":"11774","name":"❖ Infantil"},
-    {"type":"series","id":"11717","name":"❖ Prime Video"},
-    {"type":"series","id":"11718","name":"❖ Globoplay"},
-    {"type":"series","id":"11719","name":"❖ Disney Plus"},
-    {"type":"series","id":"11716","name":"❖ Max"},
-    {"type":"series","id":"11721","name":"❖ Discovery Plus"},
-    {"type":"series","id":"11722","name":"❖ Apple TV Plus"},
-    {"type":"series","id":"11762","name":"❖ Reelshort"},
-    {"type":"series","id":"11769","name":"❖ Crunchyroll"},
-    {"type":"series","id":"11720","name":"❖ Paramount"},
-    {"type":"series","id":"11768","name":"❖ Star Plus"},
-    {"type":"series","id":"11770","name":"❖ Turcas"},
-    {"type":"series","id":"11771","name":"❖ Mexicanas"},
-    {"type":"series","id":"11767","name":"❖ DirecTV"},
-    {"type":"series","id":"11764","name":"❖ Brasil Paralelo"},
-    {"type":"series","id":"11765","name":"❖ SBT"},
-    {"type":"series","id":"11766","name":"❖ Funimation Now"},
-    {"type":"series","id":"11763","name":"❖ Claro video"},
-    {"type":"series","id":"11761","name":"❖ Lionsgate"},
-    {"type":"series","id":"11760","name":"❖ AMC Plus"},
-    {"type":"series","id":"11732","name":"❖ Programas de Tv"},
-    {"type":"series","id":"11745","name":"❖ Legendadas"},
-    {"type":"series","id":"11752","name":"❖ Dorama"},
-    {"type":"series","id":"11748","name":"❖ Outras Produtoras"},
-    {"type":"series","id":"11747","name":"❖ Netflix"},
-    {"type":"series","id":"11733","name":"❖ Amazon Prime Video"},
-    {"type":"series","id":"11738","name":"❖ Crunchyroll"},
-    {"type":"series","id":"11744","name":"❖ Max"},
-    {"type":"series","id":"11741","name":"❖ Disney Plus"},
-    {"type":"series","id":"11750","name":"❖ Star Plus"},
-    {"type":"series","id":"11743","name":"❖ Globoplay"},
-    {"type":"series","id":"11740","name":"❖ Discovery Plus"},
-    {"type":"series","id":"11757","name":"❖ Turcas"},
-    {"type":"series","id":"11735","name":"❖ Apple TV Plus"},
-    {"type":"series","id":"11739","name":"❖ DirecTV"},
-    {"type":"series","id":"11749","name":"❖ Paramount"},
-    {"type":"series","id":"11736","name":"❖ Brasil Paralelo"},
-    {"type":"series","id":"11756","name":"❖ SBT"},
-    {"type":"series","id":"11742","name":"❖ Funimation Now"},
-    {"type":"series","id":"11737","name":"❖ Claro Video"},
-    {"type":"series","id":"11773","name":"❖ Novelas"},
-    {"type":"series","id":"11755","name":"❖ Univer"},
-    {"type":"series","id":"11746","name":"❖ Lionsgate"},
-    {"type":"series","id":"11751","name":"❖ PlutoTV"},
-    {"type":"series","id":"11734","name":"❖ AMC Plus"}
+  "menu": [
+    {
+      "title": "📺 CANAIS AO VIVO",
+      "page": {
+        "items": [
+          {
+            "title": "CANAL DO CLIENTE",
+            "action": {
+              "type": "play",
+              "video": "http://dez22.online/live/436481321/195688415/4279.ts"
+            }
+          },
+          {
+            "title": "A FAZENDA",
+            "action": {
+              "type": "play",
+              "video": "http://dez22.online/live/436481321/195688415/11187.ts"
+            }
+          },
+          {
+            "title": "JOGOS PRINCIPAIS",
+            "action": {
+              "type": "play",
+              "video": "http://dez22.online/live/436481321/195688415/10455.ts"
+            }
+          },
+          {
+            "title": "CANAIS | 4K UHD",
+            "action": {
+              "type": "play",
+              "video": "http://dez22.online/live/436481321/195688415/1.ts"
+            }
+          },
+          {
+            "title": "CANAIS | GLOBO CAPITAIS",
+            "action": {
+              "type": "play",
+              "video": "http://dez22.online/live/436481321/195688415/10429.ts"
+            }
+          },
+          {
+            "title": "CANAIS | GLOBO SUL",
+            "action": {
+              "type": "play",
+              "video": "http://dez22.online/live/436481321/195688415/10447.ts"
+            }
+          },
+          {
+            "title": "CANAIS | GLOBO SUDESTE",
+            "action": {
+              "type": "play",
+              "video": "http://dez22.online/live/436481321/195688415/10448.ts"
+            }
+          },
+          {
+            "title": "CANAIS | GLOBO CENTRO-OESTE",
+            "action": {
+              "type": "play",
+              "video": "http://dez22.online/live/436481321/195688415/10445.ts"
+            }
+          },
+          {
+            "title": "CANAIS | GLOBO NORDESTE",
+            "action": {
+              "type": "play",
+              "video": "http://dez22.online/live/436481321/195688415/10449.ts"
+            }
+          },
+          {
+            "title": "CANAIS | GLOBO NORTE",
+            "action": {
+              "type": "play",
+              "video": "http://dez22.online/live/436481321/195688415/10446.ts"
+            }
+          },
+          {
+            "title": "CANAIS | GLOBO",
+            "action": {
+              "type": "play",
+              "video": "http://dez22.online/live/436481321/195688415/3.ts"
+            }
+          },
+          {
+            "title": "CANAIS | SBT",
+            "action": {
+              "type": "play",
+              "video": "http://dez22.online/live/436481321/195688415/9843.ts"
+            }
+          },
+          {
+            "title": "CANAIS | BAND",
+            "action": {
+              "type": "play",
+              "video": "http://dez22.online/live/436481321/195688415/7.ts"
+            }
+          },
+          {
+            "title": "CANAIS | RECORD",
+            "action": {
+              "type": "play",
+              "video": "http://dez22.online/live/436481321/195688415/4.ts"
+            }
+          },
+          {
+            "title": "CANAIS | ABERTOS",
+            "action": {
+              "type": "play",
+              "video": "http://dez22.online/live/436481321/195688415/2.ts"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "title": "🎬 FILMES VOD",
+      "page": {
+        "items": [
+          {
+            "title": "TOP FILMES",
+            "action": {
+              "type": "play",
+              "video": "http://dez22.online/movie/436481321/195688415/11799.ts"
+            }
+          },
+          {
+            "title": "Lançamentos 2026",
+            "action": {
+              "type": "play",
+              "video": "http://dez22.online/movie/436481321/195688415/11796.ts"
+            }
+          },
+          {
+            "title": "Lançamentos 2025",
+            "action": {
+              "type": "play",
+              "video": "http://dez22.online/movie/436481321/195688415/11797.ts"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "title": "📺 SÉRIES",
+      "page": {
+        "items": [
+          {
+            "title": "Top Séries",
+            "action": {
+              "type": "play",
+              "video": "http://dez22.online/series/436481321/195688415/11726.ts"
+            }
+          },
+          {
+            "title": "Netflix",
+            "action": {
+              "type": "play",
+              "video": "http://dez22.online/series/436481321/195688415/11715.ts"
+            }
+          }
+        ]
+      }
+    }
   ]
 }
