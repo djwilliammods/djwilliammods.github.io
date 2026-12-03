@@ -1,6 +1,6 @@
 {    
     "name": "Abrir AeroPlayer",
     "version": "1.0.0",
-    "parameter": "url:https://aeroplayer.tv",
+    "parameter": "link:https://aeroplayer.tv",
     "welcome": "none"
 }
