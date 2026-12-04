@@ -21,7 +21,6 @@
         
         .main-container { display: flex; flex: 1; height: calc(100vh - 70px); }
         
-        /* Sidebar com abas */
         .sidebar { width: 300px; background: var(--glass-bg); backdrop-filter: blur(10px); border-right: 1px solid var(--glass-border); display: flex; flex-direction: column; }
         .tabs { display: flex; border-bottom: 1px solid var(--glass-border); }
         .tab { flex: 1; padding: 15px; text-align: center; cursor: pointer; color: #888; border-bottom: 2px solid transparent; transition: 0.3s; }
@@ -34,13 +33,11 @@
         .item img { width: 40px; height: 40px; object-fit: contain; background: #000; border-radius: 4px; }
         .item span { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         
-        /* Player Area */
         .player-area { flex: 1; display: flex; justify-content: center; align-items: center; position: relative; background: black; }
         video { width: 100%; height: 100%; max-height: 100%; outline: none; }
         .placeholder { position: absolute; text-align: center; color: rgba(255, 255, 255, 0.5); }
         .placeholder h2 { font-size: 2rem; text-shadow: 0 0 20px var(--neon-pink); }
 
-        /* Modal Styles */
         .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.9); justify-content: center; align-items: center; z-index: 100; }
         .modal-content { background: rgba(20, 20, 30, 0.95); border: 1px solid var(--neon-blue); padding: 25px; border-radius: 10px; box-shadow: 0 0 30px rgba(0, 243, 255, 0.2); width: 90%; max-width: 450px; }
         .modal-content h2 { margin-bottom: 20px; color: var(--neon-blue); text-align: center; }
@@ -85,7 +82,6 @@
         </div>
     </div>
 
-    <!-- Modal -->
     <div class="modal" id="connectModal">
         <div class="modal-content">
             <span class="close-btn" onclick="closeModal()">&times;</span>
@@ -131,12 +127,19 @@
             document.getElementById(`list-${tab}`).style.display = 'block';
         }
 
+        async function fetchXtream(host, user, pass, action) {
+            const apiLink = `${host}/player_api.php?username=${user}&password=${pass}&action=${action}`;
+            const proxyUrl = `https://api.allorigins.win/raw?url=${encodeURIComponent(apiLink)}`;
+            const response = await fetch(proxyUrl);
+            if (!response.ok) throw new Error(`Erro ao buscar ${action}`);
+            return await response.json();
+        }
+
         async function connectXtream() {
             let host = document.getElementById('xtHost').value.trim().replace(/\/+$/, '');
             const user = document.getElementById('xtUser').value.trim();
             const pass = document.getElementById('xtPass').value.trim();
 
-            // ✅ CORREÇÃO 1: Verificação correta do http/https
             if (!host.startsWith('http://') && !host.startsWith('https://')) {
                 host = 'http://' + host;
             }
@@ -146,68 +149,45 @@
                 return;
             }
 
-            statusMsg.innerText = "Conectando...";
+            statusMsg.innerText = "🔐 Autenticando...";
             
             try {
-                const apiLink = `${host}/player_api.php?username=${user}&password=${pass}`;
-                // ✅ CORREÇÃO 2: Proxy alternativo (o allorigins às vezes falha)
-                const proxyUrl = `https://api.allorigins.win/raw?url=${encodeURIComponent(apiLink)}`;
-                
-                const response = await fetch(proxyUrl);
-                if (!response.ok) throw new Error("Servidor não respondeu!");
-                
-                const data = await response.json();
-                
-                channels.tv = [];
-                channels.movies = [];
-                channels.series = [];
+                // 1️⃣ CANAIS AO VIVO
+                statusMsg.innerText = "📺 Carregando canais ao vivo...";
+                const liveData = await fetchXtream(host, user, pass, 'get_live_streams');
+                channels.tv = liveData.map(ch => ({
+                    name: ch.name,
+                    url: `${host}/live/${user}/${pass}/${ch.stream_id}.m3u8`,
+                    logo: ch.stream_icon || ''
+                }));
 
-                // ✅ CORREÇÃO 3: Muitos servidores usam "live_streams" ao invés de "channels"
-                if(data.live_streams) {
-                    channels.tv = data.live_streams.map(ch => ({
-                        name: ch.name,
-                        url: `${host}/live/${user}/${pass}/${ch.stream_id}.m3u8`,
-                        logo: ch.stream_icon || ''
-                    }));
-                } else if(data.channels) {
-                    channels.tv = data.channels.map(ch => ({
-                        name: ch.name,
-                        url: `${host}/${ch.stream_type}/${ch.stream_id}/${user}/${pass}.m3u8`,
-                        logo: ch.stream_icon || ''
-                    }));
-                }
+                // 2️⃣ FILMES (VOD)
+                statusMsg.innerText = "🎬 Carregando filmes...";
+                const vodData = await fetchXtream(host, user, pass, 'get_vod_streams');
+                channels.movies = vodData.map(v => ({
+                    name: v.name,
+                    url: `${host}/movie/${user}/${pass}/${v.stream_id}.${v.container_extension || 'mp4'}`,
+                    logo: v.cover || ''
+                }));
 
-                if(data.vod_streams) {
-                    channels.movies = data.vod_streams.map(v => ({
-                        name: v.name,
-                        url: `${host}/movie/${user}/${pass}/${v.stream_id}.${v.container_extension || 'mp4'}`,
-                        logo: v.cover || ''
-                    }));
-                } else if(data.vod) {
-                    channels.movies = data.vod.map(v => ({
-                        name: v.name,
-                        url: `${host}/movie/${user}/${pass}/${v.stream_id}.${v.container_extension || 'mp4'}`,
-                        logo: v.cover || ''
-                    }));
-                }
-
-                if(data.series) {
-                    channels.series = data.series.map(s => ({
-                        name: s.name,
-                        url: '',
-                        logo: s.cover || ''
-                    }));
-                }
+                // 3️⃣ SÉRIES
+                statusMsg.innerText = "📺 Carregando séries...";
+                const seriesData = await fetchXtream(host, user, pass, 'get_series');
+                channels.series = seriesData.map(s => ({
+                    name: s.name,
+                    url: '',
+                    logo: s.cover || ''
+                }));
 
                 renderAllLists();
                 closeModal();
-                statusMsg.innerText = "Sucesso! Conteúdo carregado.";
+                statusMsg.innerText = "✅ Sucesso! Conteúdo carregado.";
                 alert(`Carregado: ${channels.tv.length} TV, ${channels.movies.length} Filmes, ${channels.series.length} Séries.`);
 
             } catch (error) {
                 console.error(error);
-                statusMsg.innerText = "Erro: Verifique o Host, Usuário e Senha!";
-                alert("❌ Erro ao conectar! Confira se o Host está com http:// ou https:// e se os dados de acesso estão corretos!");
+                statusMsg.innerText = "❌ Erro: Verifique o Host, Usuário e Senha!";
+                alert("Erro ao conectar! Confira os dados!");
             }
         }
 
