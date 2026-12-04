@@ -59,7 +59,7 @@
           "3. Pressione OK para carregar",
           "{br}",
           "{col:msx-cyan}Formato do link:",
-          "http://servidor:porta/get.php?username=XXX&password=XXX&type=m3u_plus&output=ts",
+          "http://chave.sbs:80/get.php?username=cmcan6nj4001&password=27995816667&type=m3u_plus",
           "{br}",
           "{col:msx-yellow}Dica: O player nativo do MSX costuma tocar melhor que HTML."
         ],
@@ -87,7 +87,7 @@
           "{br}",
           "{col:msx-cyan}Opção 2 - Montar manualmente",
           "Use este formato:",
-          "{col:msx-white}http://SEU_HOST:PORTA/get.php?username=SEU_USER&password=SUA_SENHA&type=m3u_plus&output=ts",
+          "{col:msx-white}http://chave.sbs:80/get.php?username=cmcan6nj4001&password=27995816667&type=m3u_plus&output=ts",
           "{br}",
           "{col:msx-cyan}Depois",
           "Volte e escolha \"Carregar Lista M3U\""
