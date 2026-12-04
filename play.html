@@ -3,27 +3,28 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NEON IPTV LAUNCHER</title>
+<title>NEON IPTV - UNIVERSAL</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial, sans-serif}
-body{background:#050510;color:#fff;overflow-x:hidden}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#050510;color:#fff}
 header{padding:15px 20px;display:flex;justify-content:space-between;align-items:center;background:#0a0a1f;border-bottom:2px solid #00f0ff;position:sticky;top:0;z-index:10}
 .logo{font-size:24px;font-weight:900;color:#00f0ff;text-shadow:0 0 15px #00f0ff}
 .logo span{color:#ff00ff;text-shadow:0 0 15px #ff00ff}
 .btn{padding:10px 16px;border:none;border-radius:10px;background:#00f0ff;color:#000;font-weight:bold;cursor:pointer}
 .btn-pink{background:#ff00ff;color:#fff}
 .tabs{display:flex;gap:10px;padding:15px 20px;flex-wrap:wrap}
-.tab{padding:12px 20px;border-radius:30px;border:1px solid #00f0ff;background:#111133;cursor:pointer;font-weight:bold}
+.tab{padding:12px 20px;border-radius:30px;border:1px solid #00f0ff;background:#111133;cursor:pointer;font-weight:bold;color:#fff}
 .tab.active{background:#00f0ff;color:#000;box-shadow:0 0 20px #00f0ff}
 .search-box{padding:0 20px 10px}
 .search-box input{width:100%;padding:14px;border-radius:12px;border:1px solid #ff00ff;background:#111133;color:#fff;font-size:16px;outline:none}
-#login{max-width:480px;margin:30px auto;background:#0d0d25;padding:25px;border-radius:20px;border:1px solid #00f0ff;box-shadow:0 0 30px #00f0ff55}
-#login h2{text-align:center;margin-bottom:15px;color:#00f0ff}
-#login input,#login select{width:100%;padding:13px;margin:8px 0;border-radius:10px;border:1px solid #333;background:#1a1a3a;color:#fff}
+#login{max-width:500px;margin:25px auto;background:#0d0d25;padding:25px;border-radius:20px;border:1px solid #00f0ff}
+#login h2{text-align:center;margin-bottom:5px;color:#00f0ff}
+#login p{text-align:center;color:#aaa;font-size:13px;margin-bottom:15px}
+#login input,#login select{width:100%;padding:13px;margin:8px 0;border-radius:10px;border:1px solid #333;background:#1a1a3a;color:#fff;font-size:15px}
 #login label{font-size:13px;color:#aaa}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:15px;padding:20px}
-.card{background:#111133;border:1px solid #222266;border-radius:15px;padding:10px;cursor:pointer;text-align:center;transition:.2s}
-.card:hover,.card:focus{border-color:#00f0ff;box-shadow:0 0 20px #00f0ff;transform:scale(1.03);outline:none}
+.card{background:#111133;border:1px solid #222266;border-radius:15px;padding:10px;cursor:pointer;text-align:center}
+.card:hover{border-color:#00f0ff;box-shadow:0 0 20px #00f0ff;transform:scale(1.03)}
 .card img{width:100%;height:110px;object-fit:cover;border-radius:10px;background:#000}
 .card b{display:block;margin-top:8px;font-size:13px;line-height:1.2;height:32px;overflow:hidden}
 .cat{background:linear-gradient(135deg,#1a0033,#001133);border:1px solid #ff00ff}
@@ -31,90 +32,115 @@ header{padding:15px 20px;display:flex;justify-content:space-between;align-items:
 #playerWrap video{width:100%;height:100%;background:#000}
 #closePlayer{position:absolute;top:10px;right:10px;z-index:101;padding:12px 18px;background:#ff00ff;border:none;color:#fff;border-radius:10px;font-weight:bold;cursor:pointer}
 #status{padding:0 20px;color:#00ff88;font-size:14px}
+#serverAtual{padding:0 20px;color:#00f0ff;font-size:13px}
 @media(max-width:600px){.grid{grid-template-columns:repeat(2,1fr)}}
 </style>
 </head>
 <body>
-<header>
-<div class="logo">NEON<span> IPTV</span></div>
-<button class="btn" onclick="showLogin()">⚙️ CONTA</button>
-</header>
+<header><div class="logo">NEON<span> IPTV</span></div><button class="btn" onclick="showLogin()">🔄 TROCAR SERVIDOR</button></header>
 
 <div id="login">
-<h2>🔌 CONECTAR LISTA</h2>
-<label>Tipo</label>
+<h2>🔌 CONECTAR QUALQUER SERVIDOR</h2>
+<p>Quando um servidor cair, é só trocar aqui e conectar de novo.</p>
+
+<label>Modo de conexão (recomendado: M3U)</label>
 <select id="tipo" onchange="toggleTipo()">
-<option value="xtream">Xtream Codes</option>
-<option value="m3u">Lista M3U</option>
+<option value="m3u">M3U - Funciona em qualquer servidor</option>
+<option value="xtream">Xtream - Host / Porta / User / Senha</option>
 </select>
-<div id="xtreamBox">
-<label>Host ( http:// ou https:// )</label>
-<input id="host" placeholder="http://meuservidor.com">
-<label>Porta</label>
-<input id="porta" placeholder="80 ou 8080 ou 25461" value="80">
-<label>Usuário</label>
-<input id="user" placeholder="seu usuario">
-<label>Senha</label>
-<input id="pass" type="password" placeholder="sua senha">
+
+<div id="m3uBox">
+<label>1 - Link M3U completo OU 2 - Montar automático abaixo</label>
+<input id="m3uUrl" placeholder="http://servidor:80/get.php?username=...&password=...&type=m3u_plus&output=m3u8">
+<div style="background:#1a1a3a;padding:12px;border-radius:10px;margin-top:5px">
+<label>OU monte aqui:</label>
+<input id="hostM3U" placeholder="Host: http://chave.sbs">
+<input id="portaM3U" placeholder="Porta: 80" value="80">
+<input id="userM3U" placeholder="Usuário">
+<input id="passM3U" type="password" placeholder="Senha">
+<button class="btn btn-pink" style="width:100%" onclick="montarM3U()">⚡ MONTAR LINK AUTOMÁTICO</button>
 </div>
-<div id="m3uBox" style="display:none">
-<label>URL da Lista M3U</label>
-<input id="m3uUrl" placeholder="http://servidor.com/get.php?username=...&password=...&type=m3u_plus">
 </div>
-<button class="btn" style="width:100%;margin-top:10px" onclick="conectar()">CONECTAR E CARREGAR ▶️</button>
-<p style="font-size:12px;color:#888;margin-top:10px;text-align:center">Seus dados ficam salvos só no seu aparelho.</p>
+
+<div id="xtreamBox" style="display:none">
+<label>Host</label><input id="host" placeholder="http://chave.sbs">
+<label>Porta</label><input id="porta" placeholder="80" value="80">
+<label>Usuário</label><input id="user" placeholder="usuario">
+<label>Senha</label><input id="pass" type="password" placeholder="senha">
+</div>
+
+<button class="btn" style="width:100%;margin-top:12px;padding:15px;font-size:16px" onclick="conectar()">CONECTAR E CARREGAR ▶️</button>
+<button class="btn" style="width:100%;margin-top:8px;background:#333;color:#fff" onclick="limparServidor()">🗑️ LIMPAR SERVIDOR SALVO</button>
 </div>
 
 <div id="app" style="display:none">
 <div class="tabs">
-<button class="tab active" data-tipo="live" onclick="setTab('live',this)">📺 TV AO VIVO</button>
-<button class="tab" data-tipo="movie" onclick="setTab('movie',this)">🎬 FILMES</button>
-<button class="tab" data-tipo="series" onclick="setTab('series',this)">🎞️ SÉRIES</button>
-<button class="tab" data-tipo="fav" onclick="setTab('fav',this)">⭐ FAVORITOS</button>
+<button class="tab active" onclick="setTab('live',this)">📺 TV AO VIVO</button>
+<button class="tab" onclick="setTab('movie',this)">🎬 FILMES</button>
+<button class="tab" onclick="setTab('series',this)">🎞️ SÉRIES</button>
+<button class="tab" onclick="setTab('all',this)">📂 TUDO</button>
 </div>
-<div class="search-box"><input id="pesquisa" placeholder="🔍 Pesquisar aqui em TV / Filmes / Séries..." oninput="render()"></div>
+<div id="serverAtual"></div>
+<div class="search-box"><input id="pesquisa" placeholder="🔍 Pesquisar em TV / Filmes / Séries..." oninput="render()"></div>
 <div id="status">Carregando...</div>
 <div id="grid" class="grid"></div>
 </div>
 
-<div id="playerWrap">
-<button id="closePlayer" onclick="fecharPlayer()">✕ FECHAR</button>
-<video id="video" controls autoplay playsinline></video>
-</div>
+<div id="playerWrap"><button id="closePlayer" onclick="fecharPlayer()">✕ FECHAR</button><video id="video" controls autoplay playsinline></video></div>
 
 <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
 <script>
-let dados={live:[],movie:[],series:[],cats:{live:[],movie:[],series:[]}};
-let abaAtual='live', pastaAtual=null, favoritos=JSON.parse(localStorage.getItem('neon_fav')||'[]');
-let config=JSON.parse(localStorage.getItem('neon_config')||'{}');
-if(config.host) {document.getElementById('host').value=config.host;document.getElementById('porta').value=config.porta;document.getElementById('user').value=config.user;document.getElementById('pass').value=config.pass;document.getElementById('m3uUrl').value=config.m3uUrl||'';}
+let dados={live:[],movie:[],series:[],all:[],cats:{live:[],movie:[],series:[],all:[]}};
+let abaAtual='live', pastaAtual=null, config={};
 
-function toggleTipo(){
-  let t=document.getElementById('tipo').value;
-  document.getElementById('xtreamBox').style.display=t=='xtream'?'block':'none';
-  document.getElementById('m3uBox').style.display=t=='m3u'?'block':'none';
-}
+function toggleTipo(){let t=document.getElementById('tipo').value;document.getElementById('m3uBox').style.display=t=='m3u'?'block':'none';document.getElementById('xtreamBox').style.display=t=='xtream'?'block':'none';}
 function showLogin(){document.getElementById('login').style.display='block';document.getElementById('app').style.display='none';}
+function limparServidor(){localStorage.removeItem('neon_universal');location.reload();}
 
-// CORS: tenta direto, se falhar usa proxy
+function montarM3U(){
+  let h=document.getElementById('hostM3U').value.trim().replace(/\/$/,'').replace(/:\d+$/,'');
+  if(!h.startsWith('http')) h='http://'+h;
+  let p=document.getElementById('portaM3U').value||'80';
+  let u=document.getElementById('userM3U').value.trim();
+  let s=document.getElementById('passM3U').value.trim();
+  if(!h||!u||!s){alert('Preencha Host, Usuário e Senha');return;}
+  let link=`${h}:${p}/get.php?username=${encodeURIComponent(u)}&password=${encodeURIComponent(s)}&type=m3u_plus&output=m3u8`;
+  document.getElementById('m3uUrl').value=link;
+  alert('Link montado! Agora clica em CONECTAR');
+}
+
+// Proxy universal para fugir do CORS
 async function fetchCORS(url){
   try{let r=await fetch(url); if(r.ok) return r;}catch(e){}
-  let proxies=['https://api.allorigins.win/raw?url=','https://corsproxy.io/?url='];
-  for(let p of proxies){ try{let r=await fetch(p+encodeURIComponent(url)); if(r.ok) return r;}catch(e){} }
-  throw new Error('CORS bloqueado');
+  let proxies=['https://api.codetabs.com/v1/proxy?quest=','https://api.allorigins.win/raw?url=','https://corsproxy.io/?url='];
+  for(let p of proxies){
+    try{let r=await fetch(p+encodeURIComponent(url)); if(r.ok){let t=await r.text(); if(t.length>100) return new Response(t);} }catch(e){}
+  }
+  throw new Error('Servidor bloqueado pelo navegador. Teste no Media Station X.');
 }
+
 async function conectar(){
   let tipo=document.getElementById('tipo').value;
   document.getElementById('status').innerText='Conectando...';
   try{
-    if(tipo=='xtream'){
-      let host=document.getElementById('host').value.replace(/\/$/,'');
+    if(tipo=='m3u'){
+      let url=document.getElementById('m3uUrl').value.trim();
+      if(!url){alert('Cola o link M3U ou monta automático');return;}
+      config={tipo, m3uUrl:url};
+      localStorage.setItem('neon_universal',JSON.stringify(config));
+      let txt=await (await fetchCORS(url)).text();
+      parseM3U(txt);
+      document.getElementById('serverAtual').innerText='Servidor atual: '+url.split('/get.php')[0];
+    } else {
+      let host=document.getElementById('host').value.trim().replace(/\/$/,'').replace(/:\d+$/,'');
+      if(!host.startsWith('http')) host='http://'+host;
       let porta=document.getElementById('porta').value||'80';
-      let user=document.getElementById('user').value;
-      let pass=document.getElementById('pass').value;
+      let user=document.getElementById('user').value.trim();
+      let pass=document.getElementById('pass').value.trim();
       let base=`${host}:${porta}`;
-      config={tipo,host,porta,user,pass,base}; localStorage.setItem('neon_config',JSON.stringify(config));
-      let api=`${base}/player_api.php?username=${user}&password=${pass}`;
+      config={tipo,host,porta,user,pass,base};
+      localStorage.setItem('neon_universal',JSON.stringify(config));
+      let api=`${base}/player_api.php?username=${encodeURIComponent(user)}&password=${encodeURIComponent(pass)}`;
       let [liveC,movieC,seriesC,liveS,movieS,seriesS]=await Promise.all([
         fetchCORS(api+'&action=get_live_categories').then(r=>r.json()),
         fetchCORS(api+'&action=get_vod_categories').then(r=>r.json()),
@@ -123,101 +149,77 @@ async function conectar(){
         fetchCORS(api+'&action=get_vod_streams').then(r=>r.json()),
         fetchCORS(api+'&action=get_series').then(r=>r.json()),
       ]);
-      dados.cats={live:liveC,movie:movieC,series:seriesC};
+      dados.cats={live:liveC,movie:movieC,series:seriesC,all:[]};
       dados.live=liveS.map(x=>({id:x.stream_id,nome:x.name,img:x.stream_icon,cat:x.category_id,url:`${base}/live/${user}/${pass}/${x.stream_id}.m3u8`}));
       dados.movie=movieS.map(x=>({id:x.stream_id,nome:x.name,img:x.stream_icon,cat:x.category_id,url:`${base}/movie/${user}/${pass}/${x.stream_id}.${x.container_extension||'mp4'}`}));
       dados.series=seriesS.map(x=>({id:x.series_id,nome:x.name,img:x.cover,cat:x.category_id}));
-      // carrega episodios depois ao clicar
-    } else {
-      let m3uUrl=document.getElementById('m3uUrl').value;
-      config={tipo,m3uUrl}; localStorage.setItem('neon_config',JSON.stringify(config));
-      let txt=await (await fetchCORS(m3uUrl)).text();
-      parseM3U(txt);
+      dados.all=[...dados.live,...dados.movie,...dados.series];
+      document.getElementById('serverAtual').innerText='Servidor atual: '+base;
     }
     document.getElementById('login').style.display='none';
     document.getElementById('app').style.display='block';
     pastaAtual=null; render();
-  }catch(e){ alert('Erro ao conectar: '+e.message+'\nVerifique host, porta, usuário e senha.'); }
+  }catch(e){alert('Erro: '+e.message);}
 }
+
 function parseM3U(txt){
   let linhas=txt.split('\n'); let atual=null;
-  dados={live:[],movie:[],series:[],cats:{live:[],movie:[],series:[]}};
-  let catMap={};
-  linhas.forEach((l,i)=>{
+  dados={live:[],movie:[],series:[],all:[],cats:{live:[],movie:[],series:[],all:[]}};
+  let catMap={live:{},movie:{},series:{},all:{}};
+  linhas.forEach(l=>{
     if(l.startsWith('#EXTINF')){
       let nome=l.split(',').pop().trim();
       let grupo=(l.match(/group-title="([^"]+)"/)||[,'Sem Categoria'])[1];
       let logo=(l.match(/tvg-logo="([^"]+)"/)||[,''])[1];
       atual={nome,img:logo,cat:grupo};
-      if(!catMap[grupo]){catMap[grupo]=true; dados.cats.live.push({category_id:grupo,category_name:grupo});}
     } else if(l.startsWith('http') && atual){
       atual.url=l.trim();
-      if(atual.url.includes('.mp4')||atual.url.includes('.mkv')) dados.movie.push({...atual});
-      else if(atual.nome.toLowerCase().includes('s0')||atual.nome.toLowerCase().includes('ep')) dados.series.push({...atual});
-      else dados.live.push({...atual});
+      let lower=atual.nome.toLowerCase()+ ' '+ atual.cat.toLowerCase();
+      let tipo='live';
+      if(atual.cat.toLowerCase().includes('filme')||atual.cat.toLowerCase().includes('movie')||atual.cat.toLowerCase().includes('cinema')||atual.url.includes('.mp4')||atual.url.includes('.mkv')) tipo='movie';
+      else if(atual.cat.toLowerCase().includes('série')||atual.cat.toLowerCase().includes('serie')||atual.cat.toLowerCase().includes('series')) tipo='series';
+      dados[tipo].push({...atual});
+      dados.all.push({...atual});
+      if(!catMap[tipo][atual.cat]){catMap[tipo][atual.cat]=true; dados.cats[tipo].push({category_id:atual.cat,category_name:atual.cat});}
+      if(!catMap.all[atual.cat]){catMap.all[atual.cat]=true; dados.cats.all.push({category_id:atual.cat,category_name:atual.cat});}
       atual=null;
     }
   });
 }
-function setTab(t,el){
-  abaAtual=t; pastaAtual=null;
-  document.querySelectorAll('.tab').forEach(b=>b.classList.remove('active'));
-  if(el) el.classList.add('active');
-  document.getElementById('pesquisa').value=''; render();
-}
+
+function setTab(t,el){abaAtual=t; pastaAtual=null; document.querySelectorAll('.tab').forEach(b=>b.classList.remove('active')); if(el) el.classList.add('active'); document.getElementById('pesquisa').value=''; render();}
 function render(){
   let grid=document.getElementById('grid'); grid.innerHTML='';
   let busca=document.getElementById('pesquisa').value.toLowerCase();
-  let lista = abaAtual=='fav'? dados.live.concat(dados.movie).filter(x=>favoritos.includes(x.nome)) : dados[abaAtual];
-  let cats = dados.cats[abaAtual]||[];
-  if(!pastaAtual && !busca && abaAtual!='fav'){
-    document.getElementById('status').innerText=`${cats.length} pastas • ${lista.length} canais`;
-    if(cats.length==0){document.getElementById('status').innerText='Nenhuma categoria encontrada';}
+  let lista=dados[abaAtual]||[]; let cats=dados.cats[abaAtual]||[];
+  if(!pastaAtual && !busca){
+    document.getElementById('status').innerText=`${cats.length} pastas • ${lista.length} itens`;
     cats.forEach(c=>{
-      let qtd=lista.filter(x=>String(x.cat)==String(c.category_id)||x.cat==c.category_name).length;
-      let d=document.createElement('div'); d.className='card cat'; d.tabIndex=0;
+      let qtd=lista.filter(x=>x.cat==c.category_name).length;
+      let d=document.createElement('div'); d.className='card cat';
       d.innerHTML=`<div style="font-size:40px">📁</div><b>${c.category_name} (${qtd})</b>`;
       d.onclick=()=>{pastaAtual=c; render();}; grid.appendChild(d);
     });
+    if(cats.length==0) grid.innerHTML='<p style="padding:20px">Nenhuma pasta. Tente trocar de aba ou verificar a lista.</p>';
     return;
   }
-  let filtrada=lista.filter(x=>{
-    let okCat=!pastaAtual||String(x.cat)==String(pastaAtual.category_id)||x.cat==pastaAtual.category_name;
-    let okBusca=!busca||x.nome.toLowerCase().includes(busca);
-    return okCat&&okBusca;
+  let filtrada=lista.filter(x=>{let okCat=!pastaAtual||x.cat==pastaAtual.category_name; let okBusca=!busca||x.nome.toLowerCase().includes(busca); return okCat&&okBusca;});
+  document.getElementById('status').innerText=pastaAtual?`📁 ${pastaAtual.category_name} • ${filtrada.length} itens`:`${filtrada.length} resultados`;
+  if(pastaAtual){let v=document.createElement('div'); v.className='card'; v.innerHTML=`<div style="font-size:40px">⬅️</div><b>VOLTAR</b>`; v.onclick=()=>{pastaAtual=null;render();}; grid.appendChild(v);}
+  filtrada.slice(0,600).forEach(item=>{
+    let d=document.createElement('div'); d.className='card';
+    d.innerHTML=`<img src="${item.img||''}" onerror="this.src='https://via.placeholder.com/300x170?text=NEON'"><b>${item.nome}</b><div style="font-size:11px;color:#00f0ff">▶ ASSISTIR</div>`;
+    d.onclick=()=>abrir(item); grid.appendChild(d);
   });
-  document.getElementById('status').innerText = pastaAtual? `📁 ${pastaAtual.category_name} • ${filtrada.length} itens - Clique em VOLTAR para ver pastas` : `${filtrada.length} resultados`;
-  if(pastaAtual){
-    let v=document.createElement('div'); v.className='card'; v.innerHTML=`<div style="font-size:40px">⬅️</div><b>VOLTAR PARA PASTAS</b>`; v.onclick=()=>{pastaAtual=null;render();}; grid.appendChild(v);
-  }
-  filtrada.slice(0,500).forEach(item=>{
-    let d=document.createElement('div'); d.className='card'; d.tabIndex=0;
-    d.innerHTML=`<img src="${item.img||''}" onerror="this.src='https://via.placeholder.com/300x170?text=NEON'"> <b>${item.nome}</b> <div style="font-size:11px;color:#00f0ff">▶ ASSISTIR • ⭐ FAV</div>`;
-    d.onclick=()=>abrir(item);
-    grid.appendChild(d);
-  });
-  if(filtrada.length==0) grid.innerHTML='<p style="padding:20px">Nenhum resultado encontrado.</p>';
 }
 async function abrir(item){
-  // Se for série Xtream, busca episodios
-  if(abaAtual=='series' && config.tipo=='xtream'){
-    let api=`${config.base}/player_api.php?username=${config.user}&password=${config.pass}&action=get_series_info&series_id=${item.id}`;
-    try{let info=await (await fetchCORS(api)).json();
-      let eps=[]; Object.values(info.episodes||{}).forEach(season=>season.forEach(ep=>eps.push({nome:`${item.nome} - ${ep.title}`,url:`${config.base}/series/${config.user}/${config.pass}/${ep.id}.${ep.container_extension||'mp4'}`,img:ep.info?.movie_image||item.img})));
-      if(eps.length){ dados.series = eps; pastaAtual=null; abaAtual='series'; render(); return; }
-    }catch(e){}
-  }
-  let video=document.getElementById('video');
-  document.getElementById('playerWrap').style.display='flex';
+  let video=document.getElementById('video'); document.getElementById('playerWrap').style.display='flex';
   if(window.hls) window.hls.destroy();
-  if(item.url.includes('.m3u8') && window.Hls && Hls.isSupported()){
-    window.hls=new Hls(); window.hls.loadSource(item.url); window.hls.attachMedia(video);
-  } else { video.src=item.url; }
+  if(item.url.includes('.m3u8') && window.Hls && Hls.isSupported()){window.hls=new Hls(); window.hls.loadSource(item.url); window.hls.attachMedia(video);}
+  else video.src=item.url;
   video.play().catch(()=>{});
 }
 function fecharPlayer(){document.getElementById('playerWrap').style.display='none';document.getElementById('video').pause(); if(window.hls) window.hls.destroy();}
-document.addEventListener('keydown',e=>{if(e.key=='Backspace'||e.key=='Escape') fecharPlayer();});
-if(config.host) toggleTipo();
 </script>
 </body>
 </html>
