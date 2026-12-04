@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Glass Neon IPTV Ultimate</title>
+    <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+    <style>
+        :root {
+            --neon-blue: #00f3ff;
+            --neon-pink: #ff00ff;
+            --bg-dark: #0a0a12;
+            --glass-bg: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+        body { 
+            background-color: var(--bg-dark); 
+            color: white; 
+            height: 100vh; 
+            display: flex; 
+            flex-direction: column; 
+            overflow: hidden; 
+            background-image: radial-gradient(circle at 50% 50%, #1a1a2e 0%, #000000 100%); 
+        }
+        
+        header { 
+            padding: 12px 20px; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            background: var(--glass-bg); 
+            backdrop-filter: blur(12px); 
+            border-bottom: 1px solid var(--glass-border); 
+            z-index: 10; 
+        }
+        h1 { font-size: 1.25rem; text-shadow: 0 0 12px var(--neon-blue); letter-spacing: 1px; }
+        
+        .controls button {
+            background: rgba(0, 243, 255, 0.15);
+            border: 1px solid var(--neon-blue);
+            color: var(--neon-blue);
+            padding: 8px 14px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.2s;
+            font-size: 0.9rem;
+        }
+        .controls button:hover {
+            background: var(--neon-blue);
+            color: #000;
+            box-shadow: 0 0 15px var(--neon-blue);
+        }
+
+        .main-container { display: flex; flex: 1; height: calc(100vh - 58px); overflow: hidden; }
+        
+        .sidebar { 
+            width: 340px; 
+            min-width: 280px;
+            background: var(--glass-bg); 
+            backdrop-filter: blur(12px); 
+            border-right: 1px solid var(--glass-border); 
+            display: flex; 
+            flex-direction: column; 
+        }
+        .tabs { display: flex; border-bottom: 1px solid var(--glass-border); }
+        .tab { 
+            flex: 1; 
+            padding: 13px 6px; 
+            text-align: center; 
+            cursor: pointer; 
+            color: #888; 
+            border-bottom: 2px solid transparent; 
+            transition: 0.25s; 
+            font-size: 0.88rem;
+        }
+        .tab.active { 
+            color: var(--neon-blue); 
+            border-bottom: 2px solid var(--neon-blue); 
+            background: rgba(0, 243, 255, 0.08); 
+        }
+        
+        .search-box {
+            padding: 10px 12px;
+            border-bottom: 1px solid var(--glass-border);
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+        .search-box input {
+            flex: 1;
+            padding: 9px 12px;
+            background: rgba(0,0,0,0.4);
+            border: 1px solid var(--glass-border);
+            border-radius: 6px;
+            color: white;
+            outline: none;
+            font-size: 0.9rem;
+        }
+        .search-box input:focus { border-color: var(--neon-blue); }
+        
+        .back-btn {
+            background: transparent;
+            border: 1px solid var(--neon-blue);
+            color: var(--neon-blue);
+            padding: 6px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            white-space: nowrap;
+            display: none;
+        }
+        .back-btn.show { display: block; }
+
+        .channel-list { flex: 1; overflow-y: auto; }
+        
+        .item { 
+            padding: 12px 14px; 
+            border-bottom: 1px solid var(--glass-border); 
+            cursor: pointer; 
+            display: flex; 
+            align-items: center; 
+            gap: 12px; 
+            transition: 0.2s; 
+        }
+        .item:hover { background: rgba(0, 243, 255, 0.1); border-left: 4px solid var(--neon-blue); }
+        .item.active { background: rgba(0, 243, 255, 0.18); border-left: 4px solid var(--neon-pink); }
+        .item img { width: 42px; height: 42px; object-fit: contain; background: #000; border-radius: 5px; flex-shrink: 0; }
+        .item span { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 0.93rem; }
+        .item .count {
+            font-size: 0.75rem;
+            color: #888;
+            background: rgba(255,255,255,0.08);
+            padding: 2px 7px;
+            border-radius: 10px;
+        }
+        
+        .player-area { 
+            flex: 1; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            position: relative; 
+            background: #000; 
+            overflow: hidden;
+        }
+        video { width: 100%; height: 100%; max-height: 100%; outline: none; background: #000; }
+        .placeholder { 
+            position: absolute; 
+            text-align: center; 
+            color: rgba(255, 255, 255, 0.45); 
+            pointer-events: none;
+            padding: 20px;
+        }
+        .placeholder h2 { font-size: 1.7rem; text-shadow: 0 0 20px var(--neon-pink); margin-bottom: 8px; }
+
+        .modal { 
+            display: none; 
+            position: fixed; 
+            top: 0; left: 0; 
+            width: 100%; height: 100%; 
+            background: rgba(0,0,0,0.92); 
+            justify-content: center; 
+            align-items: center; 
+            z-index: 100; 
+        }
+        .modal-content { 
+            background: rgba(18, 18, 28, 0.97); 
+            border: 1px solid var(--neon-blue); 
+            padding: 26px; 
+            border-radius: 12px; 
+            box-shadow: 0 0 40px rgba(0, 243, 255, 0.25); 
+            width: 92%; 
+            max-width: 440px; 
+            position: relative;
+        }
+        .modal-content h2 { margin-bottom: 20px; color: var(--neon-blue); text-align: center; font-size: 1.35rem; }
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; margin-bottom: 5px; font-size: 0.85rem; color: #bbb; }
+        .form-group input { 
+            width: 100%; 
+            padding: 11px 12px; 
+            background: rgba(0,0,0,0.55); 
+            border: 1px solid rgba(0,243,255,0.4); 
+            color: white; 
+            border-radius: 6px; 
+            font-size: 0.95rem;
+        }
+        .form-group input:focus { border-color: var(--neon-blue); outline: none; }
+        .btn-connect { 
+            width: 100%; 
+            padding: 13px; 
+            background: var(--neon-blue); 
+            color: #000; 
+            font-weight: 700; 
+            border: none; 
+            border-radius: 6px; 
+            cursor: pointer; 
+            margin-top: 6px; 
+            font-size: 1rem;
+            transition: 0.2s;
+        }
+        .btn-connect:hover { background: #fff; box-shadow: 0 0 20px var(--neon-blue); }
+        .btn-connect:disabled { opacity: 0.6; cursor: not-allowed; }
+        .close-btn { position: absolute; top: 12px; right: 16px; cursor: pointer; font-size: 1.5rem; color: #888; }
+        .close-btn:hover { color: #fff; }
+        
+        .status-msg { text-align: center; margin-top: 12px; font-size: 0.84rem; color: #aaa; min-height: 20px; }
+        
+        .episodes-list { max-height: 55vh; overflow-y: auto; margin-top: 12px; }
+        .ep-item {
+            padding: 10px 12px;
+            border-bottom: 1px solid var(--glass-border);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .ep-item:hover { background: rgba(0,243,255,0.1); }
+        
+        .info-bar {
+            padding: 7px 12px;
+            font-size: 0.76rem;
+            color: #888;
+            border-top: 1px solid var(--glass-border);
+            text-align: center;
+        }
+        
+        .loading-msg {
+            padding: 30px 20px;
+            text-align: center;
+            color: #888;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>GLASS NEON IPTV</h1>
+        <div class="controls">
+            <button onclick="openModal()">🔗 Conectar</button>
+        </div>
+    </header>
+
+    <div class="main-container">
+        <div class="sidebar">
+            <div class="tabs">
+                <div class="tab active" onclick="switchTab('tv')">📺 TV</div>
+                <div class="tab" onclick="switchTab('movies')">🎬 Filmes</div>
+                <div class="tab" onclick="switchTab('series')">📺 Séries</div>
+            </div>
+            
+            <div class="search-box">
+                <button class="back-btn" id="backBtn" onclick="goBackToCategories()">← Categorias</button>
+                <input type="text" id="searchInput" placeholder="Buscar..." oninput="filterList()">
+            </div>
+            
+            <div id="list-tv" class="channel-list"></div>
+            <div id="list-movies" class="channel-list" style="display:none;"></div>
+            <div id="list-series" class="channel-list" style="display:none;"></div>
+            
+            <div class="info-bar" id="infoBar">Conecte sua lista Xtream</div>
+        </div>
+
+        <div class="player-area">
+            <div class="placeholder" id="placeholder">
+                <h2>Selecione um item</h2>
+                <p>Conecte sua lista e escolha uma categoria</p>
+            </div>
+            <video id="videoPlayer" controls playsinline></video>
+        </div>
+    </div>
+
+    <!-- Modal Conectar -->
+    <div class="modal" id="connectModal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <h2>Conectar Xtream Codes</h2>
+            <div class="form-group">
+                <label>Host (URL do servidor)</label>
+                <input type="text" id="xtHost" placeholder="http://servidor.com:8080">
+            </div>
+            <div class="form-group">
+                <label>Usuário</label>
+                <input type="text" id="xtUser" placeholder="username">
+            </div>
+            <div class="form-group">
+                <label>Senha</label>
+                <input type="password" id="xtPass" placeholder="password">
+            </div>
+            <div class="status-msg" id="statusMsg">Pronto para conectar</div>
+            <button class="btn-connect" id="btnConnect" onclick="connectXtream()">CONECTAR</button>
+        </div>
+    </div>
+
+    <!-- Modal Episódios -->
+    <div class="modal" id="episodesModal">
+        <div class="modal-content" style="max-width: 500px;">
+            <span class="close-btn" onclick="closeEpisodesModal()">&times;</span>
+            <h2 id="seriesTitle">Séries</h2>
+            <button class="back-btn" style="display:inline-block;margin-bottom:10px;" onclick="closeEpisodesModal()">← Voltar</button>
+            <div class="episodes-list" id="episodesList"></div>
+        </div>
+    </div>
+
+    <script>
+        const videoPlayer = document.getElementById('videoPlayer');
+        const placeholder = document.getElementById('placeholder');
+        const statusMsg = document.getElementById('statusMsg');
+        const btnConnect = document.getElementById('btnConnect');
+        const infoBar = document.getElementById('infoBar');
+        const backBtn = document.getElementById('backBtn');
+        
+        let categories = { tv: [], movies: [], series: [] };
+        let currentItems = { tv: [], movies: [], series: [] };
+        let currentTab = 'tv';
+        let viewingCategory = false; // true quando está vendo itens de uma categoria
+        let hls = null;
+        let currentHost = '', currentUser = '', currentPass = '';
+
+        const CORS_PROXIES = [
+            (url) => `https://proxy.cors.dev/${url}`,
+            (url) => `https://api.cors.lol/?url=${encodeURIComponent(url)}`,
+            (url) => `https://corsproxy.io/?${encodeURIComponent(url)}`,
+            (url) => `https://api.allorigins.win/raw?url=${encodeURIComponent(url)}`
+        ];
+
+        window.onload = () => {
+            const saved = localStorage.getItem('xtream_creds');
+            if (saved) {
+                try {
+                    const data = JSON.parse(saved);
+                    document.getElementById('xtHost').value = data.host || '';
+                    document.getElementById('xtUser').value = data.user || '';
+                    document.getElementById('xtPass').value = data.pass || '';
+                } catch(e) {}
+            }
+        };
+
+        function openModal() { document.getElementById('connectModal').style.display = 'flex'; }
+        function closeModal() { document.getElementById('connectModal').style.display = 'none'; }
+        function closeEpisodesModal() { document.getElementById('episodesModal').style.display = 'none'; }
+
+        function switchTab(tab) {
+            currentTab = tab;
+            viewingCategory = false;
+            backBtn.classList.remove('show');
+            
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.channel-list').forEach(l => l.style.display = 'none');
+            
+            const tabs = document.querySelectorAll('.tab');
+            if (tab === 'tv') tabs[0].classList.add('active');
+            if (tab === 'movies') tabs[1].classList.add('active');
+            if (tab === 'series') tabs[2].classList.add('active');
+
+            document.getElementById(`list-${tab}`).style.display = 'block';
+            renderCategories(tab);
+            filterList();
+        }
+
+        function goBackToCategories() {
+            viewingCategory = false;
+            backBtn.classList.remove('show');
+            renderCategories(currentTab);
+            document.getElementById('searchInput').value = '';
+        }
+
+        async function fetchWithProxy(url) {
+            // Tenta direto
+            try {
+                const controller = new AbortController();
+                const timeout = setTimeout(() => controller.abort(), 12000);
+                const res = await fetch(url, { signal: controller.signal });
+                clearTimeout(timeout);
+                if (res.ok) {
+                    const text = await res.text();
+                    if (text.trim().startsWith('{') || text.trim().startsWith('[')) {
+                        return JSON.parse(text);
+                    }
+                }
+            } catch (e) {}
+
+            let lastError = null;
+            for (const proxyFn of CORS_PROXIES) {
+                try {
+                    const proxyUrl = proxyFn(url);
+                    const controller = new AbortController();
+                    const timeout = setTimeout(() => controller.abort(), 22000);
+                    const res = await fetch(proxyUrl, { signal: controller.signal });
+                    clearTimeout(timeout);
+                    
+                    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                    
+                    const text = await res.text();
+                    const trimmed = text.trim();
+                    if (!trimmed.startsWith('{') && !trimmed.startsWith('[')) {
+                        throw new Error('Resposta inválida do proxy');
+                    }
+                    return JSON.parse(text);
+                } catch (err) {
+                    lastError = err;
+                    console.warn('Proxy falhou:', err.message);
+                }
+            }
+            throw lastError || new Error('Todos os proxies falharam');
+        }
+
+        async function connectXtream() {
+            let host = document.getElementById('xtHost').value.trim().replace(/\/+$/, '');
+            const user = document.getElementById('xtUser').value.trim();
+            const pass = document.getElementById('xtPass').value.trim();
+
+            if (!host) { statusMsg.innerText = "Informe o Host!"; return; }
+            if (!host.startsWith('http://') && !host.startsWith('https://')) host = 'http://' + host;
+            if (!user || !pass) { statusMsg.innerText = "Preencha usuário e senha!"; return; }
+
+            btnConnect.disabled = true;
+            statusMsg.innerText = "🔐 Autenticando...";
+            
+            try {
+                // Autenticação
+                const authData = await fetchWithProxy(`${host}/player_api.php?username=${encodeURIComponent(user)}&password=${encodeURIComponent(pass)}`);
+                
+                if (!authData.user_info || authData.user_info.auth !== 1) {
+                    throw new Error("Usuário ou senha inválidos / conta inativa");
+                }
+
+                currentHost = host;
+                currentUser = user;
+                currentPass = pass;
+                localStorage.setItem('xtream_creds', JSON.stringify({ host, user, pass }));
+
+                // Carrega categorias (muito mais leve)
+                statusMsg.innerText = "📂 Carregando categorias de TV...";
+                try {
+                    const liveCats = await fetchWithProxy(`${host}/player_api.php?username=${user}&password=${pass}&action=get_live_categories`);
+                    categories.tv = Array.isArray(liveCats) ? liveCats : [];
+                } catch(e) { categories.tv = []; console.warn(e); }
+
+                statusMsg.innerText = "📂 Carregando categorias de Filmes...";
+                try {
+                    const vodCats = await fetchWithProxy(`${host}/player_api.php?username=${user}&password=${pass}&action=get_vod_categories`);
+                    categories.movies = Array.isArray(vodCats) ? vodCats : [];
+                } catch(e) { categories.movies = []; console.warn(e); }
+
+                statusMsg.innerText = "📂 Carregando categorias de Séries...";
+                try {
+                    const seriesCats = await fetchWithProxy(`${host}/player_api.php?username=${user}&password=${pass}&action=get_series_categories`);
+                    categories.series = Array.isArray(seriesCats) ? seriesCats : [];
+                } catch(e) { categories.series = []; console.warn(e); }
+
+                // Limpa itens anteriores
+                currentItems = { tv: [], movies: [], series: [] };
+                viewingCategory = false;
+
+                renderCategories('tv');
+                closeModal();
+                
+                const totalCats = categories.tv.length + categories.movies.length + categories.series.length;
+                statusMsg.innerText = "✅ Conectado!";
+                infoBar.innerText = `TV: ${categories.tv.length} cats | Filmes: ${categories.movies.length} | Séries: ${categories.series.length}`;
+                
+                alert(`Conectado com sucesso!\n\n📺 ${categories.tv.length} categorias de TV\n🎬 ${categories.movies.length} categorias de Filmes\n📺 ${categories.series.length} categorias de Séries\n\nClique em uma categoria para carregar o conteúdo.`);
+
+            } catch (error) {
+                console.error(error);
+                statusMsg.innerText = "❌ " + (error.message || "Erro ao conectar");
+                alert("Erro ao conectar:\n\n" + (error.message || "Verifique Host, Usuário e Senha."));
+            } finally {
+                btnConnect.disabled = false;
+            }
+        }
+
+        function renderCategories(type) {
+            const container = document.getElementById(`list-${type}`);
+            container.innerHTML = '';
+            
+            const cats = categories[type] || [];
+            
+            if (cats.length === 0) {
+                container.innerHTML = `<div class="loading-msg">Nenhuma categoria encontrada.<br>Conecte novamente.</div>`;
+                return;
+            }
+
+            cats.forEach(cat => {
+                const div = document.createElement('div');
+                div.className = 'item';
+                div.dataset.name = (cat.category_name || '').toLowerCase();
+                
+                div.innerHTML = `
+                    <div style="width:42px;height:42px;background:rgba(0,243,255,0.1);border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;">📁</div>
+                    <span>${cat.category_name || 'Sem nome'}</span>
+                `;
+                
+                div.onclick = () => loadCategoryContent(type, cat);
+                container.appendChild(div);
+            });
+        }
+
+        async function loadCategoryContent(type, category) {
+            const container = document.getElementById(`list-${type}`);
+            container.innerHTML = `<div class="loading-msg">Carregando conteúdo de<br><b>${category.category_name}</b>...</div>`;
+            viewingCategory = true;
+            backBtn.classList.add('show');
+            
+            try {
+                let action = '';
+                if (type === 'tv') action = 'get_live_streams';
+                if (type === 'movies') action = 'get_vod_streams';
+                if (type === 'series') action = 'get_series';
+
+                const url = `${currentHost}/player_api.php?username=${currentUser}&password=${currentPass}&action=${action}&category_id=${category.category_id}`;
+                const data = await fetchWithProxy(url);
+                
+                let items = [];
+                
+                if (type === 'tv') {
+                    items = (Array.isArray(data) ? data : []).map(ch => ({
+                        name: ch.name || 'Sem nome',
+                        url: `${currentHost}/live/${currentUser}/${currentPass}/${ch.stream_id}.m3u8`,
+                        urlTs: `${currentHost}/live/${currentUser}/${currentPass}/${ch.stream_id}.ts`,
+                        logo: ch.stream_icon || '',
+                        id: ch.stream_id
+                    }));
+                } else if (type === 'movies') {
+                    items = (Array.isArray(data) ? data : []).map(v => ({
+                        name: v.name || 'Sem nome',
+                        url: `${currentHost}/movie/${currentUser}/${currentPass}/${v.stream_id}.${v.container_extension || 'mp4'}`,
+                        logo: v.stream_icon || v.cover || '',
+                        id: v.stream_id
+                    }));
+                } else if (type === 'series') {
+                    items = (Array.isArray(data) ? data : []).map(s => ({
+                        name: s.name || 'Sem nome',
+                        series_id: s.series_id,
+                        logo: s.cover || '',
+                        isSeries: true
+                    }));
+                }
+                
+                currentItems[type] = items;
+                renderItems(type, items, category.category_name);
+                
+            } catch (err) {
+                console.error(err);
+                container.innerHTML = `<div class="loading-msg" style="color:#ff6b6b;">Erro ao carregar categoria.<br>${err.message}</div>`;
+            }
+        }
+
+        function renderItems(type, items, categoryName) {
+            const container = document.getElementById(`list-${type}`);
+            container.innerHTML = '';
+            
+            if (items.length === 0) {
+                container.innerHTML = `<div class="loading-msg">Nenhum conteúdo nesta categoria.</div>`;
+                return;
+            }
+
+            // Cabeçalho da categoria
+            const header = document.createElement('div');
+            header.style.cssText = 'padding:10px 14px;font-size:0.82rem;color:var(--neon-blue);border-bottom:1px solid var(--glass-border);background:rgba(0,243,255,0.05);';
+            header.innerHTML = `<b>${categoryName}</b> • ${items.length} itens`;
+            container.appendChild(header);
+
+            items.forEach(item => {
+                const div = document.createElement('div');
+                div.className = 'item';
+                div.dataset.name = (item.name || '').toLowerCase();
+                
+                if (item.isSeries) {
+                    div.onclick = () => loadSeriesEpisodes(item);
+                } else {
+                    div.onclick = () => playItem(item, div);
+                }
+                
+                const img = item.logo 
+                    ? `<img src="${item.logo}" onerror="this.style.display='none'" loading="lazy">` 
+                    : '<div style="width:42px;height:42px;background:#111;border-radius:5px;"></div>';
+                
+                div.innerHTML = `${img}<span>${item.name}</span>`;
+                container.appendChild(div);
+            });
+            
+            filterList();
+        }
+
+        function filterList() {
+            const term = document.getElementById('searchInput').value.toLowerCase().trim();
+            const list = document.getElementById(`list-${currentTab}`);
+            const items = list.querySelectorAll('.item');
+            
+            items.forEach(item => {
+                const name = item.dataset.name || '';
+                item.style.display = (!term || name.includes(term)) ? 'flex' : 'none';
+            });
+        }
+
+        async function loadSeriesEpisodes(series) {
+            document.getElementById('seriesTitle').innerText = series.name;
+            document.getElementById('episodesList').innerHTML = '<div style="padding:20px;text-align:center;color:#888;">Carregando episódios...</div>';
+            document.getElementById('episodesModal').style.display = 'flex';
+
+            try {
+                const infoUrl = `${currentHost}/player_api.php?username=${currentUser}&password=${currentPass}&action=get_series_info&series_id=${series.series_id}`;
+                const info = await fetchWithProxy(infoUrl);
+                
+                const episodesList = document.getElementById('episodesList');
+                episodesList.innerHTML = '';
+
+                if (!info.episodes || Object.keys(info.episodes).length === 0) {
+                    episodesList.innerHTML = '<div style="padding:20px;text-align:center;color:#888;">Nenhum episódio encontrado.</div>';
+                    return;
+                }
+
+                const seasons = Object.keys(info.episodes).sort((a,b) => Number(a) - Number(b));
+                
+                seasons.forEach(seasonNum => {
+                    const seasonHeader = document.createElement('div');
+                    seasonHeader.style.cssText = 'padding:12px 10px 6px; font-weight:700; color:var(--neon-blue); border-bottom:1px solid var(--glass-border);';
+                    seasonHeader.textContent = `Temporada ${seasonNum}`;
+                    episodesList.appendChild(seasonHeader);
+
+                    const eps = info.episodes[seasonNum];
+                    eps.forEach(ep => {
+                        const div = document.createElement('div');
+                        div.className = 'ep-item';
+                        
+                        const epTitle = ep.title || `Episódio ${ep.episode_num}`;
+                        const ext = ep.container_extension || 'mp4';
+                        const url = `${currentHost}/series/${currentUser}/${currentPass}/${ep.id}.${ext}`;
+                        
+                        div.innerHTML = `
+                            <span>${ep.episode_num}. ${epTitle}</span>
+                            <span style="color:#666;font-size:0.8rem;">▶</span>
+                        `;
+                        div.onclick = () => {
+                            closeEpisodesModal();
+                            playItem({ name: `${series.name} - ${epTitle}`, url });
+                        };
+                        episodesList.appendChild(div);
+                    });
+                });
+
+            } catch (err) {
+                console.error(err);
+                document.getElementById('episodesList').innerHTML = 
+                    `<div style="padding:20px;text-align:center;color:#ff6b6b;">Erro ao carregar episódios.<br>${err.message}</div>`;
+            }
+        }
+
+        function playItem(item, element) {
+            if (!item.url) {
+                alert("Este item não tem link de reprodução!");
+                return;
+            }
+
+            // Marca ativo
+            document.querySelectorAll('.item').forEach(el => el.classList.remove('active'));
+            if (element) element.classList.add('active');
+
+            if (hls) {
+                hls.destroy();
+                hls = null;
+            }
+
+            videoPlayer.style.display = 'block';
+            placeholder.style.display = 'none';
+            
+            const source = item.url;
+            console.log('Tentando reproduzir:', source);
+
+            // Função para tentar o stream
+            const tryPlay = (url, isHls = true) => {
+                if (isHls && Hls.isSupported()) {
+                    hls = new Hls({
+                        enableWorker: true,
+                        lowLatencyMode: false,
+                        maxBufferLength: 30,
+                        maxMaxBufferLength: 60
+                    });
+                    hls.loadSource(url);
+                    hls.attachMedia(videoPlayer);
+                    
+                    hls.on(Hls.Events.MANIFEST_PARSED, () => {
+                        videoPlayer.play().catch(e => console.log('Autoplay:', e));
+                    });
+                    
+                    hls.on(Hls.Events.ERROR, (event, data) => {
+                        if (data.fatal) {
+                            console.error('HLS erro fatal:', data);
+                            hls.destroy();
+                            hls = null;
+                            
+                            // Tenta fallback .ts se for live
+                            if (item.urlTs && url !== item.urlTs) {
+                                console.log('Tentando fallback .ts...');
+                                videoPlayer.src = item.urlTs;
+                                videoPlayer.play().catch(()=>{});
+                            } else {
+                                // Última tentativa: força src direto
+                                videoPlayer.src = url;
+                                videoPlayer.play().catch(()=>{});
+                            }
+                        }
+                    });
+                } else {
+                    videoPlayer.src = url;
+                    videoPlayer.play().catch(e => console.log('Play error:', e));
+                }
+            };
+
+            // Começa tentando m3u8
+            if (source.includes('.m3u8') || source.includes('/live/')) {
+                tryPlay(source, true);
+            } else {
+                tryPlay(source, false);
+            }
+        }
+    </script>
+</body>
+</html>
