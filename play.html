@@ -1,0 +1,74 @@
+
+
+<header>
+    <h1>GLASS NEON IPTV</h1>
+    <button class="btn btn-secondary" style="width:auto;padding:0 20px;height:44px;font-size:1rem;" tabindex="0">🔗 Conectar</button>
+</header>
+
+<div class="main">
+    <div class="sidebar">
+        <div class="tabs">
+            <div class="tab active" data-tab="tv" tabindex="0">📺 TV</div>
+            <div class="tab" data-tab="movies" tabindex="0">🎬 Filmes</div>
+            <div class="tab" data-tab="series" tabindex="0">📺 Séries</div>
+        </div>
+
+        <div class="search-area">
+            <button class="btn-back" id="backBtn" tabindex="0">← Voltar</button>
+            <input type="text" id="searchInput" placeholder="Buscar..." tabindex="0">
+        </div>
+
+        <div class="list" id="list"></div>
+        <div class="info-bar" id="infoBar">Pressione Conectar para começar</div>
+    </div>
+
+    <div class="player-area">
+        <div class="placeholder" id="placeholder">
+            <h2>Selecione um conteúdo</h2>
+            <p>Use as setas do controle e pressione OK</p>
+        </div>
+        <video id="player" controls="" playsinline=""></video>
+        <div class="status-bar" id="statusBar"></div>
+    </div>
+</div>
+
+<div class="modal" id="modal">
+    <div class="modal-box">
+        <h2>Conectar IPTV</h2>
+
+        <div class="form-group">
+            <label>Host / Servidor</label>
+            <input type="text" id="host" placeholder="http://servidor.com:8080" tabindex="0">
+        </div>
+        <div class="form-group">
+            <label>Usuário</label>
+            <input type="text" id="user" placeholder="username" tabindex="0">
+        </div>
+        <div class="form-group">
+            <label>Senha</label>
+            <input type="password" id="pass" placeholder="password" tabindex="0">
+        </div>
+        <div class="form-group">
+            <label>Proxy próprio (opcional)</label>
+            <input type="text" id="customProxy" placeholder="https://meuproxy.com/?url={url}" tabindex="0">
+            <small>Use {url} onde a URL deve entrar. Se deixar vazio, o app escolhe um proxy automaticamente.</small>
+        </div>
+
+        <div class="btn-row">
+            <button class="btn btn-secondary" tabindex="0">Cancelar</button>
+            <button class="btn btn-primary" tabindex="0" id="btnConnect">CONECTAR</button>
+        </div>
+        <div class="msg" id="msg">Pronto</div>
+    </div>
+</div>
+
+<div class="modal" id="epModal">
+    <div class="modal-box" style="max-width:560px;">
+        <h2 id="epTitle">Episódios</h2>
+        <button class="btn btn-secondary" style="width:100%;margin-bottom:16px;" tabindex="0">← Voltar</button>
+        <div id="epList" style="max-height:50vh;overflow-y:auto;"></div>
+    </div>
+</div>
+
+
+
