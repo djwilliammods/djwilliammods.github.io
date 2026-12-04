@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Free TV</title>
+  <style>
+    body{margin:0;background:#000;color:#fff;font-family:sans-serif}
+    #list{display:flex;flex-wrap:wrap;gap:6px;padding:8px}
+    button{padding:10px 14px;font-size:16px}
+    video{width:100%;max-height:70vh;background:#000}
+  </style>
+</head>
+<body>
+  <video id="v" controls autoplay></video>
+  <div id="list"></div>
+  <script>
+    var M3U = "https://iptv-org.github.io/iptv/index.m3u";
+    fetch(M3U).then(r=>r.text()).then(txt=>{
+      var linhas = txt.split("\n");
+      var nome = "", lista = document.getElementById("list");
+      linhas.forEach(function(l){
+        if(l.startsWith("#EXTINF")){ nome = l.split(",").pop(); }
+        else if(l.startsWith("http")){
+          var b = document.createElement("button");
+          b.textContent = nome || "Canal";
+          b.onclick = function(){ document.getElementById("v").src = l; };
+          lista.appendChild(b);
+        }
+      });
+    });
+  </script>
+</body>
+</html>
