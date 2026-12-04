@@ -1,32 +1,157 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,minimum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>App Xtream</title>
-<script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.18/dist/hls.min.js"></script>
-<style id="srhBootStyle">html,body{margin:0;min-height:100%;background:#0b1116}body.srh-booting{overflow:hidden}body.srh-booting>*:not(#srhBoot):not(script){visibility:hidden!important}#srhBoot{position:fixed;z-index:2147483647;inset:0;display:grid;place-items:center;padding:24px;background:linear-gradient(180deg,#0e171e,#08100d);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#eef4f1;transition:opacity .18s ease}#srhBoot.is-done{opacity:0;pointer-events:none}.srh-boot-card{width:min(330px,calc(100vw - 48px));padding:22px;border:1px solid rgba(162,208,236,.20);border-radius:22px;background:#0d1814;box-shadow:0 26px 80px rgba(0,0,0,.42)}.srh-boot-mark{width:38px;height:38px;margin-bottom:17px;border:1px solid rgba(162,208,236,.28);border-radius:13px;display:grid;place-items:center}.srh-boot-mark:before{content:"";width:15px;height:15px;border:2px solid rgba(238,244,241,.23);border-top-color:#a2d0ec;border-radius:50%;animation:srhBootSpin .72s linear infinite}.srh-boot-title{font-size:18px;font-weight:780;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.srh-boot-label{margin-top:5px;color:rgba(238,244,241,.62);font-size:11px}.srh-boot-line{height:5px;margin-top:19px;overflow:hidden;border-radius:999px;background:rgba(255,255,255,.09)}.srh-boot-fill{height:100%;width:6%;border-radius:inherit;background:linear-gradient(90deg,#709db9,#c4e4f6);transition:width .18s ease}.srh-boot-foot{display:flex;justify-content:space-between;gap:12px;margin-top:8px;font-size:10px;color:rgba(238,244,241,.55)}.srh-boot-retry{display:none;width:100%;min-height:42px;margin-top:15px;border:1px solid rgba(162,208,236,.28);border-radius:12px;background:rgba(162,208,236,.10);color:#eef4f1;font-weight:700}.srh-boot-card.is-error .srh-boot-retry{display:block}@keyframes srhBootSpin{to{transform:rotate(360deg)}}</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Meu player</title>
+  <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.18/dist/hls.min.js"></script>
+  <style>
+    body{margin:0;background:#10151b;color:#eee;font:16px system-ui}
+    main{max-width:900px;margin:auto;padding:20px}
+    input,select,button{box-sizing:border-box;padding:11px;margin:5px 0;border-radius:8px}
+    input,select{width:100%;background:#202a33;color:#fff;border:1px solid #44515c}
+    button{background:#4b8fbd;color:white;border:0;cursor:pointer}
+    video{width:100%;max-height:55vh;background:#000;margin-top:12px}
+    #status{color:#b9c5ce}
+  </style>
 </head>
-<body data-theme="graphene" class="srh-booting">
-<div id="srhBoot" role="status" aria-live="polite"><div class="srh-boot-card" id="srhBootCard"><div class="srh-boot-mark"></div><div class="srh-boot-title" id="srhBootTitle">Carregando aplicativo</div><div class="srh-boot-label" id="srhBootLabel">Preparando interface…</div><div class="srh-boot-line"><div class="srh-boot-fill" id="srhBootFill"></div></div><div class="srh-boot-foot"><span id="srhBootPhase">Inicializando</span><strong id="srhBootPct">6%</strong></div><button class="srh-boot-retry" id="srhBootRetry" type="button">Tentar novamente</button></div></div>
-<div class="app" id="appRoot">
-<header class="topbar"><div class="topbar__row"><div class="brand"><h1 class="brand__title" id="appTitle"></h1><div class="brand__meta" id="appMeta">Carregando playlist…</div></div><div class="top-actions"><div class="days-chip" id="daysChip">—</div><button class="icon-button search-icon" id="searchButton" aria-label="Buscar"><svg class="ui-svg" viewBox="0 0 24 24"><circle cx="10.7" cy="10.7" r="5.8"/><path d="M15 15l4.5 4.5"/></svg></button><button class="icon-button" id="settingsButton" aria-label="Configurações"><svg class="ui-svg" viewBox="0 0 24 24"><path d="M5 7.5h14M5 12h14M5 16.5h14"/></svg></button></div></div><section class="settings-panel is-hidden" id="settingsPanel"><div class="settings-panel__inner"><div class="settings-grid"><div class="settings-stat"><div class="settings-stat__label">Validade</div><div class="settings-stat__value" id="expiryDate">Consultando…</div></div><div class="settings-stat"><div class="settings-stat__label">Tempo restante</div><div class="settings-stat__value" id="expiryDays">—</div></div></div><div class="accordion"><button class="accordion__trigger" id="updateAccordionButton"><span>Atualizar app</span><span id="updateAccordionIcon">⌄</span></button><div class="accordion__body is-hidden" id="updateAccordionBody"><input class="input" id="updateM3uInput" placeholder="Cole o novo M3U / login Xtream"><div class="update-actions"><button class="button" id="updateLoadButton">Ler categorias</button><button class="button button--accent" id="updateApplyButton" disabled>Atualizar</button></div><div class="update-status" id="updateStatus">Insira um login novo e selecione uma ou mais categorias.</div><div class="update-groups" id="updateGroups"></div></div></div></div></section></header>
-<div class="search-wrap" id="searchWrap"><input class="search" id="globalSearch" type="search" autocomplete="off" placeholder="Buscar…"></div><div class="home-status" id="homeStatus">Preparando conteúdo…</div><section class="continue is-hidden" id="continueSection"><h2 class="section-title">Continuar assistindo</h2><div class="continue-viewport"><div class="continue-row" id="continueRow"></div></div></section><main id="contentRoot"></main></div>
-<nav class="bottom-nav is-hidden" id="bottomNav" aria-label="Seções"></nav>
-<section class="collection-view is-hidden" id="collectionView"><div class="collection-shell"><header class="collection-head"><button class="square-button" id="collectionClose" aria-label="Voltar"><svg class="ui-svg" viewBox="0 0 24 24"><path d="M14.5 6.5L9 12l5.5 5.5M9.5 12H19"/></svg></button><div class="collection-title" id="collectionTitle">Todos</div></header><div class="collection-scroller" id="collectionScroller"><div class="collection-spacer" id="collectionSpacer"></div></div></div></section>
-<section class="modal-layer is-hidden" id="detailLayer"><article class="detail-modal"><header class="detail-head"><div class="detail-head__title" id="detailHeadTitle">Detalhes</div><button class="square-button" id="detailClose" aria-label="Fechar"><svg class="ui-svg" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button></header><div class="detail-scroll" id="detailScroll"><div id="detailBody"></div></div></article></section>
-<section class="player-layer is-hidden" id="playerLayer"><div class="player-panel"><header class="player-head"><div class="player-title" id="playerTitle">Player</div><button class="square-button" id="playerClose" aria-label="Fechar player"><svg class="ui-svg" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button></header><div class="player-wrap" id="playerWrap"><video class="player" id="videoPlayer" controls autoplay playsinline></video><button class="player-expand" id="playerExpand" aria-label="Expandir ou minimizar"><svg class="ui-svg" viewBox="0 0 24 24"><path d="M8.5 4.5h-4v4M15.5 4.5h4v4M8.5 19.5h-4v-4M15.5 19.5h4v-4"/></svg></button></div><div class="player-status" id="playerStatus">Carregando…</div></div></section><div class="toast" id="toast"></div>
-<script type="application/json" id="app-config">{"appId":"srh_mx9mlcql_16nx9","appMode":"standard","appName":"Meu App","server":"http://chave.sbs","username":"cmcan6nj4001","password":"27995816667","liveExtension":"m3u8","corsProxy":"","autoCorsProxy":true,"theme":"aurora","targets":[{"type":"live","id":"4745","name":"♦️ EVENTOS EM DESTAQUE"},{"type":"live","id":"4476","name":"♦️ A FAZENDA 2026 ⭐"},{"type":"live","id":"93","name":"♦️ CANAIS | FHD H265 ⭐"},{"type":"live","id":"48","name":"♦️ CANAIS | UHD 4K ⭐"},{"type":"live","id":"51","name":"♦️  GLOBO | CAPITAIS"},{"type":"live","id":"52","name":"♦️  GLOBO | REGIONAIS"},{"type":"live","id":"53","name":"♦️  REDE RECORD"},{"type":"live","id":"54","name":"♦️  SBT"},{"type":"live","id":"55","name":"♦️  REDE BANDEIRANTES"},{"type":"live","id":"56","name":"♦️  ABERTOS"},{"type":"live","id":"57","name":"♦️  PREMIERE"},{"type":"live","id":"73","name":"♦️  ESPN"},{"type":"live","id":"74","name":"♦️  SPORTV"},{"type":"live","id":"75","name":"♦️  ESPORTES"},{"type":"live","id":"76","name":"♦️  TELECINE"},{"type":"live","id":"77","name":"♦️  HBO"},{"type":"live","id":"68","name":"♦️  FILMES E SÉRIES"},{"type":"live","id":"79","name":"♦️  NOTICIAS"},{"type":"live","id":"78","name":"♦️  INFANTIL"},{"type":"live","id":"70","name":"♦️  DISCOVERY"},{"type":"live","id":"72","name":"♦️  DOCUMENTÁRIOS"},{"type":"live","id":"71","name":"♦️  HISTORY"},{"type":"live","id":"4733","name":"♦️ UFC PARAMOUNT+ ⭐"},{"type":"live","id":"59","name":"♦️  PPV | AMAZON PRIME ⚽️"},{"type":"live","id":"61","name":"♦️ PPV | DISNEY+ ⚽️"},{"type":"live","id":"60","name":"♦️ PPV | MAX ⚽"},{"type":"live","id":"63","name":"♦️ PPV | PARAMOUNT+ ⚽️"},{"type":"live","id":"3986","name":"♦️ PPV | CAZÉTV ⚽️"},{"type":"live","id":"3987","name":"♦️ PPV | GOAT ⚽️"},{"type":"live","id":"4736","name":"♦️ PPV | APPLE TV⛳"},{"type":"live","id":"4737","name":"♦️ PPV | NSPORTS ⚽️"},{"type":"live","id":"65","name":"♦️  PPV | ESPORTES ⛳"},{"type":"live","id":"62","name":"♦️  PPV | DAZN ⚽️"},{"type":"live","id":"1026","name":"♦️  PPV | ONE FOOTBAL ⚽️"},{"type":"live","id":"58","name":"♦️  SPORTYNET ⚽️"},{"type":"live","id":"66","name":"♦️  PPV | NBA PASS"},{"type":"live","id":"4763","name":"♦️ PPV | NFL"},{"type":"live","id":"67","name":"♦️  RELIGIOSOS"},{"type":"live","id":"69","name":"♦️  VARIEDADES"},{"type":"live","id":"80","name":"♦️  CINE SKY"},{"type":"live","id":"4018","name":"♦️ CANAIS 24H | DESENHOS ⭐"},{"type":"live","id":"4474","name":"♦️ CANAIS 24H  | PREMIUM ⭐"},{"type":"live","id":"4020","name":"♦️ CANAIS 24H | SERIES ⭐"},{"type":"live","id":"4473","name":"♦️ CANAIS 24H | LIVES & SHOWS ⭐"},{"type":"live","id":"86","name":"♦️ ADULTOS +18 ❌♠️"},{"type":"vod","id":"4730","name":"♦️ ESPECIAL DE NATAL ⭐"},{"type":"vod","id":"4692","name":"♦️ Cinema ⭐"},{"type":"vod","id":"4744","name":"♦️Top  Lançamentos 2026  ⭐"},{"type":"vod","id":"4718","name":"♦️ Ação ✔️"},{"type":"vod","id":"4708","name":"♦️ UHD| 4K ⭐"},{"type":"vod","id":"4710","name":"♦️ Animacao ✔️"},{"type":"vod","id":"4689","name":"♦️ Aventura ✔️"},{"type":"vod","id":"4693","name":"♦️ Crime ✔️"},{"type":"vod","id":"4719","name":"♦️ Comedia ✔️"},{"type":"vod","id":"4696","name":"♦️ Familia ✔️"},{"type":"vod","id":"4694","name":"♦️ Drama ✔️"},{"type":"vod","id":"4703","name":"♦️ Ficcao Cientifica ✔️"},{"type":"vod","id":"4700","name":"♦️ Guerra ⚔"},{"type":"vod","id":"4717","name":"♦️ Especial Infantil ✔️"},{"type":"vod","id":"4698","name":"♦️ Fantasia ✔️"},{"type":"vod","id":"4699","name":"♦️ Faroeste ✔️"},{"type":"vod","id":"4714","name":"♦️ Nacionais ✔️"},{"type":"vod","id":"4701","name":"♦️ Religiosos ✔️"},{"type":"vod","id":"4720","name":"♦️ Legendados ✔️"},{"type":"vod","id":"4709","name":"♦️ Romance ✔️"},{"type":"vod","id":"4715","name":"♦️ Suspense ✔️"},{"type":"vod","id":"4702","name":"♦️ Terror ☠"},{"type":"vod","id":"4695","name":"♦️ Dublagem Nao Oficial ✔️"},{"type":"vod","id":"4729","name":"♦️ Documentário ✔️"},{"type":"vod","id":"4691","name":"♦️ Esportes ✔️"},{"type":"vod","id":"4706","name":"♦️ Shows ✔️"},{"type":"vod","id":"4707","name":"♦️ Stand Up Comedy ✔️"},{"type":"vod","id":"4741","name":"⭐ ReelsShorts"},{"type":"vod","id":"4711","name":"♦️ Adultos ❌❤️ [+18]"},{"type":"vod","id":"4757","name":"♦️ Adultos ❌   [ONLYFANS]"},{"type":"vod","id":"4713","name":"♦️ Adultos ❌ [Bella da Semana]"},{"type":"vod","id":"4712","name":"♦️ Adultos ❌ [LEGENDADO]"},{"type":"series","id":"4338","name":"♦️ Novelas"},{"type":"series","id":"4314","name":"♦️ Novelas Turcas"},{"type":"series","id":"4331","name":"♦️ Netflix"},{"type":"series","id":"4324","name":"♦️ Apple TV+"},{"type":"series","id":"4337","name":"♦️ Discovery+"},{"type":"series","id":"4323","name":"♦️ Prime Video"},{"type":"series","id":"4318","name":"♦️ Disney+"},{"type":"series","id":"4316","name":"♦️ Globoplay"},{"type":"series","id":"4330","name":"♦️ HBO Max"},{"type":"series","id":"4333","name":"♦️ Paramount+"},{"type":"series","id":"4327","name":"♦️ Star+"},{"type":"series","id":"4322","name":"♦️ AMC Plus"},{"type":"series","id":"4329","name":"♦️ Lionsgate"},{"type":"series","id":"4332","name":"♦️ Outras Produtoras"},{"type":"series","id":"4334","name":"♦️ Brasil Paralelo"},{"type":"series","id":"4335","name":"♦️ Claro video"},{"type":"series","id":"4336","name":"♦️ DirecTV"},{"type":"series","id":"4724","name":"♦️ SBT+"},{"type":"series","id":"4315","name":"♦️ Crunchyroll"},{"type":"series","id":"4317","name":"♦️ Funimation Now"},{"type":"series","id":"4319","name":"♦️ PlutoTV"},{"type":"series","id":"4321","name":"♦️ Programas de TV"},{"type":"series","id":"4328","name":"♦️ Legendadas"},{"type":"series","id":"4325","name":"♦️ Univer"},{"type":"series","id":"4749","name":"♦️ Doramas"},{"type":"series","id":"4320","name":"♦️ Doramas Legendados"}]}</script>
+<body>
+<main>
+  <h1>Meu player</h1>
+
+  <label>Tipo de fonte</label>
+  <select id="mode">
+    <option value="m3u">Playlist M3U</option>
+    <option value="xtream">Xtream</option>
+  </select>
+
+  <div id="m3uFields">
+    <label>URL da playlist M3U</label>
+    <input id="m3uUrl" type="url" placeholder="https://exemplo.com/playlist.m3u">
+  </div>
+
+  <div id="xtreamFields" hidden>
+    <label>Endereço do servidor</label>
+    <input id="server" type="url" placeholder="https://servidor.exemplo:porta">
+    <label>Usuário</label>
+    <input id="username" autocomplete="username">
+    <label>Senha</label>
+    <input id="password" type="password" autocomplete="current-password">
+  </div>
+
+  <button id="load">Carregar canais</button>
+  <p id="status" role="status"></p>
+  <select id="channels" size="8" aria-label="Canais"></select>
+  <video id="video" controls playsinline></video>
+</main>
+
 <script>
-(()=>{const d=document,u=[
-'https://raw.githubusercontent.com/HyakkimaruPY/fei-config/main/html-generator/v6.6/public/r.js',
-'https://cdn.jsdelivr.net/gh/HyakkimaruPY/fei-config@main/html-generator/v6.6/public/r.js'
-],b=d.getElementById('srhBoot')||d.getElementById('srh25Boot'),c=d.getElementById('srhBootCard')||b?.querySelector('.srh-boot-card,.b'),l=b?.querySelector('#srhBootLabel,#bootLabel,#bootSub'),p=b?.querySelector('#srhBootPhase'),n=b?.querySelector('#srhBootPct'),f=b?.querySelector('#srhBootFill,#bootFill'),r=b?.querySelector('#srhBootRetry');let i=0;
-const v=(a,z,h)=>{if(l)l.textContent=a;if(p)p.textContent=z;if(n)n.textContent=h+'%';if(f)f.style.width=h+'%'};
-const e=a=>{if(c)c.classList.add('is-error');if(l)l.textContent=a;if(p)p.textContent='Falha no carregamento';if(n)n.textContent='—';if(r){r.style.display='block';r.onclick=()=>location.reload()}};
-const g=(a,o)=>{let q=false,t=setTimeout(()=>{if(q)return;q=true;o(Error('Tempo esgotado'))},10000),x=new XMLHttpRequest;x.open('GET',a+(a.includes('?')?'&':'?')+'t='+Date.now(),true);x.timeout=9500;x.onreadystatechange=()=>{if(x.readyState!==4||q)return;q=true;clearTimeout(t);if(x.status>=200&&x.status<300)o(null,x.responseText);else o(Error('HTTP '+x.status))};x.onerror=()=>{if(q)return;q=true;clearTimeout(t);o(Error('Falha de rede'))};x.ontimeout=()=>{if(q)return;q=true;clearTimeout(t);o(Error('Tempo esgotado'))};try{x.send()}catch(s){if(!q){q=true;clearTimeout(t);o(s)}}};
-const h=()=>{if(i>=u.length){e('Não foi possível carregar o aplicativo. Verifique a conexão e tente novamente.');return}v('Conectando ao aplicativo…','Rota '+(i+1)+' de '+u.length,12);const a=u[i++];g(a,(o,s)=>{if(o||!s){h();return}try{window.__srhPublicBase=a.slice(0,a.lastIndexOf('/')+1);const x=d.createElement('script');x.text=s;d.body.appendChild(x);setTimeout(()=>{if(window.__srhRouterState)v('Preparando módulos…','Router carregado',18);else h()},0)}catch(k){h()}})};
-if(r)r.onclick=()=>location.reload();h()})();
+(() => {
+  const $ = id => document.getElementById(id);
+  const mode = $("mode");
+  const status = $("status");
+  const channels = $("channels");
+  const video = $("video");
+  let hls;
+
+  mode.addEventListener("change", () => {
+    const isXtream = mode.value === "xtream";
+    $("m3uFields").hidden = isXtream;
+    $("xtreamFields").hidden = !isXtream;
+  });
+
+  function play(url) {
+    if (hls) { hls.destroy(); hls = null; }
+    video.pause();
+    video.removeAttribute("src");
+    video.load();
+
+    if (video.canPlayType("application/vnd.apple.mpegurl")) {
+      video.src = url;
+      video.play().catch(() => {});
+    } else if (window.Hls && Hls.isSupported()) {
+      hls = new Hls();
+      hls.loadSource(url);
+      hls.attachMedia(video);
+      hls.on(Hls.Events.MANIFEST_PARSED, () => video.play().catch(() => {}));
+      hls.on(Hls.Events.ERROR, (_event, data) => {
+        if (data.fatal) status.textContent = "Falha ao reproduzir. Confira a URL, o formato e o CORS do servidor.";
+      });
+    } else {
+      status.textContent = "Este navegador não oferece suporte ao formato do stream.";
+    }
+  }
+
+  function parseM3U(text) {
+    const lines = text.split(/\r?\n/);
+    const result = [];
+    let name = "Canal";
+    for (const raw of lines) {
+      const line = raw.trim();
+      if (line.startsWith("#EXTINF")) {
+        name = line.split(",").pop().trim() || "Canal";
+      } else if (line && !line.startsWith("#")) {
+        result.push({ name, url: line });
+        name = "Canal";
+      }
+    }
+    return result;
+  }
+
+  function show(items) {
+    channels.replaceChildren();
+    for (const item of items) {
+      const option = document.createElement("option");
+      option.textContent = item.name;
+      option.value = item.url;
+      channels.append(option);
+    }
+    status.textContent = `${items.length} canal(is) carregado(s).`;
+    if (items.length) {
+      channels.selectedIndex = 0;
+      play(items[0].url);
+    }
+  }
+
+  $("load").addEventListener("click", async () => {
+    status.textContent = "Carregando…";
+    channels.replaceChildren();
+
+    try {
+      if (mode.value === "m3u") {
+        const url = $("m3uUrl").value.trim();
+        if (!url) throw new Error("Informe a URL da playlist.");
+        const response = await fetch(url);
+        if (!response.ok) throw new Error(`O servidor respondeu ${response.status}.`);
+        show(parseM3U(await response.text()));
+        return;
+      }
+
+      const server = $("server").value.trim().replace(/\/+$/, "");
+      const username = $("username").value.trim();
+      const password = $("password").value;
+      if (!server || !username || !password) throw new Error("Preencha servidor, usuário e senha.");
+
+      const api = new URL(`${server}/player_api.php`);
+      api.search = new URLSearchParams({ username, password, action: "get_live_streams" });
+      const response = await fetch(api);
+      if (!response.ok) throw new Error(`O servidor respondeu ${response.status}.`);
+      const data = await response.json();
+      if (!Array.isArray(data)) throw new Error("Resposta Xtream inválida.");
+
+      show(data.map(item => ({
+        name: item.name || "Canal",
+        url: `${server}/live/${encodeURIComponent(username)}/${encodeURIComponent(password)}/${encodeURIComponent(item.stream_id)}.m3u8`
+      })));
+    } catch (error) {
+      status.textContent = error.message || "Não foi possível carregar a fonte. Verifique a conexão e o CORS.";
+    }
+  });
+
+  channels.addEventListener("change", () => {
+    if (channels.value) play(channels.value);
+  });
+})();
 </script>
 </body>
 </html>
