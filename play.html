@@ -3,7 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Glass Neon IPTV Player</title>
+    <title>Glass Neon IPTV Pro</title>
+    <!-- Biblioteca HLS para rodar streams .m3u8 suavemente -->
+    <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
     <style>
         :root {
             --neon-blue: #00f3ff;
@@ -13,12 +15,7 @@
             --glass-border: rgba(255, 255, 255, 0.1);
         }
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
 
         body {
             background-color: var(--bg-dark);
@@ -30,9 +27,8 @@
             background-image: radial-gradient(circle at 50% 50%, #1a1a2e 0%, #000000 100%);
         }
 
-        /* --- Header & Controls --- */
         header {
-            padding: 20px;
+            padding: 15px 20px;
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -43,15 +39,12 @@
         }
 
         h1 {
-            font-size: 1.5rem;
+            font-size: 1.4rem;
             text-shadow: 0 0 10px var(--neon-blue);
-            letter-spacing: 2px;
+            letter-spacing: 1px;
         }
 
-        .controls {
-            display: flex;
-            gap: 10px;
-        }
+        .controls { display: flex; gap: 10px; flex-wrap: wrap; justify-content: flex-end; }
 
         button, input[type="text"], input[type="password"] {
             background: rgba(0, 0, 0, 0.6);
@@ -61,11 +54,13 @@
             border-radius: 5px;
             outline: none;
             transition: all 0.3s;
+            font-size: 0.9rem;
         }
 
         button {
             cursor: pointer;
             box-shadow: 0 0 5px var(--neon-blue);
+            min-width: 100px;
         }
 
         button:hover {
@@ -74,18 +69,14 @@
             box-shadow: 0 0 15px var(--neon-blue);
         }
 
-        input {
-            width: 150px;
-        }
+        input { width: 150px; }
 
-        /* --- Main Layout --- */
         .main-container {
             display: flex;
             flex: 1;
-            height: calc(100vh - 80px);
+            height: calc(100vh - 70px);
         }
 
-        /* --- Sidebar (Channel List) --- */
         .sidebar {
             width: 300px;
             background: var(--glass-bg);
@@ -97,7 +88,7 @@
         }
 
         .channel-item {
-            padding: 15px;
+            padding: 12px 15px;
             border-bottom: 1px solid var(--glass-border);
             cursor: pointer;
             transition: all 0.2s;
@@ -114,18 +105,16 @@
         .channel-item.active {
             background: rgba(0, 243, 255, 0.2);
             border-left: 4px solid var(--neon-pink);
-            box-shadow: inset 0 0 10px rgba(0, 243, 255, 0.1);
         }
 
         .channel-logo {
-            width: 40px;
-            height: 40px;
+            width: 35px;
+            height: 35px;
             object-fit: contain;
             background: #000;
             border-radius: 4px;
         }
 
-        /* --- Video Player Area --- */
         .player-area {
             flex: 1;
             display: flex;
@@ -148,79 +137,49 @@
             color: rgba(255, 255, 255, 0.5);
         }
 
-        .placeholder h2 {
-            font-size: 2rem;
-            text-shadow: 0 0 20px var(--neon-pink);
-        }
+        .placeholder h2 { font-size: 2rem; text-shadow: 0 0 20px var(--neon-pink); }
 
-        /* --- Xtream Modal --- */
+        /* Modal Styles */
         .modal {
             display: none;
             position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0,0,0,0.8);
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.85);
             justify-content: center;
             align-items: center;
             z-index: 100;
         }
 
         .modal-content {
-            background: rgba(20, 20, 30, 0.9);
+            background: rgba(20, 20, 30, 0.95);
             border: 1px solid var(--neon-blue);
-            padding: 30px;
+            padding: 25px;
             border-radius: 10px;
             box-shadow: 0 0 30px rgba(0, 243, 255, 0.2);
-            width: 400px;
+            width: 90%;
+            max-width: 400px;
         }
 
-        .modal-content h2 {
-            margin-bottom: 20px;
-            color: var(--neon-blue);
+        .modal-content h2 { margin-bottom: 20px; color: var(--neon-blue); }
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; margin-bottom: 5px; font-size: 0.9rem; color: #ccc; }
+        .form-group input { width: 100%; }
+        .btn-connect { width: 100%; margin-top: 10px; font-weight: bold; }
+        .close-btn { position: absolute; top: 10px; right: 15px; cursor: pointer; font-size: 1.5rem; }
+        
+        .tabs { display: flex; margin-bottom: 15px; border-bottom: 1px solid var(--glass-border); }
+        .tab { 
+            flex: 1; padding: 10px; text-align: center; cursor: pointer; 
+            color: #888; border-bottom: 2px solid transparent;
         }
+        .tab.active { color: var(--neon-blue); border-bottom: 2px solid var(--neon-blue); }
+        
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
 
-        .form-group {
-            margin-bottom: 15px;
-        }
-
-        .form-group label {
-            display: block;
-            margin-bottom: 5px;
-            font-size: 0.9rem;
-            color: #ccc;
-        }
-
-        .form-group input {
-            width: 100%;
-        }
-
-        .btn-connect {
-            width: 100%;
-            margin-top: 10px;
-            font-weight: bold;
-        }
-
-        .close-btn {
-            position: absolute;
-            top: 10px;
-            right: 15px;
-            cursor: pointer;
-            font-size: 1.5rem;
-        }
-
-        /* Scrollbar custom */
-        ::-webkit-scrollbar {
-            width: 8px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #0a0a12;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: var(--neon-blue);
-            border-radius: 4px;
-        }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0a0a12; }
+        ::-webkit-scrollbar-thumb { background: var(--neon-blue); border-radius: 4px; }
     </style>
 </head>
 <body>
@@ -228,15 +187,12 @@
     <header>
         <h1>GLASS NEON IPTV</h1>
         <div class="controls">
-            <input type="file" id="m3uInput" accept=".m3u,.m3u8" style="display:none">
-            <button onclick="document.getElementById('m3uInput').click()">📁 Carregar M3U</button>
-            <button onclick="openModal()">🔗 Xtream Codes</button>
+            <button onclick="openModal()">🔗 Xtream / M3U</button>
         </div>
     </header>
 
     <div class="main-container">
         <div class="sidebar" id="channelList">
-            <!-- Canais serão inseridos aqui -->
             <div style="padding:20px; text-align:center; color:#666;">
                 Selecione uma lista para começar...
             </div>
@@ -247,28 +203,50 @@
                 <h2>Selecione um canal</h2>
                 <p>O player está pronto.</p>
             </div>
-            <video id="videoPlayer" controls style="display:none;"></video>
+            <video id="videoPlayer" controls></video>
         </div>
     </div>
 
-    <!-- Modal Xtream -->
-    <div class="modal" id="xtreamModal">
+    <!-- Modal Unificado: Xtream e M3U -->
+    <div class="modal" id="connectModal">
         <div class="modal-content">
             <span class="close-btn" onclick="closeModal()">&times;</span>
-            <h2>Conectar Xtream</h2>
-            <div class="form-group">
-                <label>Host (URL)</label>
-                <input type="text" id="xtHost" placeholder="http://exemplo.com:8080">
+            
+            <div class="tabs">
+                <div class="tab active" onclick="switchTab('xtream')">Xtream Codes</div>
+                <div class="tab" onclick="switchTab('m3u')">Lista M3U</div>
             </div>
-            <div class="form-group">
-                <label>Usuário</label>
-                <input type="text" id="xtUser" placeholder="username">
+
+            <!-- Aba Xtream -->
+            <div id="tab-xtream" class="tab-content active">
+                <div class="form-group">
+                    <label>Host (URL)</label>
+                    <input type="text" id="xtHost" placeholder="http://servidor.com:8080">
+                </div>
+                <div class="form-group">
+                    <label>Usuário</label>
+                    <input type="text" id="xtUser" placeholder="username">
+                </div>
+                <div class="form-group">
+                    <label>Senha</label>
+                    <input type="password" id="xtPass" placeholder="password">
+                </div>
+                <button class="btn-connect" onclick="connectXtream()">Conectar Xtream</button>
             </div>
-            <div class="form-group">
-                <label>Senha</label>
-                <input type="password" id="xtPass" placeholder="password">
+
+            <!-- Aba M3U -->
+            <div id="tab-m3u" class="tab-content">
+                <div class="form-group">
+                    <label>Opção 1: Carregar Arquivo Local</label>
+                    <input type="file" id="m3uFileInput" accept=".m3u,.m3u8" style="width:100%; margin-bottom:10px;">
+                </div>
+                <div class="form-group">
+                    <label>Opção 2: URL Direta da Lista</label>
+                    <input type="text" id="m3uUrlInput" placeholder="https://site.com/lista.m3u">
+                </div>
+                <button class="btn-connect" onclick="loadM3UFromUrl()">Carregar Lista M3U</button>
             </div>
-            <button class="btn-connect" onclick="connectXtream()">Conectar</button>
+
         </div>
     </div>
 
@@ -276,18 +254,30 @@
         const channelList = document.getElementById('channelList');
         const videoPlayer = document.getElementById('videoPlayer');
         const placeholder = document.getElementById('placeholder');
-        
         let channels = [];
+        let hls = null;
 
-        // Função para abrir/fechar modal
-        function openModal() { document.getElementById('xtreamModal').style.display = 'flex'; }
-        function closeModal() { document.getElementById('xtreamModal').style.display = 'none'; }
+        // Funções de Modal
+        function openModal() { document.getElementById('connectModal').style.display = 'flex'; }
+        function closeModal() { document.getElementById('connectModal').style.display = 'none'; }
+        
+        function switchTab(tab) {
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+            
+            if(tab === 'xtream') {
+                document.querySelector('.tab:nth-child(1)').classList.add('active');
+                document.getElementById('tab-xtream').classList.add('active');
+            } else {
+                document.querySelector('.tab:nth-child(2)').classList.add('active');
+                document.getElementById('tab-m3u').classList.add('active');
+            }
+        }
 
         // Processar arquivo M3U local
-        document.getElementById('m3uInput').addEventListener('change', function(e) {
+        document.getElementById('m3uFileInput').addEventListener('change', function(e) {
             const file = e.target.files[0];
             if (!file) return;
-
             const reader = new FileReader();
             reader.onload = function(e) {
                 parseM3U(e.target.result);
@@ -295,7 +285,21 @@
             reader.readAsText(file);
         });
 
-        // Parse básico de M3U
+        // Carregar M3U via URL
+        async function loadM3UFromUrl() {
+            const url = document.getElementById('m3uUrlInput').value.trim();
+            if (!url) { alert("Coloque a URL da lista M3U"); return; }
+            
+            try {
+                const response = await fetch(url);
+                const text = await response.text();
+                parseM3U(text);
+            } catch (error) {
+                alert("Erro ao baixar a lista. Verifique a URL.");
+            }
+        }
+
+        // Parse M3U Genérico
         function parseM3U(content) {
             channels = [];
             const lines = content.split('\n');
@@ -304,11 +308,8 @@
             for (let line of lines) {
                 line = line.trim();
                 if (line.startsWith('#EXTINF:')) {
-                    // Extrair nome do canal
                     const nameMatch = line.match(/,(.*)/);
                     currentChannel.name = nameMatch ? nameMatch[1] : 'Canal Sem Nome';
-                    
-                    // Tentar extrair logo (opcional)
                     const logoMatch = line.match(/tvg-logo="([^"]*)"/);
                     currentChannel.logo = logoMatch ? logoMatch[1] : '';
                 } else if (line.length > 0 && !line.startsWith('#')) {
@@ -319,9 +320,10 @@
             }
             
             renderChannels();
+            closeModal();
         }
 
-        // Renderizar lista na sidebar
+        // Renderizar Lista
         function renderChannels() {
             channelList.innerHTML = '';
             if (channels.length === 0) {
@@ -344,34 +346,59 @@
             });
         }
 
-        // Tocar canal
+        // Tocar Canal com suporte HLS
         function playChannel(index) {
             const channel = channels[index];
-            videoPlayer.src = channel.url;
-            videoPlayer.style.display = 'block';
-            placeholder.style.display = 'none';
             
-            // Remover classe active dos outros
+            // Remover classe active anterior
             document.querySelectorAll('.channel-item').forEach(el => el.classList.remove('active'));
-            // Adicionar ao atual
             channelList.children[index].classList.add('active');
+
+            const source = channel.url;
             
-            videoPlayer.play().catch(e => console.log("Autoplay bloqueado pelo navegador, clique no vídeo."));
+            // Lógica HLS vs Nativo
+            if (Hls.isSupported() && source.endsWith('.m3u8')) {
+                if (hls) hls.destroy();
+                hls = new Hls();
+                hls.loadSource(source);
+                hls.attachMedia(videoPlayer);
+                hls.on(Hls.Events.MANIFEST_PARSED, () => {
+                    videoPlayer.style.display = 'block';
+                    placeholder.style.display = 'none';
+                    videoPlayer.play();
+                });
+            } else if (videoPlayer.canPlayType('application/vnd.apple.mpegurl')) {
+                // Safari nativo
+                videoPlayer.src = source;
+                videoPlayer.style.display = 'block';
+                placeholder.style.display = 'none';
+                videoPlayer.play();
+            } else {
+                // Outros formatos (.mp4, .ts, etc)
+                videoPlayer.src = source;
+                videoPlayer.style.display = 'block';
+                placeholder.style.display = 'none';
+                videoPlayer.play();
+            }
         }
 
-        // Conexão Xtream Codes API
+        // Conexão Xtream Codes
         async function connectXtream() {
-            const host = document.getElementById('xtHost').value.replace(/\/+$/, ''); // Remove trailing slashes
+            let host = document.getElementById('xtHost').value.replace(/\/+$/, '');
             const user = document.getElementById('xtUser').value;
             const pass = document.getElementById('xtPass').value;
 
-            if (!host || !user || !pass) {
-                alert("Preencha todos os campos!");
+            // Correção automática do protocolo
+            if (!host.startsWith('http://') && !host.startsWith('https://')) {
+                host = 'http://' + host;
+            }
+
+            if (!user || !pass) {
+                alert("Preencha Usuário e Senha!");
                 return;
             }
 
             try {
-                // Endpoint da API Xtream para obter canais
                 const url = `${host}/player_api.php?username=${user}&password=${pass}`;
                 const response = await fetch(url);
                 
@@ -379,8 +406,6 @@
 
                 const data = await response.json();
                 
-                // Xtream retorna arrays separados para TV, VOD, Series
-                // Vamos pegar apenas TV ao vivo para este exemplo simples
                 if (data.channels && Array.isArray(data.channels)) {
                     channels = data.channels.map(ch => ({
                         name: ch.name,
@@ -392,12 +417,12 @@
                     closeModal();
                     alert(`Conectado! ${channels.length} canais carregados.`);
                 } else {
-                    alert("Não foi possível encontrar canais TV ao vivo nesta conta.");
+                    alert("Não foi possível encontrar canais TV ao vivo.");
                 }
 
             } catch (error) {
                 console.error(error);
-                alert("Erro ao conectar. Verifique se o Host inclui http:// ou https://");
+                alert("Erro ao conectar. Verifique o Host e se o servidor está online.");
             }
         }
     </script>
