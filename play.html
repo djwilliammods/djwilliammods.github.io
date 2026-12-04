@@ -1,0 +1,490 @@
+    <!DOCTYPE html>
+    <html lang="pt-BR">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+        <title>Neon IPTV Launcher - Corrigido</title>
+        <style>
+            :root {
+                --bg-color: #0a0a0a;
+                --card-bg: #1a1a1a;
+                --neon-primary: #00ff9d; /* Verde Neon */
+                --neon-secondary: #bd00ff; /* Roxo Neon */
+                --text-color: #ffffff;
+                --error-color: #ff4444;
+            }
+    
+            * {
+                box-sizing: border-box;
+                margin: 0;
+                padding: 0;
+                outline: none;
+            }
+    
+            body {
+                background-color: var(--bg-color);
+                color: var(--text-color);
+                font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+                overflow-x: hidden;
+                height: 100vh;
+                display: flex;
+                flex-direction: column;
+            }
+    
+            /* --- Config Screen --- */
+            #config-screen {
+                position: absolute;
+                top: 0; left: 0; width: 100%; height: 100%;
+                background: rgba(0,0,0,0.95);
+                z-index: 100;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                padding: 20px;
+            }
+    
+            .config-box {
+                background: var(--card-bg);
+                padding: 30px;
+                border: 2px solid var(--neon-primary);
+                border-radius: 10px;
+                box-shadow: 0 0 15px var(--neon-primary);
+                width: 100%;
+                max-width: 500px;
+                text-align: center;
+            }
+    
+            h1 {
+                color: var(--neon-primary);
+                margin-bottom: 20px;
+                text-transform: uppercase;
+                letter-spacing: 2px;
+                text-shadow: 0 0 10px var(--neon-primary);
+            }
+    
+            input {
+                width: 100%;
+                padding: 12px;
+                margin: 10px 0;
+                background: #000;
+                border: 1px solid #333;
+                color: #fff;
+                border-radius: 5px;
+                font-size: 16px;
+            }
+    
+            input:focus {
+                border-color: var(--neon-secondary);
+                box-shadow: 0 0 8px var(--neon-secondary);
+            }
+    
+            button {
+                background: var(--neon-primary);
+                color: #000;
+                border: none;
+                padding: 12px 24px;
+                font-size: 18px;
+                font-weight: bold;
+                cursor: pointer;
+                border-radius: 5px;
+                margin-top: 15px;
+                transition: 0.3s;
+            }
+    
+            button:hover {
+                background: #fff;
+                box-shadow: 0 0 15px #fff;
+            }
+    
+            /* --- Main Interface --- */
+            #main-interface {
+                display: none; 
+                flex: 1;
+                flex-direction: column;
+                padding: 20px;
+                overflow-y: auto;
+            }
+    
+            header {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                margin-bottom: 20px;
+                padding-bottom: 10px;
+                border-bottom: 1px solid #333;
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+    
+            .nav-tabs {
+                display: flex;
+                gap: 10px;
+            }
+    
+            .tab-btn {
+                background: transparent;
+                color: #aaa;
+                border: 1px solid #333;
+                padding: 10px 20px;
+                cursor: pointer;
+            }
+    
+            .tab-btn.active {
+                color: var(--bg-color);
+                background: var(--neon-primary);
+                border-color: var(--neon-primary);
+                box-shadow: 0 0 10px var(--neon-primary);
+            }
+    
+            .search-bar {
+                width: 100%;
+                max-width: 400px;
+                margin-left: auto;
+            }
+    
+            .content-area {
+                display: grid;
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+                gap: 15px;
+                padding-bottom: 50px;
+            }
+    
+            .channel-card {
+                background: var(--card-bg);
+                border: 1px solid #333;
+                border-radius: 8px;
+                padding: 10px;
+                text-align: center;
+                cursor: pointer;
+                transition: 0.2s;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                height: 120px;
+            }
+    
+            .channel-card img {
+                max-width: 80%;
+                max-height: 60px;
+                object-fit: contain;
+                margin-bottom: 5px;
+            }
+    
+            .channel-card span {
+                font-size: 12px;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                width: 100%;
+            }
+    
+            .channel-card:hover, .channel-card:focus {
+                border-color: var(--neon-secondary);
+                box-shadow: 0 0 10px var(--neon-secondary);
+                transform: scale(1.05);
+            }
+    
+            /* Player Overlay */
+            #player-overlay {
+                position: fixed;
+                top: 0; left: 0; width: 100%; height: 100%;
+                background: #000;
+                z-index: 200;
+                display: none;
+                flex-direction: column;
+            }
+    
+            video {
+                width: 100%;
+                height: 100%;
+                object-fit: contain;
+            }
+    
+            .close-player {
+                position: absolute;
+                top: 20px; right: 20px;
+                background: rgba(0,0,0,0.7);
+                color: #fff;
+                border: 1px solid var(--neon-primary);
+                padding: 10px;
+                cursor: pointer;
+                z-index: 201;
+            }
+    
+            .loader {
+                border: 4px solid #333;
+                border-top: 4px solid var(--neon-primary);
+                border-radius: 50%;
+                width: 40px;
+                height: 40px;
+                animation: spin 1s linear infinite;
+                margin: 20px auto;
+                display: none;
+            }
+    
+            @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    
+            .error-msg {
+                color: var(--error-color);
+                margin-top: 10px;
+                font-size: 14px;
+            }
+    
+            @media (min-width: 1024px) {
+                .content-area { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+                .channel-card { height: 150px; }
+            }
+        </style>
+    </head>
+    <body>
+    
+        <!-- CONFIG SCREEN -->
+        <div id="config-screen">
+            <div class="config-box">
+                <h1>Neon IPTV Setup</h1>
+                <p style="margin-bottom:15px; color:#ccc;">Conecte ao seu servidor Xtream</p>
+    
+                <input type="text" id="base-url" placeholder="http://ip:porta" value="http://">
+                <input type="text" id="username" placeholder="Usuário">
+                <input type="password" id="password" placeholder="Senha">
+    
+                <button onclick="loadPlaylist()">CONECTAR SERVER</button>
+    
+                <div id="status-msg" style="margin-top:15px; min-height: 20px;"></div>
+            </div>
+        </div>
+    
+        <!-- MAIN INTERFACE -->
+        <div id="main-interface">
+            <header>
+                <div class="nav-tabs">
+                    <button class="tab-btn active" onclick="switchTab('live')" id="btn-live">TV AO VIVO</button>
+                    <button class="tab-btn" onclick="switchTab('movies')" id="btn-movies">FILMES</button>
+                    <button class="tab-btn" onclick="switchTab('series')" id="btn-series">SÉRIES</button>
+                </div>
+                <input type="text" class="search-bar" id="search-input" placeholder="Pesquisar..." onkeyup="filterContent()">
+            </header>
+    
+            <div id="loader" class="loader"></div>
+            <div id="content-grid" class="content-area">
+                <!-- Items injected here -->
+            </div>
+        </div>
+    
+        <!-- PLAYER -->
+        <div id="player-overlay">
+            <button class="close-player" onclick="closePlayer()">X Fechar</button>
+            <video id="video-player" controls autoplay></video>
+        </div>
+    
+        <script>
+            // --- STATE MANAGEMENT ---
+            let allData = { live: [], movies: [], series: [] };
+            let currentTab = 'live';
+    
+            // Proxy CORS
+            const PROXY_URL = "https://api.allorigins.win/raw?url=";
+    
+            // --- DOM ELEMENTS ---
+            const configScreen = document.getElementById('config-screen');
+            const mainInterface = document.getElementById('main-interface');
+            const contentGrid = document.getElementById('content-grid');
+            const loader = document.getElementById('loader');
+            const statusMsg = document.getElementById('status-msg');
+            const playerOverlay = document.getElementById('player-overlay');
+            const videoPlayer = document.getElementById('video-player');
+    
+            // --- LOAD PLAYLIST VIA XTREAM API ---
+            async function loadPlaylist() {
+                const baseUrl = document.getElementById('base-url').value.replace(/\/+$/, "");
+                const user = document.getElementById('username').value;
+                const pass = document.getElementById('password').value;
+    
+                statusMsg.innerText = "Conectando...";
+                statusMsg.style.color = "#fff";
+    
+                if (!baseUrl || !user || !pass) {
+                    statusMsg.innerText = "Preencha todos os campos!";
+                    statusMsg.style.color = "var(--error-color)";
+                    return;
+                }
+    
+                try {
+                    // Endpoint oficial da API Xtream para obter listas completas
+                    // Isso evita problemas de parsing de XML complexo
+                    const apiUrl = `${baseUrl}/player_api.php?username=${user}&password=${pass}`;
+    
+                    // Tentativa 1: Direto
+                    let response = await fetch(apiUrl);
+    
+                    // Tentativa 2: Via Proxy se falhar (CORS)
+                    if (!response.ok || response.status === 0) {
+                        response = await fetch(PROXY_URL + encodeURIComponent(apiUrl));
+                    }
+    
+                    if (!response.ok) throw new Error("Erro na conexão: " + response.statusText);
+    
+                    const data = await response.json();
+    
+                    // Processar os dados da API Xtream (JSON)
+                    parseXtreamApi(data);
+    
+                    // Salvar config
+                    localStorage.setItem('iptv_config', JSON.stringify({
+                        url: baseUrl, user: user, pass: pass
+                    }));
+    
+                    configScreen.style.display = 'none';
+                    mainInterface.style.display = 'flex';
+                    switchTab('live');
+    
+                } catch (error) {
+                    console.error(error);
+                    statusMsg.innerHTML = `Erro: ${error.message}<br><small>Verifique se o URL está correto (http://ip:porta)</small>`;
+                    statusMsg.style.color = "var(--error-color)";
+                }
+            }
+    
+            // --- PARSE XTREAM API DATA ---
+            function parseXtreamApi(data) {
+                allData = { live: [], movies: [], series: [] };
+    
+                // A API Xtream retorna arrays separados para cada tipo
+                if (data.live_channels) {
+                    data.live_channels.forEach(ch => {
+                        allData.live.push({
+                            name: ch.name,
+                            logo: ch.channel_icon,
+                            url: ch.stream_url,
+                            group: ch.category_name
+                        });
+                    });
+                }
+    
+                if (data.vod_streams) {
+                    data.vod_streams.forEach(mov => {
+                        allData.movies.push({
+                            name: mov.name,
+                            logo: mov.stream_icon,
+                            url: mov.stream_url,
+                            group: mov.category_name
+                        });
+                    });
+                }
+    
+                if (data.series) {
+                    data.series.forEach(ser => {
+                        allData.series.push({
+                            name: ser.name,
+                            logo: ser.cover, // Série usa cover
+                            url: ser.stream_url, // Geralmente aponta para a primeira temporada ou info
+                            group: ser.category_name
+                        });
+                    });
+                }
+    
+                renderContent();
+            }
+    
+            // --- RENDER CONTENT ---
+            function renderContent(filterText = "") {
+                contentGrid.innerHTML = "";
+                const items = allData[currentTab];
+    
+                const filtered = items.filter(item => 
+                    item.name.toLowerCase().includes(filterText.toLowerCase()) || 
+                    item.group.toLowerCase().includes(filterText.toLowerCase())
+                );
+    
+                if (filtered.length === 0) {
+                    contentGrid.innerHTML = "<p style='grid-column: 1/-1; text-align:center; color:#666;'>Nenhum conteúdo encontrado.</p>";
+                    return;
+                }
+    
+                filtered.forEach((item) => {
+                    const card = document.createElement('div');
+                    card.className = 'channel-card';
+                    card.tabIndex = 0;
+    
+                    // Fallback icon
+                    const imgUrl = item.logo || 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAiIGhlaWdodD0iMTAwIiB2aWV3Qm94PSIwIDAgMTAwIDEwMCI+PHJlY3Qgd2lkdGg9IjEwMCIgaGVpZ2h0PSIxMDAiIGZpbGw9IiMzMzMiLz48dGV4dCB4PSI1MCIgeT0iNTAiIGZvbnQtc2l6ZT0iMjAiIGZpbGw9IndoaXRlIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkeT0iLjNlbSI+VjwvdGV4dD48L3N2Zz4=';
+    
+                    card.innerHTML = `
+                        <img src="${imgUrl}" alt="${item.name}">
+                        <span>${item.name}</span>
+                    `;
+    
+                    card.onclick = () => playItem(item);
+                    contentGrid.appendChild(card);
+                });
+            }
+    
+            // --- PLAYER LOGIC ---
+            function playItem(item) {
+                playerOverlay.style.display = 'flex';
+    
+                // Verifica se é HLS (.m3u8)
+                if (item.url && item.url.includes('.m3u8')) {
+                    if (typeof Hls !== 'undefined') {
+                        const hls = new Hls();
+                        hls.loadSource(item.url);
+                        hls.attachMedia(videoPlayer);
+                        hls.on(Hls.Events.MANIFEST_PARSED, () => videoPlayer.play());
+                    } else {
+                        videoPlayer.src = item.url;
+                        videoPlayer.play();
+                    }
+                } else {
+                    videoPlayer.src = item.url;
+                    videoPlayer.play();
+                }
+            }
+    
+            function closePlayer() {
+                playerOverlay.style.display = 'none';
+                videoPlayer.pause();
+                videoPlayer.src = "";
+            }
+    
+            function switchTab(tab) {
+                currentTab = tab;
+                document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+                document.getElementById(`btn-${tab}`).classList.add('active');
+                renderContent(document.getElementById('search-input').value);
+            }
+    
+            function filterContent() {
+                renderContent(document.getElementById('search-input').value);
+            }
+    
+            window.onload = () => {
+                const saved = localStorage.getItem('iptv_config');
+                if (saved) {
+                    const config = JSON.parse(saved);
+                    document.getElementById('base-url').value = config.url;
+                    document.getElementById('username').value = config.user;
+                    document.getElementById('password').value = config.pass;
+                }
+            };
+    
+            // Keyboard nav
+            document.addEventListener('keydown', (e) => {
+                if (playerOverlay.style.display === 'flex') return;
+                const focused = document.activeElement;
+                if (focused && focused.classList.contains('channel-card')) {
+                    if (e.key === 'Enter') focused.click();
+                    else if (e.key === 'ArrowDown') {
+                        const next = focused.nextElementSibling;
+                        if (next) next.focus();
+                    } else if (e.key === 'ArrowUp') {
+                        const prev = focused.previousElementSibling;
+                        if (prev) prev.focus();
+                    }
+                }
+            });
+        </script>
+        <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+    </body>
+    </html>
