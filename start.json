@@ -1,0 +1,121 @@
+{
+  "name": "Glass Neon IPTV",
+  "version": "1.0.0",
+  "parameter": "menu:request:interaction:init@{PREFIX}{SERVER}/start.json",
+  "pages": [
+    {
+      "items": [
+        {
+          "id": "title",
+          "type": "space",
+          "layout": "0,0,12,1",
+          "color": "msx-black",
+          "headline": "{col:msx-cyan}GLASS NEON IPTV",
+          "text": "{col:msx-white}Escolha uma opção • Use as setas e pressione OK"
+        },
+        {
+          "id": "m3u",
+          "type": "button",
+          "layout": "0,2,12,2",
+          "color": "msx-glass",
+          "icon": "msx-white:playlist-play",
+          "label": "1. Carregar Lista M3U (Recomendado)",
+          "action": "content:request:interaction:m3u"
+        },
+        {
+          "id": "help",
+          "type": "button",
+          "layout": "0,5,12,2",
+          "color": "msx-glass",
+          "icon": "msx-white:info",
+          "label": "2. Como gerar o link M3U",
+          "action": "content:request:interaction:help"
+        },
+        {
+          "id": "info",
+          "type": "button",
+          "layout": "0,8,12,1",
+          "color": "msx-glass",
+          "icon": "msx-white:settings",
+          "label": "Sobre / Dicas",
+          "action": "content:request:interaction:about"
+        }
+      ]
+    }
+  ],
+  "actions": {
+    "m3u": {
+      "type": "pages",
+      "headline": "{col:msx-cyan}Carregar Lista M3U",
+      "background": "linear-gradient(180deg,#0a0a12 0%,#1a1a2e 100%)",
+      "template": {
+        "type": "separate",
+        "layout": "0,0,12,6",
+        "color": "msx-glass",
+        "headline": "Cole o link M3U do seu painel",
+        "text": [
+          "{col:msx-white}1. Pegue o link M3U do seu provedor",
+          "2. Cole o link completo no campo abaixo",
+          "3. Pressione OK para carregar",
+          "{br}",
+          "{col:msx-cyan}Formato do link:",
+          "http://servidor:porta/get.php?username=XXX&password=XXX&type=m3u_plus&output=ts",
+          "{br}",
+          "{col:msx-yellow}Dica: O player nativo do MSX costuma tocar melhor que HTML."
+        ],
+        "action": "input:text:url",
+        "data": {
+          "placeholder": "Cole aqui o link M3U completo...",
+          "action": "execute:code:js:loadM3U"
+        }
+      }
+    },
+    "help": {
+      "type": "pages",
+      "headline": "{col:msx-cyan}Como gerar o link M3U",
+      "background": "linear-gradient(180deg,#0a0a12 0%,#1a1a2e 100%)",
+      "template": {
+        "type": "separate",
+        "layout": "0,0,12,6",
+        "color": "msx-glass",
+        "headline": "Instruções",
+        "text": [
+          "{col:msx-cyan}Opção 1 - Pelo painel do provedor",
+          "• Entre no painel do seu IPTV",
+          "• Procure por \"M3U\", \"Playlist\" ou \"Download Lista\"",
+          "• Copie o link completo",
+          "{br}",
+          "{col:msx-cyan}Opção 2 - Montar manualmente",
+          "Use este formato:",
+          "{col:msx-white}http://SEU_HOST:PORTA/get.php?username=SEU_USER&password=SUA_SENHA&type=m3u_plus&output=ts",
+          "{br}",
+          "{col:msx-cyan}Depois",
+          "Volte e escolha \"Carregar Lista M3U\""
+        ]
+      }
+    },
+    "about": {
+      "type": "pages",
+      "headline": "{col:msx-cyan}Sobre",
+      "background": "linear-gradient(180deg,#0a0a12 0%,#1a1a2e 100%)",
+      "template": {
+        "type": "separate",
+        "layout": "0,0,12,6",
+        "color": "msx-glass",
+        "headline": "Glass Neon IPTV",
+        "text": [
+          "Versão otimizada para Media Station X",
+          "{br}",
+          "{col:msx-cyan}Por que M3U?",
+          "O player nativo do Media Station X lida melhor com streams",
+          "e costuma evitar o erro de CORS que acontece no HTML.",
+          "{br}",
+          "{col:msx-cyan}Navegação",
+          "• Use as setas do controle",
+          "• Pressione OK para selecionar",
+          "• Botão voltar para retornar"
+        ]
+      }
+    }
+  }
+}
