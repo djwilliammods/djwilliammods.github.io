@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<!--
+    NeonStream IPTV Player - Licenciado sob GNU General Public License v3.0
+    https://www.gnu.org/licenses/gpl-3.0.html
+    NÃO existe script de assinatura no xsukax. O que faz funcionar é carregar
+    por categoria, sob demanda, e não tudo de uma vez.
+-->
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NeonStream • MSX</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+body{background:#05060f;color:#eef2ff;min-height:100vh;overflow:hidden}
+a{color:#00e5ff}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 20px;background:rgba(10,14,35,.95);border-bottom:1px solid rgba(0,229,255,.25)}
+.logo{font-size:22px;font-weight:900;letter-spacing:2px;color:#00e5ff;text-shadow:0 0 14px rgba(0,229,255,.7)}
+.logo b{color:#ff2d8a;text-shadow:0 0 14px rgba(255,45,138,.7)}
+.pill{font-size:13px;padding:7px 13px;border-radius:999px;border:1px solid #00ff9a;color:#00ff9a;background:rgba(0,255,154,.08);white-space:nowrap}
+.pill.err{border-color:#ff2d8a;color:#ff8ab8;background:rgba(255,45,138,.1)}
+.pill.load{border-color:#ffd166;color:#ffd166;background:rgba(255,209,102,.08)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tab{background:#141a3a;color:#fff;border:1px solid rgba(255,255,255,.12);padding:10px 16px;border-radius:999px;font-weight:700;cursor:pointer}
+.tab.on{background:#00e5ff;color:#04121a;border-color:#00e5ff}
+.wrap{display:flex;height:calc(100vh - 62px)}
+.side{width:260px;min-width:220px;background:#0a0e24;border-right:1px solid rgba(255,255,255,.08);padding:14px;overflow-y:auto}
+.side h3{font-size:12px;letter-spacing:2px;color:#8b9bb4;margin:4px 0 10px}
+.cat{display:flex;justify-content:space-between;gap:8px;width:100%;text-align:left;background:#131a3d;color:#fff;border:1px solid transparent;padding:11px 12px;border-radius:10px;margin-bottom:7px;cursor:pointer;font-size:14px}
+.cat.on{border-color:#00e5ff;background:rgba(0,229,255,.14);box-shadow:0 0 12px rgba(0,229,255,.25)}
+.cat span:last-child{opacity:.7;font-size:12px}
+.main{flex:1;padding:16px 18px;overflow-y:auto}
+.search{width:100%;background:#0a0e24;border:1px solid rgba(0,229,255,.35);color:#fff;padding:13px 14px;border-radius:12px;font-size:16px;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:13px}
+.card{background:#111736;border:1px solid rgba(255,255,255,.08);border-radius:14px;overflow:hidden;cursor:pointer;text-align:left;color:#fff}
+.card:focus,.card:hover{border-color:#00e5ff;box-shadow:0 0 16px rgba(0,229,255,.35);outline:none}
+.poster{height:130px;display:flex;align-items:center;justify-content:center;background:#080b1d;font-weight:800;padding:10px;text-align:center;overflow:hidden}
+.poster img{width:100%;height:100%;object-fit:cover}
+.card b{display:block;padding:10px 10px 2px;font-size:14px;line-height:1.25;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.card small{display:block;padding:0 10px 11px;color:#8b9bb4}
+.empty{color:#8b9bb4;padding:30px;text-align:center}
+/* SETUP */
+.setup{max-width:760px;margin:28px auto;background:#0d1230;border:1px solid rgba(0,229,255,.3);border-radius:18px;padding:24px;box-shadow:0 0 40px rgba(124,0,255,.25)}
+.setup h1{font-size:26px;margin-bottom:6px}
+.setup p{color:#8b9bb4;margin-bottom:18px}
+.modes{display:flex;gap:10px;margin-bottom:16px}
+.modes button{flex:1;padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,.15);background:#131a3d;color:#fff;font-weight:800;cursor:pointer}
+.modes button.on{background:linear-gradient(90deg,#7c00ff,#ff2d8a)}
+label{display:block;font-size:13px;color:#00e5ff;font-weight:700;margin:12px 0 6px}
+input{width:100%;background:#070a1c;border:1px solid rgba(0,229,255,.35);color:#fff;padding:13px;border-radius:10px;font-size:16px}
+.row{display:grid;grid-template-columns:1fr 130px;gap:12px}
+.big{width:100%;margin-top:18px;padding:15px;border:0;border-radius:12px;background:linear-gradient(90deg,#00e5ff,#7c00ff);font-weight:900;font-size:17px;cursor:pointer}
+.big:disabled{opacity:.55}
+.hint{margin-top:14px;font-size:13px;color:#8b9bb4;line-height:1.5}
+.bar{height:8px;background:#1a2148;border-radius:999px;overflow:hidden;margin-top:14px;display:none}
+.bar i{display:block;height:100%;width:0%;background:linear-gradient(90deg,#00e5ff,#ff2d8a);transition:width .3s}
+.log{margin-top:12px;font-size:13px;color:#ffd166;min-height:18px}
+/* PLAYER */
+.player{position:fixed;inset:0;background:#000;z-index:99;display:none;flex-direction:column}
+.player.open{display:flex}
+.p-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 16px;background:rgba(5,6,15,.9)}
+.p-head b{font-size:16px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.p-head span{font-size:12px;color:#00ff9a}
+.p-head button{background:#ff2d8a;border:0;color:#fff;padding:10px 16px;border-radius:999px;font-weight:800;cursor:pointer}
+video{flex:1;width:100%;background:#000}
+.p-foot{display:flex;gap:8px;padding:12px;justify-content:center;background:#05060f;flex-wrap:wrap}
+.p-foot button{background:#131a3d;color:#fff;border:1px solid rgba(255,255,255,.2);padding:11px 18px;border-radius:999px;font-weight:700;cursor:pointer}
+@media(max-width:760px){.wrap{flex-direction:column}.side{width:100%;max-height:190px}.top{flex-wrap:wrap}.row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="logo">NEON<b>STREAM</b></div>
+  <nav class="tabs" id="tabs">
+    <button class="tab on" data-v="live">📺 TV AO VIVO</button>
+    <button class="tab" data-v="movies">🎬 FILMES</button>
+    <button class="tab" data-v="series">🍿 SÉRIES</button>
+    <button class="tab" data-v="setup">⚙️ SERVIDOR</button>
+  </nav>
+  <div class="pill" id="status">● Desconectado</div>
+</header>
+
+<div class="wrap" id="app" style="display:none">
+  <aside class="side"><h3>CATEGORIAS</h3><div id="cats"></div></aside>
+  <main class="main">
+    <input class="search" id="search" placeholder="🔍 Pesquisar nesta lista...">
+    <div class="grid" id="grid"></div>
+    <div class="empty" id="empty" style="display:none">Nenhum conteúdo aqui ainda.</div>
+  </main>
+</div>
+
+<div id="setupPage">
+  <div class="setup">
+    <h1>Conectar seu servidor IPTV</h1>
+    <p>Funciona no Media Station X, Smart TV, celular e PC. Sem proxy no vídeo.</p>
+    <div class="modes">
+      <button id="mXtream" class="on" onclick="setMode('xtream')">XTREAM CODES</button>
+      <button id="mM3u" onclick="setMode('m3u')">LISTA M3U</button>
+    </div>
+    <div id="fXtream">
+      <label>Servidor (ex: http://seuservidor.com ou http://123.45.67.89)</label>
+      <div class="row"><input id="host" placeholder="http://seuservidor.com"><input id="port" placeholder="Porta (ex: 8080)"></div>
+      <label>Usuário</label><input id="user" placeholder="Seu usuário">
+      <label>Senha</label><input id="pass" type="password" placeholder="Sua senha">
+    </div>
+    <div id="fM3u" style="display:none">
+      <label>Link da lista M3U</label><input id="m3u" placeholder="http://.../get.php?username=...&password=...&type=m3u_plus">
+    </div>
+    <button class="big" id="btnConnect" onclick="connect()">▶ CONECTAR E CARREGAR LISTA</button>
+    <div class="bar" id="bar"><i id="barFill"></i></div>
+    <div class="log" id="log"></div>
+    <div class="hint">💡 <b>Dica MSX:</b> se a lista não carregar, confira se o servidor está com <b>http://</b> no começo e se a porta está certa. A senha é salva só neste aparelho, no navegador da TV. Se um canal não abrir, é quase sempre o canal offline no servidor — teste outro canal da mesma categoria.</div>
+  </div>
+</div>
+
+<div class="player" id="player">
+  <div class="p-head"><div><b id="pTitle">Canal</b><br><span id="pState">Conectando...</span></div><button onclick="closePlayer()">✕ FECHAR</button></div>
+  <video id="video" controls playsinline autoplay></video>
+  <div class="p-foot">
+    <button onclick="togglePlay()">⏯ PLAY / PAUSE</button>
+    <button onclick="tryNext()">🔄 TENTAR OUTRA ROTA</button>
+    <button onclick="closePlayer()">⬅ VOLTAR</button>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.15/dist/hls.min.js"></script>
+<script>
+var S={apiBase:'',user:'',pass:'',loaded:{live:false,movies:false,series:false},mode:'xtream',view:'live',live:{cats:[],items:[],cat:'ALL'},movies:{cats:[],items:[],cat:'ALL'},series:{cats:[],items:[],cat:'ALL'},current:null,attempt:0,routes:[],hls:null};
+function el(id){return document.getElementById(id)}
+function setStatus(t,cls){var s=el('status');s.textContent=t;s.className='pill '+(cls||'');}
+function log(t){el('log').textContent=t;}
+function bar(p){el('bar').style.display='block';el('barFill').style.width=p+'%';}
+function setMode(m){S.mode=m;el('mXtream').className=m==='xtream'?'on':'';el('mM3u').className=m==='m3u'?'on':'';el('fXtream').style.display=m==='xtream'?'block':'none';el('fM3u').style.display=m==='m3u'?'block':'none';try{localStorage.setItem('neon_mode',m)}catch(e){}}
+function baseUrl(){
+  var h=el('host').value.trim(); if(!h) return '';
+  if(h.indexOf('http://')!==0 && h.indexOf('https://')!==0) h='http://'+h;
+  h=h.replace(/\/+$/,'');
+  var p=el('port').value.trim();
+  if(p){ h=h.replace(/:\d+$/,''); h=h+':'+p; }
+  return h;
+}
+function showSetup(){el('setupPage').style.display='block';el('app').style.display='none';}
+function showApp(){el('setupPage').style.display='none';el('app').style.display='flex';}
+function switchView(v){
+  S.view=v;
+  var btns=document.querySelectorAll('#tabs .tab');
+  for(var i=0;i<btns.length;i++) btns[i].className='tab'+(btns[i].getAttribute('data-v')===v?' on':'');
+  if(v==='setup'){showSetup();return;}
+  showApp(); renderCats(); renderGrid(); if(S.apiBase) ensureStreams(v);
+}
+var tabBtns=document.querySelectorAll('#tabs .tab');
+for(var i=0;i<tabBtns.length;i++) tabBtns[i].onclick=(function(b){return function(){switchView(b.getAttribute('data-v'))}})(tabBtns[i]);
+el('search').oninput=function(){renderGrid();};
+
+// ============================================================
+// PONTE ANTI-CORS (SÓ P/ CARREGAR A LISTA - O VÍDEO NÃO USA ISSO)
+// O navegador bloqueia o acesso direto ao servidor (CORS).
+// Aqui a gente tenta: direto -> ponte 1 -> ponte 2 -> ponte 3...
+// A primeira que responder, usa. Sem o usuário precisar fazer nada.
+// ============================================================
+function fetchWithTimeout(url, ms){
+  return new Promise(function(resolve, reject){
+    var done=false;
+    var timer=setTimeout(function(){ if(!done){done=true;reject(new Error('Tempo esgotado'));} }, ms||15000);
+    fetch(url).then(function(r){ if(done)return; done=true; clearTimeout(timer); resolve(r); })
+    .catch(function(e){ if(done)return; done=true; clearTimeout(timer); reject(e); });
+  });
+}
+function proxyUrls(url){
+  var enc=encodeURIComponent(url);
+  return [
+    url,
+    'https://api.allorigins.win/raw?url='+enc,
+    'https://api.codetabs.com/v1/proxy?quest='+enc,
+    'https://corsproxy.io/?'+enc,
+    'https://api.cors.lol/?url='+enc,
+    'https://cors.eu.org/'+url
+  ];
+}
+function fetchText(url){
+  var tries=proxyUrls(url);
+  var i=0;
+  function next(){
+    if(i>=tries.length) return Promise.reject(new Error('Failed to fetch - servidor bloqueado por CORS em todas as pontes'));
+    var u=tries[i], n=i+1; i++;
+    if(n===1) log('⏳ Tentando conexão direta com o servidor...');
+    else log('⏳ Conexão direta bloqueada pelo CORS, tentando ponte '+ (n-1) +'...');
+    return fetchWithTimeout(u, 15000).then(function(r){
+      if(!r.ok) throw new Error('HTTP '+r.status);
+      return r.text();
+    }).then(function(txt){
+      if(!txt || !txt.trim()) throw new Error('Resposta vazia');
+      // allorigins /get devolve JSON, mas usamos /raw, então aqui já vem texto puro
+      if(n>1) log('✅ Conectado via ponte '+ (n-1) +' - carregando arquivos...');
+      return txt;
+    }).catch(function(e){ return next(); });
+  }
+  return next();
+}
+function fetchJson(url){return fetchText(url).then(function(t){return JSON.parse(t);});}
+
+function connect(){
+  var btn=el('btnConnect'); btn.disabled=true; btn.textContent='⏳ CONECTANDO...';
+  setStatus('⏳ Conectando...','load'); bar(10);
+  if(S.mode==='xtream') connectXtream().then(finishOk).catch(fail);
+  else connectM3u().then(finishOk).catch(fail);
+  function finishOk(){
+    bar(100);
+    if(S.mode==='xtream'){
+      // Xtream: categorias já vieram, canais vêm ao clicar na categoria
+      setStatus('✅ CONECTADO • Clique numa categoria para ver os canais','');
+      log('✅ Conectado! Clique numa categoria de TV para carregar os canais dela.');
+      btn.disabled=false; btn.textContent='▶ CONECTAR E CARREGAR LISTA';
+      save(); switchView('live'); ensureStreams('live'); return;
+    }
+    var total=S.live.items.length+S.movies.items.length+S.series.items.length;
+    setStatus('✅ CARREGADO • '+total+' arquivos ('+S.live.items.length+' TV | '+S.movies.items.length+' Filmes | '+S.series.items.length+' Séries)','');
+    log('✅ Arquivos carregados! Total: '+total);
+    btn.disabled=false; btn.textContent='▶ CONECTAR E CARREGAR LISTA';
+    save(); switchView('live');
+  }
+  function fail(e){
+    setStatus('● Erro na conexão','err');
+    log('❌ Erro: '+(e&&e.message?e.message:e)+'. Se for Failed to fetch / CORS, recarregue a página e tente de novo - a ponte troca sozinha. Confira também servidor, porta, usuário e senha.');
+    btn.disabled=false; btn.textContent='▶ TENTAR NOVAMENTE';
+    bar(0);
+  }
+}
+function connectXtream(){
+  var base=baseUrl(), u=el('user').value.trim(), pw=el('pass').value.trim();
+  if(!base||!u||!pw) return Promise.reject(new Error('Preencha servidor, usuário e senha'));
+  S.apiBase=base+'/player_api.php?username='+encodeURIComponent(u)+'&password='+encodeURIComponent(pw);
+  S.user=u; S.pass=pw;
+  log('⏳ Validando login...'); bar(25);
+  return fetchJson(S.apiBase).then(function(auth){
+    if(!auth||!auth.user_info||Number(auth.user_info.auth)===0) throw new Error('Usuário ou senha inválidos');
+    realLog('✅ Login OK. Usuário: '+(auth.user_info.username||u)+' | Vence: '+(auth.user_info.exp_date||'sem data'));
+    log('⏳ Carregando só as CATEGORIAS (leve, igual o xsukax)...'); bar(50);
+    // Só categorias! Não baixa os milhares de canais agora.
+    return Promise.all([
+      fetchJson(S.apiBase+'&action=get_live_categories').catch(function(){return[];}),
+      fetchJson(S.apiBase+'&action=get_vod_categories').catch(function(){return[];}),
+      fetchJson(S.apiBase+'&action=get_series_categories').catch(function(){return[];})
+    ]).then(function(res){
+      var lc=res[0], vc=res[1], sc=res[2];
+      function toArr(v){ if(Array.isArray(v)) return v; if(v&&typeof v==='object') return Object.keys(v).map(function(k){return v[k]}); return []; }
+      S.live.cats=[{id:'ALL',name:'📁 Todos os Canais'}].concat(toArr(lc).map(function(c){return{id:String(c.category_id),name:c.category_name}}));
+      S.movies.cats=[{id:'ALL',name:'📁 Todos os Filmes'}].concat(toArr(vc).map(function(c){return{id:String(c.category_id),name:c.category_name}}));
+      S.series.cats=[{id:'ALL',name:'📁 Todas as Séries'}].concat(toArr(sc).map(function(c){return{id:String(c.category_id),name:c.category_name}}));
+      S.live.items=[]; S.movies.items=[]; S.series.items=[];
+      S.loaded={live:false,movies:false,series:false};
+      realLog('📦 Categorias: TV '+S.live.cats.length+' | Filmes '+S.movies.cats.length+' | Séries '+S.series.cats.length);
+      realLog('👉 Agora clique numa categoria que os canais dela vão carregar na hora.');
+    });
+  });
+}
+// Carrega os canais SÓ da seção atual, sob demanda, igual o xsukax faz.
+// Assim a resposta é pequena, não é cortada pela ponte e aparece de verdade.
+function ensureStreams(section){
+  if(S.loaded[section]) return Promise.resolve();
+  if(S.mode!=='xtream' || !S.apiBase) return Promise.resolve();
+  var action = section==='live' ? 'get_live_streams' : (section==='movies' ? 'get_vod_streams' : 'get_series');
+  setStatus('⏳ Carregando '+(section==='live'?'canais...':section==='movies'?'filmes...':'séries...'),'load');
+  realLog('🔍 Baixando '+(section==='live'?'canais de TV':section==='movies'?'filmes':'séries')+' desta seção...');
+  return fetchJson(S.apiBase+'&action='+action).then(function(data){
+    function toArr(v){ if(Array.isArray(v)) return v; if(v&&typeof v==='object') return Object.keys(v).map(function(k){return v[k]}); return []; }
+    var arr=toArr(data);
+    realLog('📦 Veio do servidor: '+arr.length+' itens em '+section);
+    if(section==='live'){
+      S.live.items=arr.map(function(ch){return{id:ch.stream_id,name:ch.name||'Canal',logo:ch.stream_icon||'',cat:String(ch.category_id||''),url:S.apiBase.split('/player_api.php')[0]+'/live/'+S.user+'/'+S.pass+'/'+ch.stream_id+'.m3u8',alt:S.apiBase.split('/player_api.php')[0]+'/'+S.user+'/'+S.pass+'/'+ch.stream_id,type:'live'}});
+    } else if(section==='movies'){
+      S.movies.items=arr.map(function(m){var ext=m.container_extension||'mp4';return{id:m.stream_id,name:m.name||'Filme',logo:m.stream_icon||'',cat:String(m.category_id||''),url:S.apiBase.split('/player_api.php')[0]+'/movie/'+S.user+'/'+S.pass+'/'+m.stream_id+'.'+ext,type:'movie'}});
+    } else {
+      S.series.items=arr.map(function(s){return{id:s.series_id,name:s.name||'Série',logo:s.cover||'',cat:String(s.category_id||''),type:'series',base:S.apiBase.split('/player_api.php')[0],user:S.user,pass:S.pass}});
+    }
+    S.loaded[section]=true;
+    var total=S.live.items.length+S.movies.items.length+S.series.items.length;
+    setStatus('✅ CARREGADO • '+total+' arquivos ('+S.live.items.length+' TV | '+S.movies.items.length+' Filmes | '+S.series.items.length+' Séries)','');
+    renderCats(); renderGrid();
+  }).catch(function(e){
+    realLog('❌ Falhou ao baixar '+section+': '+e.message);
+    setStatus('● Erro ao carregar '+section,'err');
+  });
+}
+function connectM3u(){
+  var url=el('m3u').value.trim(); if(!url) return Promise.reject(new Error('Cole o link da lista M3U'));
+  log('⏳ Baixando lista M3U...'); bar(40);
+  return fetchText(url).then(function(txt){ parseM3U(txt); bar(80); });
+}
+function parseM3U(text){
+  var lines=text.split(/\r?\n/), cur=null, live=[],mov=[],ser=[],lc={},mc={},sc={};
+  for(var i=0;i<lines.length;i++){
+    var line=lines[i].trim(); if(!line) continue;
+    if(line.indexOf('#EXTINF:')===0){
+      var nm=line.split(',').pop().trim();
+      var lg=(line.match(/tvg-logo="([^"]*)"/i)||[])[1]||'';
+      var gr=(line.match(/group-title="([^"]*)"/i)||[])[1]||'Geral';
+      cur={name:nm||'Item',logo:lg,group:gr};
+    } else if(line.charAt(0)!=='#'&&cur){
+      var low=line.toLowerCase(), gl=cur.group.toLowerCase();
+      var it={name:cur.name,logo:cur.logo,cat:cur.group,url:line,type:'live'};
+      if(low.indexOf('/series/')>-1||gl.indexOf('série')>-1||gl.indexOf('serie')>-1||/s\d+e\d+/i.test(cur.name)){it.type='series_direct';ser.push(it);sc[cur.group]=1;}
+      else if(low.indexOf('/movie/')>-1||/\.(mp4|mkv|avi)$/i.test(low)||gl.indexOf('filme')>-1||gl.indexOf('vod')>-1){it.type='movie';mov.push(it);mc[cur.group]=1;}
+      else{live.push(it);lc[cur.group]=1;}
+      cur=null;
+    }
+  }
+  function cats(map,all){var a=[{id:'ALL',name:all}];for(var k in map)a.push({id:k,name:k});return a;}
+  S.live.cats=cats(lc,'📁 Todos os Canais'); S.live.items=live;
+  S.movies.cats=cats(mc,'📁 Todos os Filmes'); S.movies.items=mov;
+  S.series.cats=cats(sc,'📁 Todas as Séries'); S.series.items=ser;
+}
+function renderCats(){
+  var d=S[S.view], box=el('cats'); box.innerHTML='';
+  d.cats.forEach(function(c){
+    var n=c.id==='ALL'?d.items.length:d.items.filter(function(x){return String(x.cat)===String(c.id)}).length;
+    var b=document.createElement('button'); b.className='cat'+(String(d.cat)===String(c.id)?' on':'');
+    b.innerHTML='<span>'+c.name+'</span><span>'+n+'</span>';
+    b.onclick=function(){d.cat=String(c.id);renderCats();renderGrid(); if(S.apiBase) ensureStreams(S.view);};
+    box.appendChild(b);
+  });
+}
+function renderGrid(){
+  var d=S[S.view], q=el('search').value.toLowerCase().trim(), grid=el('grid');
+  var list=d.items.filter(function(x){return d.cat==='ALL'||String(x.cat)===String(d.cat)});
+  if(q) list=list.filter(function(x){return x.name.toLowerCase().indexOf(q)>-1});
+  grid.innerHTML=''; el('empty').style.display=list.length?'none':'block';
+  list.slice(0,200).forEach(function(it){
+    var card=document.createElement('button'); card.className='card';
+    var poster=it.logo?'<div class="poster"><img src="'+it.logo+'" loading="lazy" onerror="this.parentNode.textContent=\''+it.name.replace(/'/g,'')+'\'"></div>':'<div class="poster">'+it.name+'</div>';
+    card.innerHTML=poster+'<b>'+it.name+'</b><small>'+(S.view==='live'?'● AO VIVO':S.view==='movies'?'▶ ASSISTIR FILME':'📂 VER EPISÓDIOS')+'</small>';
+    card.onclick=function(){ if(it.type==='series') openSeries(it); else if(it.type==='series_direct') play(it); else play(it); };
+    grid.appendChild(card);
+  });
+}
+function openSeries(s){
+  var api=s.base+'/player_api.php?username='+encodeURIComponent(s.user)+'&password='+encodeURIComponent(s.pass)+'&action=get_series_info&series_id='+s.id;
+  setStatus('⏳ Carregando episódios...','load');
+  fetchJson(api).then(function(info){
+    var eps=info.episodes||{}, html='';
+    Object.keys(eps).forEach(function(season){
+      html+='<h3 style="margin:16px 0 8px;color:#ff2d8a">Temporada '+season+'</h3>';
+      eps[season].forEach(function(ep){
+        var ext=ep.container_extension||'mp4';
+        var url=s.base+'/series/'+s.user+'/'+s.pass+'/'+ep.id+'.'+ext;
+        html+='<button class="cat" onclick="playFromSeries(\''+url.replace(/'/g,'')+'\',\''+(s.name+' - Ep '+ep.episode_num).replace(/'/g,'')+'\')"><span>Ep '+ep.episode_num+': '+(ep.title||'')+'</span><span>▶</span></button>';
+      });
+    });
+    el('cats').innerHTML=html||'<p>Nenhum episódio.</p>'; el('grid').innerHTML='';
+    setStatus('✅ Episódios carregados','');
+  }).catch(function(){setStatus('● Erro ao carregar episódios','err');});
+}
+function playFromSeries(url,name){ play({name:name,url:url,type:'series'}); }
+function play(item){
+  S.current=item; S.attempt=0;
+  S.routes=[item.url];
+  if(item.alt) S.routes.push(item.alt);
+  if(item.url.indexOf('http://')===0) S.routes.push(item.url.replace('http://','https://'));
+  if(item.url.indexOf('https://')===0) S.routes.push(item.url.replace('https://','http://'));
+  el('pTitle').textContent=item.name; el('player').className='player open';
+  startRoute();
+}
+function startRoute(){
+  var v=el('video'), url=S.routes[Math.min(S.attempt,S.routes.length-1)];
+  el('pState').textContent='Conectando... rota '+(S.attempt+1)+'/'+S.routes.length;
+  if(S.hls){try{S.hls.destroy()}catch(e){} S.hls=null;}
+  v.removeAttribute('src'); v.load();
+  var isHls=url.toLowerCase().split('?')[0].indexOf('.m3u8')>-1;
+  if(isHls && window.Hls && Hls.isSupported()){
+    var h=new Hls({maxBufferLength:30}); S.hls=h;
+    h.loadSource(url); h.attachMedia(v);
+    h.on(Hls.Events.MANIFEST_PARSED,function(){el('pState').textContent='● Reproduzindo';v.play().catch(function(){});});
+    h.on(Hls.Events.ERROR,function(e,d){if(d.fatal) tryNext(true);});
+  } else {
+    v.src=url;
+    v.play().then(function(){el('pState').textContent='● Reproduzindo';}).catch(function(){el('pState').textContent='▶ Aperte o play';});
+    v.onerror=function(){tryNext(true);};
+  }
+}
+function tryNext(auto){
+  if(S.attempt+1>=S.routes.length){el('pState').textContent='⚠️ Servidor não respondeu — tente outro canal';return;}
+  S.attempt++; startRoute();
+}
+function togglePlay(){var v=el('video'); if(v.paused)v.play();else v.pause();}
+function closePlayer(){
+  var v=el('video'); if(S.hls){try{S.hls.destroy()}catch(e){} S.hls=null;}
+  v.pause(); v.removeAttribute('src'); v.load(); el('player').className='player';
+}
+document.addEventListener('keydown',function(e){
+  if(e.key==='Escape'||e.keyCode===461||e.keyCode===10009){ if(el('player').className.indexOf('open')>-1){closePlayer();} }
+});
+function save(){try{localStorage.setItem('neon_cfg',JSON.stringify({mode:S.mode,host:el('host').value,port:el('port').value,user:el('user').value,pass:el('pass').value,m3u:el('m3u').value}))}catch(e){}}
+function load(){try{var c=JSON.parse(localStorage.getItem('neon_cfg')||'null');if(!c)return;el('host').value=c.host||'';el('port').value=c.port||'';el('user').value=c.user||'';el('pass').value=c.pass||'';el('m3u').value=c.m3u||'';if(c.mode)setMode(c.mode);}catch(e){}}
+load();
+</script>
+</body>
+</html>
