@@ -3,155 +3,155 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Meu player</title>
-  <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.18/dist/hls.min.js"></script>
+  <meta name="theme-color" content="#080b12">
+  <title>Neon Player</title>
   <style>
-    body{margin:0;background:#10151b;color:#eee;font:16px system-ui}
-    main{max-width:900px;margin:auto;padding:20px}
-    input,select,button{box-sizing:border-box;padding:11px;margin:5px 0;border-radius:8px}
-    input,select{width:100%;background:#202a33;color:#fff;border:1px solid #44515c}
-    button{background:#4b8fbd;color:white;border:0;cursor:pointer}
-    video{width:100%;max-height:55vh;background:#000;margin-top:12px}
-    #status{color:#b9c5ce}
+    :root {
+      color-scheme: dark;
+      --bg:#080b12; --panel:#111827; --line:#253348;
+      --text:#eef5ff; --muted:#9aa9bf; --cyan:#50e7ff; --pink:#e95cff;
+    }
+    * { box-sizing:border-box }
+    body {
+      margin:0; background:radial-gradient(ellipse at top,#172038,var(--bg) 55%);
+      color:var(--text); font:16px system-ui,sans-serif; min-height:100vh;
+    }
+    button,input,select { font:inherit }
+    .wrap { max-width:1100px; margin:auto; padding:18px }
+    header { display:flex; justify-content:space-between; align-items:center; gap:12px }
+    h1 { margin:0; font-size:clamp(22px,4vw,34px); letter-spacing:.04em }
+    .glow { color:var(--cyan); text-shadow:0 0 18px #50e78877 }
+    .panel {
+      background:#111827eF; border:1px solid var(--line); border-radius:16px;
+      padding:16px; margin-top:16px; box-shadow:0 12px 40px #0005;
+    }
+    .row { display:grid; grid-template-columns:1fr 1fr; gap:12px }
+    label { display:block; color:var(--muted); font-size:13px; margin:10px 0 5px }
+    input,select {
+      width:100%; min-height:44px; border:1px solid var(--line);
+      border-radius:10px; background:#0b1220; color:var(--text); padding:10px;
+    }
+    input:focus,select:focus { outline:2px solid #50e7ff66; border-color:var(--cyan) }
+    button {
+      min-height:42px; padding:9px 14px; border:1px solid #50e7ff66;
+      border-radius:10px; background:#50e7ff16; color:var(--text); cursor:pointer;
+    }
+    button:hover,.tab.active { border-color:var(--cyan); box-shadow:0 0 16px #50e7ff33 }
+    .actions { display:flex; flex-wrap:wrap; gap:9px; margin-top:14px }
+    .tabs { display:flex; gap:8px; overflow:auto; padding:3px 0 10px }
+    .tab { white-space:nowrap }
+    .tab.active { color:var(--cyan) }
+    .search { margin:10px 0 }
+    #status { color:var(--muted); min-height:24px; margin:10px 0 0 }
+    .hint { color:var(--muted); font-size:13px; line-height:1.5 }
+    [hidden] { display:none !important }
+    @media(max-width:650px) {
+      .wrap { padding:12px }
+      .row { grid-template-columns:1fr }
+      header { align-items:flex-start }
+    }
   </style>
 </head>
 <body>
-<main>
-  <h1>Meu player</h1>
+  <main class="wrap">
+    <header>
+      <h1><span class="glow">NEON</span> PLAYER</h1>
+      <button id="settingsButton" type="button">Conexão</button>
+    </header>
 
-  <label>Tipo de fonte</label>
-  <select id="mode">
-    <option value="m3u">Playlist M3U</option>
-    <option value="xtream">Xtream</option>
-  </select>
+    <section class="panel" id="connectionPanel">
+      <h2>Adicionar fonte</h2>
+      <label for="sourceType">Tipo</label>
+      <select id="sourceType">
+        <option value="xtream">Xtream</option>
+        <option value="m3u">M3U</option>
+      </select>
 
-  <div id="m3uFields">
-    <label>URL da playlist M3U</label>
-    <input id="m3uUrl" type="url" placeholder="https://exemplo.com/playlist.m3u">
-  </div>
+      <div id="xtreamFields">
+        <div class="row">
+          <div>
+            <label for="server">Servidor (inclua protocolo e porta, se houver)</label>
+            <input id="server" type="url" placeholder="https://servidor.exemplo:porta"
+                   autocomplete="url">
+          </div>
+          <div>
+            <label for="username">Usuário</label>
+            <input id="username" autocomplete="username">
+          </div>
+        </div>
+        <label for="password">Senha</label>
+        <input id="password" type="password" autocomplete="current-password">
+      </div>
 
-  <div id="xtreamFields" hidden>
-    <label>Endereço do servidor</label>
-    <input id="server" type="url" placeholder="https://servidor.exemplo:porta">
-    <label>Usuário</label>
-    <input id="username" autocomplete="username">
-    <label>Senha</label>
-    <input id="password" type="password" autocomplete="current-password">
-  </div>
+      <div id="m3uFields" hidden>
+        <label for="m3uUrl">URL da playlist M3U</label>
+        <input id="m3uUrl" type="url" placeholder="https://servidor.exemplo/lista.m3u">
+      </div>
 
-  <button id="load">Carregar canais</button>
-  <p id="status" role="status"></p>
-  <select id="channels" size="8" aria-label="Canais"></select>
-  <video id="video" controls playsinline></video>
-</main>
+      <div class="actions">
+        <button id="connectButton" type="button">Conectar</button>
+        <button id="clearButton" type="button">Limpar campos</button>
+      </div>
+      <p class="hint">
+        Os dados são digitados nesta página; não os salve no repositório.
+        A conexão depende de o servidor permitir acesso pelo navegador (CORS).
+      </p>
+      <p id="status" role="status" aria-live="polite">Pronto para configurar.</p>
+    </section>
 
-<script>
-(() => {
-  const $ = id => document.getElementById(id);
-  const mode = $("mode");
-  const status = $("status");
-  const channels = $("channels");
-  const video = $("video");
-  let hls;
+    <section class="panel">
+      <nav class="tabs" aria-label="Categorias">
+        <button class="tab active" data-section="tv">TV ao vivo</button>
+        <button class="tab" data-section="movies">Filmes</button>
+        <button class="tab" data-section="series">Séries</button>
+        <button class="tab" data-section="games">Jogos</button>
+      </nav>
+      <input class="search" id="search" type="search" placeholder="Pesquisar nesta seção"
+             aria-label="Pesquisar nesta seção">
+      <div id="content">
+        <p class="hint">Conecte uma fonte para carregar o conteúdo.</p>
+      </div>
+    </section>
+  </main>
 
-  mode.addEventListener("change", () => {
-    const isXtream = mode.value === "xtream";
-    $("m3uFields").hidden = isXtream;
-    $("xtreamFields").hidden = !isXtream;
-  });
+  <script>
+    const sourceType = document.querySelector("#sourceType");
+    const status = document.querySelector("#status");
 
-  function play(url) {
-    if (hls) { hls.destroy(); hls = null; }
-    video.pause();
-    video.removeAttribute("src");
-    video.load();
+    function updateSourceFields() {
+      const isXtream = sourceType.value === "xtream";
+      document.querySelector("#xtreamFields").hidden = !isXtream;
+      document.querySelector("#m3uFields").hidden = isXtream;
+    }
 
-    if (video.canPlayType("application/vnd.apple.mpegurl")) {
-      video.src = url;
-      video.play().catch(() => {});
-    } else if (window.Hls && Hls.isSupported()) {
-      hls = new Hls();
-      hls.loadSource(url);
-      hls.attachMedia(video);
-      hls.on(Hls.Events.MANIFEST_PARSED, () => video.play().catch(() => {}));
-      hls.on(Hls.Events.ERROR, (_event, data) => {
-        if (data.fatal) status.textContent = "Falha ao reproduzir. Confira a URL, o formato e o CORS do servidor.";
+    sourceType.addEventListener("change", updateSourceFields);
+
+    document.querySelector("#settingsButton").addEventListener("click", () => {
+      document.querySelector("#connectionPanel").scrollIntoView({
+        behavior: "smooth", block: "start"
       });
-    } else {
-      status.textContent = "Este navegador não oferece suporte ao formato do stream.";
-    }
-  }
+    });
 
-  function parseM3U(text) {
-    const lines = text.split(/\r?\n/);
-    const result = [];
-    let name = "Canal";
-    for (const raw of lines) {
-      const line = raw.trim();
-      if (line.startsWith("#EXTINF")) {
-        name = line.split(",").pop().trim() || "Canal";
-      } else if (line && !line.startsWith("#")) {
-        result.push({ name, url: line });
-        name = "Canal";
-      }
-    }
-    return result;
-  }
+    document.querySelector("#clearButton").addEventListener("click", () => {
+      document.querySelectorAll("#connectionPanel input").forEach(input => input.value = "");
+      status.textContent = "Campos limpos.";
+    });
 
-  function show(items) {
-    channels.replaceChildren();
-    for (const item of items) {
-      const option = document.createElement("option");
-      option.textContent = item.name;
-      option.value = item.url;
-      channels.append(option);
-    }
-    status.textContent = `${items.length} canal(is) carregado(s).`;
-    if (items.length) {
-      channels.selectedIndex = 0;
-      play(items[0].url);
-    }
-  }
+    document.querySelector("#connectButton").addEventListener("click", () => {
+      status.textContent =
+        "Interface pronta. A conexão será adicionada na próxima parte; o servidor precisa permitir acesso do navegador.";
+    });
 
-  $("load").addEventListener("click", async () => {
-    status.textContent = "Carregando…";
-    channels.replaceChildren();
+    document.querySelectorAll(".tab").forEach(button => {
+      button.addEventListener("click", () => {
+        document.querySelectorAll(".tab").forEach(tab => tab.classList.remove("active"));
+        button.classList.add("active");
+        document.querySelector("#content").innerHTML =
+          '<p class="hint">A lista desta seção será carregada na próxima parte.</p>';
+      });
+    });
 
-    try {
-      if (mode.value === "m3u") {
-        const url = $("m3uUrl").value.trim();
-        if (!url) throw new Error("Informe a URL da playlist.");
-        const response = await fetch(url);
-        if (!response.ok) throw new Error(`O servidor respondeu ${response.status}.`);
-        show(parseM3U(await response.text()));
-        return;
-      }
-
-      const server = $("server").value.trim().replace(/\/+$/, "");
-      const username = $("username").value.trim();
-      const password = $("password").value;
-      if (!server || !username || !password) throw new Error("Preencha servidor, usuário e senha.");
-
-      const api = new URL(`${server}/player_api.php`);
-      api.search = new URLSearchParams({ username, password, action: "get_live_streams" });
-      const response = await fetch(api);
-      if (!response.ok) throw new Error(`O servidor respondeu ${response.status}.`);
-      const data = await response.json();
-      if (!Array.isArray(data)) throw new Error("Resposta Xtream inválida.");
-
-      show(data.map(item => ({
-        name: item.name || "Canal",
-        url: `${server}/live/${encodeURIComponent(username)}/${encodeURIComponent(password)}/${encodeURIComponent(item.stream_id)}.m3u8`
-      })));
-    } catch (error) {
-      status.textContent = error.message || "Não foi possível carregar a fonte. Verifique a conexão e o CORS.";
-    }
-  });
-
-  channels.addEventListener("change", () => {
-    if (channels.value) play(channels.value);
-  });
-})();
-</script>
+    updateSourceFields();
+  </script>
 </body>
 </html>
