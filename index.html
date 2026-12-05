@@ -938,7 +938,8 @@ async function connectPlaylist() {
 // PARSER M3U INTELIGENTE (SEPARA TV AO VIVO, FILMES, SÉRIES E PASTAS)
 // ============================================================================
 function parseM3UContent(text) {
-  const lines = text.split(/?
+  const lines = text.split(/
+?
 /);
   const liveItems = [], movieItems = [], seriesItems = [];
   const liveCats = new Set(), movieCats = new Set(), seriesCats = new Set();
