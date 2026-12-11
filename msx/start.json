@@ -1,7 +1,7 @@
 {
   "name": "Xtream Player 2026",
   "version": "2.0.0",
-  "parameter": "html:https://djwilliam.alwaysdata.net/ultimate_play",
+  "parameter": "html:https://djwilliam.alwaysdata.net/index.html",
   "settings": {
     "background": "#07080C",
     "foreground": "#FFFFFF"
