@@ -1,9 +1,8 @@
 {
   "name": "Xtream Player 2026",
   "version": "2.0.0",
-  "parameter": "html:https://djwilliam.alwaysdata.net/index.html",
+  "parameter": "content:request:interaction:init@http://msx.benzac.de/interaction/html.html?url=https://djwilliam.alwaysdata.net/index.html",
   "settings": {
     "background": "#07080C",
     "foreground": "#FFFFFF"
   }
-}
