@@ -1,0 +1,9 @@
+{
+  "name": "Ultimate Play",
+  "version": "5.2.0",
+  "parameter": "content:request:interaction:init@https://djwilliam.alwaysdata.net/ultimate-play-web/index.php",
+  "settings": {
+    "background": "#0a0033",
+    "foreground": "#FFFFFF"
+  }
+}
