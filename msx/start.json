@@ -1,36 +1,5 @@
 {
-  "version": 1,
-  "headline": "ULTIMATE PLAY",
-  "template": {
-    "type": "separate",
-    "layout": "0,0,6,1",
-    "image": "https://via.placeholder.com/1280x720/1a0000/ffcc00?text=ULTIMATE+PLAY"
-  },
-  "menu": [
-    {
-      "text": "TV",
-      "action": "content:http://djwilliam.alwaysdata.net/index.html/msx/tv.json",
-      "icon": "https://via.placeholder.com/100x100/ff0000/fff?text=TV"
-    },
-    {
-      "text": "FILMES",
-      "action": "content:http://djwilliam.alwaysdata.net/index.html/msx/filmes.json",
-      "icon": "https://via.placeholder.com/100x100/ffcc00/000?text=FILME"
-    },
-    {
-      "text": "SERIES",
-      "action": "content:http://djwilliam.alwaysdata.net/index.html/msx/series.json",
-      "icon": "https://via.placeholder.com/100x100/ff7a00/fff?text=SERIE"
-    },
-    {
-      "text": "JOGOS",
-      "action": "content:http://djwilliam.alwaysdata.net/index.html/msx/jogos.json",
-      "icon": "https://via.placeholder.com/100x100/00ff00/000?text=JOGO"
-    },
-    {
-      "text": "ABRIR ULTIMATE PLAY NO NAVEGADOR",
-      "action": "browser:http://djwilliam.alwaysdata.net/index.html/index.html",
-      "icon": "https://via.placeholder.com/100x100/ffffff/000?text=PLAY"
-    }
-  ]
+  "name": "Ultimate Play",
+  "version": "5.4.2",
+  "parameter": "menu:http://djwilliam.alwaysdata.net/index.html/msx/data/menu.json"
 }
