@@ -1,7 +1,7 @@
 {
   "name": "Xtream Player 2026",
   "version": "2.0.0",
-  "parameter": "content:request:interaction:init@https://djwilliam.alwaysdata.net/index.html",
+  "parameter": "content:request:interaction:init@https://djwilliammods.github.io/menu.json",
   "settings": {
     "background": "#07080C",
     "foreground": "#FFFFFF"
