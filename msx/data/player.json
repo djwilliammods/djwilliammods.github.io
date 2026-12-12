@@ -1,0 +1,27 @@
+{
+  "type": "pages",
+  "headline": "Ultimate Play",
+  "cache": false,
+  "reuse": false,
+  "pages": [
+    {
+      "items": [
+        {
+          "type": "space",
+          "layout": "0,0,12,2",
+          "title": "Ultimate Play",
+          "text": [
+            "O player abre dentro do MSX. Se nao abrir sozinho, toca no botao abaixo."
+          ]
+        },
+        {
+          "type": "button",
+          "layout": "0,2,12,2",
+          "label": "Abrir o Ultimate Play",
+          "color": "#00d5ff",
+          "action": "http://djwilliam.alwaysdata.net/index.html"
+        }
+      ]
+    }
+  ]
+}
