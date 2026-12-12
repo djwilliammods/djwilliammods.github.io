@@ -14,7 +14,7 @@
       "label": "Abrir o Ultimate Play",
       "icon": "play_arrow",
       "focus": true,
-      "data": "http://djwilliam.alwaysdata.net/index.html/msx/data/player.json"
+      "data": "https://djwilliammods.github.io/msx/data/player.json"
     }
   ]
 }
