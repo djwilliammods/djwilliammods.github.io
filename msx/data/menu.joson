@@ -1,0 +1,20 @@
+{
+  "name": "Ultimate Play",
+  "version": "5.4.2",
+  "headline": "Ultimate Play",
+  "cache": false,
+  "reuse": false,
+  "action": "link:http://djwilliam.alwaysdata.net/index.html",
+  "ready": {
+    "action": "link:https://djwilliam.alwaysdata.net/ultimate-play-web/index.html"
+  },
+  "menu": [
+    {
+      "id": "abrir",
+      "label": "Abrir o Ultimate Play",
+      "icon": "play_arrow",
+      "focus": true,
+      "data": "http://djwilliam.alwaysdata.net/index.html/msx/data/player.json"
+    }
+  ]
+}
