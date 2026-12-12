@@ -1,5 +1,5 @@
 {
   "name": "Ultimate Play",
   "version": "5.4.2",
-  "parameter": "menu:http://djwilliam.alwaysdata.net/index.html/msx/data/menu.json"
+  "parameter": "content:https://djwilliammods.github.io/msx/data/player.json"
 }
