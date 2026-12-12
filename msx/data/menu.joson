@@ -6,7 +6,7 @@
   "reuse": false,
   "action": "link:http://djwilliam.alwaysdata.net/index.html",
   "ready": {
-    "action": "link:https://djwilliam.alwaysdata.net/ultimate-play-web/index.html"
+    "action": "link:https://djwilliam.alwaysdata.net/index.html"
   },
   "menu": [
     {
