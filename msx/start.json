@@ -1,5 +1,6 @@
-{
-  "name": "Ultimate Play",
-  "version": "5.4.2",
-  "parameter": "menu:https://djwilliammods.github.io/msx/data/menu.json"
+{    
+    "name": "Start viboplayer",
+    "version": "1.0.0",
+    "parameter": "content:https://djwilliammods.github.io/msx/data/content.json",
+    "welcome": "none"
 }
