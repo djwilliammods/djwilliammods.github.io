@@ -1,5 +1,5 @@
 {
   "name": "Ultimate Play",
   "version": "5.4.2",
-  "parameter": "content:https://djwilliam.alwaysdata.net/msx-player/msx/start.json"
+  "parameter": "link:https://djwilliam.alwaysdata.net/msx-player/msx/plugin/index.html"
 }
